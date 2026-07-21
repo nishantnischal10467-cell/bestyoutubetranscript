@@ -150,15 +150,24 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
               <span>⏱️ Timestamps: <strong id="timestamp-status" class="text-[var(--color-notion-blue)]">ON</strong></span>
             </button>
 
-            <!-- Language Dropdown -->
+            <!-- Multi-Language Dropdown -->
             <select
               id="language-select"
               class="px-2.5 py-1 rounded-md border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] text-[var(--color-ink-secondary)] font-medium focus:outline-none"
             >
-              <option value="en">English (Original)</option>
-              <option value="es">Spanish (Auto)</option>
-              <option value="fr">French (Auto)</option>
-              <option value="de">German (Auto)</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="bn">Bengali (বাংলা)</option>
+              <option value="es">Spanish (Español)</option>
+              <option value="ar">Arabic (العربية)</option>
+              <option value="fr">French (Français)</option>
+              <option value="de">German (Deutsch)</option>
+              <option value="ja">Japanese (日本語)</option>
+              <option value="ru">Russian (Русский)</option>
+              <option value="pt">Portuguese (Português)</option>
+              <option value="ur">Urdu (اردو)</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="te">Telugu (తెలుగు)</option>
             </select>
 
             <!-- View Mode Switcher -->
@@ -340,7 +349,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
 <script>
   import { SAMPLE_VIDEOS, generateDynamicTranscript } from '../data/mockTranscripts';
   import { generateExportContent, triggerDownload } from '../utils/export';
-  import { translateTranscript, processChatQuery } from '../utils/aiGenerator';
+  import { processChatQuery } from '../utils/aiGenerator';
   import { parseYouTubeUrl, formatSecondsToTimestamp } from '../utils/youtube';
 
   let currentVideoData = SAMPLE_VIDEOS['Astro5In100Sec'];
@@ -373,6 +382,33 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       return (words[0][0] + words[1][0]).toUpperCase();
     }
     return name.slice(0, 2).toUpperCase();
+  }
+
+  function updateLanguageDropdown(langs?: Array<{ code: string; label: string }>) {
+    if (!langSelect) return;
+    const currentVal = langSelect.value || 'en';
+
+    const defaultLangs = [
+      { code: 'en', label: 'English' },
+      { code: 'hi', label: 'Hindi (हिन्दी)' },
+      { code: 'bn', label: 'Bengali (বাংলা)' },
+      { code: 'es', label: 'Spanish (Español)' },
+      { code: 'ar', label: 'Arabic (العربية)' },
+      { code: 'fr', label: 'French (Français)' },
+      { code: 'de', label: 'German (Deutsch)' },
+      { code: 'ja', label: 'Japanese (日本語)' },
+      { code: 'ru', label: 'Russian (Русский)' },
+      { code: 'pt', label: 'Portuguese (Português)' },
+      { code: 'ur', label: 'Urdu (اردو)' },
+      { code: 'ta', label: 'Tamil (தமிழ்)' },
+      { code: 'te', label: 'Telugu (తెలుగు)' }
+    ];
+
+    const listToRender = (langs && langs.length > 0) ? langs : defaultLangs;
+
+    langSelect.innerHTML = listToRender.map(l => `
+      <option value="${l.code}" ${l.code === currentVal ? 'selected' : ''}>${l.label}</option>
+    `).join('');
   }
 
   // Render Transcript
@@ -556,16 +592,16 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
     }
   }
 
-  // Load Video Function (with Python backend API & oEmbed metadata)
-  window.loadSampleVideo = async function(sampleKey: string, rawUrl?: string) {
+  // Load Video Function (with Python backend API & multi-language support)
+  window.loadSampleVideo = async function(sampleKey: string, rawUrl?: string, targetLang: string = 'en') {
     let data: any;
 
-    if (SAMPLE_VIDEOS[sampleKey]) {
+    if (SAMPLE_VIDEOS[sampleKey] && targetLang === 'en') {
       data = SAMPLE_VIDEOS[sampleKey];
     } else {
-      if (window.showToast) window.showToast('Fetching YouTube metadata & transcript...', 'info');
+      if (window.showToast) window.showToast(`Fetching YouTube transcript (${targetLang.toUpperCase()})...`, 'info');
       try {
-        const res = await fetch(`/api/transcript?videoId=${sampleKey}`);
+        const res = await fetch(`/api/transcript?videoId=${sampleKey}&lang=${targetLang}`);
         const json = await res.json();
         const realTitle = json.title || '';
         const realChannel = json.channelTitle || '';
@@ -573,8 +609,12 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
 
         data = generateDynamicTranscript(sampleKey, rawUrl || '', segments, realTitle, realChannel);
 
+        if (json.availableLanguages) {
+          updateLanguageDropdown(json.availableLanguages);
+        }
+
         if (json.totalSegments && json.totalSegments > 0) {
-          if (window.showToast) window.showToast(`Extracted ${json.totalSegments} captions for "${data.metadata.title.slice(0, 25)}..."`, 'success');
+          if (window.showToast) window.showToast(`Extracted ${json.totalSegments} captions in ${targetLang.toUpperCase()}`, 'success');
         }
       } catch (e) {
         data = generateDynamicTranscript(sampleKey, rawUrl || '');
@@ -655,16 +695,22 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
     renderTranscript(searchInput?.value || '');
   });
 
-  // Language Select
-  langSelect?.addEventListener('change', (e) => {
+  // Multi-Language Dropdown Selection Handler
+  langSelect?.addEventListener('change', async (e) => {
     const lang = (e.target as HTMLSelectElement).value;
-    if (lang === 'en') {
-      currentVideoData.transcript = SAMPLE_VIDEOS['Astro5In100Sec'].transcript;
-    } else {
-      currentVideoData.transcript = translateTranscript(SAMPLE_VIDEOS['Astro5In100Sec'].transcript, lang);
+    if (window.showToast) window.showToast(`Loading transcript in ${lang.toUpperCase()}...`, 'info');
+    
+    try {
+      const res = await fetch(`/api/transcript?videoId=${currentVideoData.metadata.id}&lang=${lang}`);
+      const json = await res.json();
+      if (json.transcript && json.transcript.length > 0) {
+        currentVideoData.transcript = json.transcript;
+        renderTranscript();
+        if (window.showToast) window.showToast(`Loaded transcript in ${lang.toUpperCase()}`, 'success');
+      }
+    } catch (err) {
+      if (window.showToast) window.showToast('Failed to switch language', 'error');
     }
-    renderTranscript();
-    if (window.showToast) window.showToast(`Translated transcript to ${lang.toUpperCase()}`, 'success');
   });
 
   // Copy All Handler
@@ -735,6 +781,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
   });
 
   // Initial Load
+  updateLanguageDropdown();
   renderChapters();
   renderTranscript();
   renderAiSummary();
