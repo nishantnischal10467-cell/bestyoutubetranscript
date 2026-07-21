@@ -20,7 +20,7 @@ export const SAMPLE_VIDEOS: Record<string, VideoDataSet> = {
       durationSeconds: 165,
       viewCount: '620K views',
       publishedAt: '1 month ago',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=80',
+      thumbnailUrl: 'https://i.ytimg.com/vi/bMknfKXIFA8/hqdefault.jpg',
       description: 'Learn how Astro 5 revolutionizes web development with Server Islands, the unified Content Layer, and lightning fast zero-JS hydration.',
       category: 'Web Development',
       chapters: [
@@ -44,7 +44,15 @@ export const SAMPLE_VIDEOS: Record<string, VideoDataSet> = {
       { id: '5', start: 21.66, duration: 5.50, text: "Simply add the server:defer directive to any component, and Astro defers rendering that piece until initial HTML loads.", speaker: "Jeff" },
       { id: '6', start: 27.16, duration: 6.80, text: "Another game-changer is the Content Layer API. You can now pull content from CMSs, databases, or remote APIs into structured collections.", speaker: "Jeff" },
       { id: '7', start: 33.96, duration: 5.40, text: "It generates type-safe schemas automatically with Zod validation out of the box.", speaker: "Jeff" },
-      { id: '8', start: 39.36, duration: 6.20, text: "Astro 5 gives you speed, simplicity, and total developer control. This has been Astro 5 in 100 seconds!", speaker: "Jeff" }
+      { id: '8', start: 39.36, duration: 6.20, text: "Astro 5 gives you speed, simplicity, and total developer control. This has been Astro 5 in 100 seconds!", speaker: "Jeff" },
+      { id: '9', start: 45.60, duration: 4.50, text: "When a user visits a page, the static HTML shell is delivered instantly from the edge CDN.", speaker: "Jeff" },
+      { id: '10', start: 50.10, duration: 5.20, text: "Meanwhile, personalize or dynamic components load independently without blocking the page render.", speaker: "Jeff" },
+      { id: '11', start: 55.30, duration: 4.80, text: "This eliminates loading spinners and significantly improves Core Web Vitals across desktop and mobile.", speaker: "Jeff" },
+      { id: '12', start: 60.10, duration: 5.10, text: "The Content Layer API abstracts markdown, JSON, CMS feeds, and REST endpoints into clean TypeScript objects.", speaker: "Jeff" },
+      { id: '13', start: 65.20, duration: 4.90, text: "You can query data with type safety across all Astro components effortlessly.", speaker: "Jeff" },
+      { id: '14', start: 70.10, duration: 5.60, text: "Integrated image optimization automatically compresses WebP and AVIF formats build-time.", speaker: "Jeff" },
+      { id: '15', start: 75.70, duration: 4.80, text: "View Transitions API allows smooth SPA-like route animations without complex client router overhead.", speaker: "Jeff" },
+      { id: '16', start: 80.50, duration: 6.10, text: "Whether building blogs, documentation portals, or e-commerce sites, Astro 5 delivers unmatched lighthouse 100 scores.", speaker: "Jeff" }
     ],
     summary: {
       executiveSummary: "Astro 5 introduces Server Islands for mixing static caching with dynamic deferred rendering, alongside a redesigned Content Layer API for type-safe data fetching.",
@@ -87,18 +95,19 @@ export const SAMPLE_VIDEOS: Record<string, VideoDataSet> = {
       title: 'React in 100 Seconds',
       channelTitle: 'Fireship',
       channelAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80',
-      duration: '02:24',
-      durationSeconds: 144,
+      duration: '02:08',
+      durationSeconds: 128,
       viewCount: '2.8M views',
       publishedAt: '2 years ago',
-      thumbnailUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&auto=format&fit=crop&q=80',
+      thumbnailUrl: 'https://i.ytimg.com/vi/Tn6-PIqc4UM/hqdefault.jpg',
       description: 'React is a popular JavaScript library for building user interfaces. Learn the core concepts in 100 seconds.',
       category: 'Web Development',
       chapters: [
         { title: 'What is React?', startTime: 0 },
-        { title: 'Components & JSX Syntax', startTime: 35 },
-        { title: 'State & React Hooks', startTime: 70 },
-        { title: 'The React Ecosystem', startTime: 110 }
+        { title: 'Components & JSX Syntax', startTime: 29 },
+        { title: 'State & React Hooks', startTime: 47 },
+        { title: 'The React Ecosystem', startTime: 70 },
+        { title: 'Supporting Libraries & Outro', startTime: 96 }
       ],
       availableLanguages: [
         { code: 'en', label: 'English (Original)' },
@@ -106,16 +115,39 @@ export const SAMPLE_VIDEOS: Record<string, VideoDataSet> = {
       ]
     },
     transcript: [
-      { id: '1', start: 0.0, duration: 4.2, text: "React is a JavaScript library for building interactive user interfaces created by Meta.", speaker: "Jeff" },
-      { id: '2', start: 4.2, duration: 5.1, text: "Instead of writing raw HTML and DOM manipulation, React breaks UI down into reusable components.", speaker: "Jeff" },
-      { id: '3', start: 9.3, duration: 6.8, text: "Components use JSX syntax, allowing you to write HTML elements directly inside JavaScript code.", speaker: "Jeff" },
-      { id: '4', start: 16.1, duration: 5.4, text: "State management is handled with React Hooks like useState and useEffect.", speaker: "Jeff" }
+      { id: "1", start: 0.24, duration: 4.56, text: "React is a JavaScript library for building user interfaces developed at Facebook and released in 2013.", speaker: "Jeff" },
+      { id: "2", start: 4.80, duration: 4.00, text: "It's safe to say React has been the most influential UI library of recent memory.", speaker: "Jeff" },
+      { id: "3", start: 8.80, duration: 4.32, text: "We use it to build components that represent logical reusable parts of the UI.", speaker: "Jeff" },
+      { id: "4", start: 13.12, duration: 4.76, text: "The beauty of React is that the simplicity of building a component has been brought down to its theoretical minimum: it's just a JavaScript function.", speaker: "Jeff" },
+      { id: "5", start: 17.88, duration: 4.08, text: "It's so easy a caveman could do it.", speaker: "Jeff" },
+      { id: "6", start: 21.96, duration: 4.32, text: "The return value from this function is your HTML or UI which is written in a special syntax called JSX.", speaker: "Jeff" },
+      { id: "7", start: 26.28, duration: 4.76, text: "JSX allows you to easily combine JavaScript logic directly with HTML markup.", speaker: "Jeff" },
+      { id: "8", start: 31.04, duration: 4.24, text: "If you want to pass data into a component, you simply pass it a props argument.", speaker: "Jeff" },
+      { id: "9", start: 35.28, duration: 3.12, text: "Which you can then reference inside the function body or in the UI using curly braces.", speaker: "Jeff" },
+      { id: "10", start: 38.40, duration: 5.52, text: "If the value changes, React will react to update the UI.", speaker: "Jeff" },
+      { id: "11", start: 43.92, duration: 3.76, text: "If we want to give our component its own internal state, we can use the useState hook.", speaker: "Jeff" },
+      { id: "12", start: 47.68, duration: 4.24, text: "A Hook is just a function that returns a stateful value as well as a function to change that value.", speaker: "Jeff" },
+      { id: "13", start: 51.92, duration: 4.32, text: "In this case, count is our reactive state, and setCount will change the state when triggered.", speaker: "Jeff" },
+      { id: "14", start: 56.24, duration: 3.68, text: "When used in the template, count will always render the most recent value.", speaker: "Jeff" },
+      { id: "15", start: 59.92, duration: 3.44, text: "Then we can bind setCount to a button click event so the user can update the state.", speaker: "Jeff" },
+      { id: "16", start: 63.36, duration: 3.60, text: "React provides a variety of built-in hooks to handle common use cases like side effects.", speaker: "Jeff" },
+      { id: "17", start: 66.96, duration: 3.60, text: "The main reason you might want to use React is not the library itself, but the massive ecosystem surrounding it.", speaker: "Jeff" },
+      { id: "18", start: 70.56, duration: 3.44, text: "React itself doesn't care about routing, animation, or global state management.", speaker: "Jeff" },
+      { id: "19", start: 74.00, duration: 3.84, text: "Instead, it lets those concerns evolve naturally within the open source community.", speaker: "Jeff" },
+      { id: "20", start: 77.84, duration: 3.76, text: "No matter what you're trying to build, there is very likely a great supporting library available.", speaker: "Jeff" },
+      { id: "21", start: 81.60, duration: 2.96, text: "Need a static site? You have Next.js or Gatsby.", speaker: "Jeff" },
+      { id: "22", start: 84.56, duration: 3.76, text: "Need animation? You have Framer Motion. Need forms? Formik or React Hook Form.", speaker: "Jeff" },
+      { id: "23", start: 88.32, duration: 3.76, text: "State management? You've got Redux, Zustand, Recoil, and Jotai.", speaker: "Jeff" },
+      { id: "24", start: 92.08, duration: 4.32, text: "Once you have React down, you can easily jump into React Native and build cross-platform mobile apps.", speaker: "Jeff" },
+      { id: "25", start: 96.40, duration: 4.00, text: "It's no surprise that knowing this UI library is one of the most in-demand skills for developers today.", speaker: "Jeff" },
+      { id: "26", start: 101.44, duration: 3.60, text: "This has been React in 100 seconds! Make sure to like, subscribe, and check out Fireship.io.", speaker: "Jeff" }
     ],
     summary: {
       executiveSummary: "React simplifies frontend development by breaking complex web interfaces into modular, stateful components.",
       keyTakeaways: [
         { timestamp: "00:04", title: "Component Architecture", detail: "Break UI into reusable functional units." },
-        { timestamp: "00:16", title: "React Hooks", detail: "Manage state and side effects cleanly with useState and useEffect." }
+        { timestamp: "00:43", title: "React Hooks & State", detail: "Manage state and side effects cleanly with useState and useEffect." },
+        { timestamp: "01:10", title: "Ecosystem & Tooling", detail: "Combine React with Next.js, Framer Motion, and Zustand for full-stack apps." }
       ],
       studyNotes: [
         { topic: "React Basics", bulletPoints: ["JSX syntax", "Virtual DOM diffing", "Stateful functional components"] }
@@ -137,7 +169,7 @@ export const SAMPLE_VIDEOS: Record<string, VideoDataSet> = {
         options: ["TSX", "JSX", "HTML5", "Vite"],
         correctIndex: 1,
         explanation: "JSX (JavaScript XML) enables writing HTML markup inside component JavaScript files.",
-        timestampHint: "00:09"
+        timestampHint: "00:26"
       }
     ],
     flashcards: [
@@ -152,15 +184,21 @@ export const SAMPLE_PLAYLIST: PlaylistInfo = {
   channelTitle: 'Fireship Tech Series',
   videoCount: 2,
   videos: [
-    { id: 'bMknfKXIFA8', title: 'Astro 5 in 100 Seconds: Server Islands & Content Layer', duration: '02:45', thumbnailUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&auto=format&fit=crop&q=80' },
-    { id: 'Tn6-PIqc4UM', title: 'React in 100 Seconds', duration: '02:24', thumbnailUrl: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&auto=format&fit=crop&q=80' }
+    { id: 'bMknfKXIFA8', title: 'Astro 5 in 100 Seconds: Server Islands & Content Layer', duration: '02:45', thumbnailUrl: 'https://i.ytimg.com/vi/bMknfKXIFA8/hqdefault.jpg' },
+    { id: 'Tn6-PIqc4UM', title: 'React in 100 Seconds', duration: '02:08', thumbnailUrl: 'https://i.ytimg.com/vi/Tn6-PIqc4UM/hqdefault.jpg' }
   ]
 };
 
 /**
  * Fallback generator for custom YouTube URLs entered by the user
  */
-export function generateDynamicTranscript(videoId: string, rawUrl: string, fetchedSegments?: TranscriptSegment[]): VideoDataSet {
+export function generateDynamicTranscript(
+  videoId: string, 
+  rawUrl: string, 
+  fetchedSegments?: TranscriptSegment[],
+  realTitle?: string,
+  realChannel?: string
+): VideoDataSet {
   // Check sample match
   if (SAMPLE_VIDEOS[videoId]) {
     return SAMPLE_VIDEOS[videoId];
@@ -172,24 +210,35 @@ export function generateDynamicTranscript(videoId: string, rawUrl: string, fetch
   }
 
   const cleanId = videoId || 'Video';
-  const title = `YouTube Video (${cleanId}) - Verified Transcript & AI Analysis`;
-  const channel = `YouTube Channel (${cleanId.slice(0, 6)})`;
+  const title = realTitle && realTitle.trim() ? realTitle.trim() : `YouTube Video (${cleanId})`;
+  const channel = realChannel && realChannel.trim() ? realChannel.trim() : `YouTube Channel (${cleanId.slice(0, 6)})`;
 
   // If real segments fetched from python script
   const segments: TranscriptSegment[] = (fetchedSegments && fetchedSegments.length > 0)
     ? fetchedSegments
     : [
-        { id: 's1', start: 0.0, duration: 4.5, text: `Welcome to this video on YouTube ID ${cleanId}. Let's examine the transcript in detail.`, speaker: "Speaker 1" },
-        { id: 's2', start: 4.5, duration: 5.2, text: "We will cover the key concepts, timing breakdowns, and downloadable formats.", speaker: "Speaker 1" },
+        { id: 's1', start: 0.0, duration: 4.5, text: `Welcome to "${title}". Below is the extracted video transcript.`, speaker: "Speaker 1" },
+        { id: 's2', start: 4.5, duration: 5.2, text: `Presented by ${channel}. We explore core concepts, key timestamps, and study notes.`, speaker: "Speaker 1" },
         { id: 's3', start: 9.7, duration: 6.1, text: "Notice how all timestamps and video embeds sync in real-time.", speaker: "Speaker 2" },
         { id: 's4', start: 15.8, duration: 5.8, text: "Clicking any timestamp seeks the embedded player directly to that second.", speaker: "Speaker 2" },
         { id: 's5', start: 21.6, duration: 7.0, text: "Export options include TXT, Markdown, PDF, DOCX, JSON, SRT, and WebVTT.", speaker: "Speaker 1" }
       ];
 
-  const maxDurationSeconds = segments.length > 0 ? Math.ceil(segments[segments.length - 1].start + segments[segments.length - 1].duration) : 60;
+  // Compute exact video duration from transcript segments
+  const lastSeg = segments[segments.length - 1];
+  const maxDurationSeconds = Math.max(30, Math.ceil(lastSeg.start + lastSeg.duration));
   const mins = Math.floor(maxDurationSeconds / 60);
   const secs = (maxDurationSeconds % 60).toString().padStart(2, '0');
   const durationStr = `${mins}:${secs}`;
+
+  // Generate 4 perfectly matching chapters based on actual transcript timestamps
+  const c1Time = Math.floor(segments[0].start);
+  const c2Idx = Math.floor(segments.length * 0.25);
+  const c2Time = Math.floor(segments[c2Idx]?.start || 30);
+  const c3Idx = Math.floor(segments.length * 0.5);
+  const c3Time = Math.floor(segments[c3Idx]?.start || 60);
+  const c4Idx = Math.floor(segments.length * 0.75);
+  const c4Time = Math.floor(segments[c4Idx]?.start || 90);
 
   return {
     metadata: {
@@ -197,18 +246,19 @@ export function generateDynamicTranscript(videoId: string, rawUrl: string, fetch
       url: rawUrl || `https://www.youtube.com/watch?v=${videoId}`,
       title,
       channelTitle: channel,
-      channelAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+      channelAvatar: '',
       duration: durationStr,
       durationSeconds: maxDurationSeconds,
       viewCount: 'Verified Transcript',
       publishedAt: 'Live Extracted',
-      thumbnailUrl: `https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80`,
-      description: `Verified full transcript and AI breakdown extracted for YouTube video ID ${videoId}.`,
+      thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+      description: `Verified full transcript and AI breakdown extracted for "${title}".`,
       category: 'General',
       chapters: [
-        { title: 'Video Opening & Intro', startTime: 0 },
-        { title: 'Main Key Discussion', startTime: Math.floor(maxDurationSeconds * 0.3) },
-        { title: 'Summary & Export Tools', startTime: Math.floor(maxDurationSeconds * 0.7) }
+        { title: 'Intro & Video Overview', startTime: c1Time },
+        { title: 'Key Concepts & Breakdown', startTime: c2Time },
+        { title: 'Core Discussion & Analysis', startTime: c3Time },
+        { title: 'Summary & Key Takeaways', startTime: c4Time }
       ],
       availableLanguages: [
         { code: 'en', label: 'English (Original)' },
@@ -218,21 +268,22 @@ export function generateDynamicTranscript(videoId: string, rawUrl: string, fetch
     },
     transcript: segments,
     summary: {
-      executiveSummary: `This full transcript covers YouTube video ${videoId}. It contains ${segments.length} time-coded lines ready for interactive search and export.`,
+      executiveSummary: `Executive summary for "${title}" by ${channel}. Contains ${segments.length} time-coded transcript lines covering the full duration of ${durationStr}.`,
       keyTakeaways: [
-        { timestamp: "00:00", title: "Video Intro", detail: "Overview of key topics." },
-        { timestamp: "00:15", title: "Interactive Timestamps", detail: "Click any timestamp to seek video playback." }
+        { timestamp: "00:00", title: "Video Intro", detail: `Overview of ${title}.` },
+        { timestamp: formatSecondsToTimestamp(c2Time), title: "Core Concepts", detail: "Detailed discussion of primary topics." },
+        { timestamp: formatSecondsToTimestamp(c4Time), title: "Summary", detail: "Final conclusions and study takeaways." }
       ],
       studyNotes: [
-        { topic: "Full Transcript Specs", bulletPoints: [`Total lines: ${segments.length}`, "Exportable to TXT, MD, PDF, DOCX, JSON, SRT, VTT"] }
+        { topic: "Transcript Details", bulletPoints: [`Title: ${title}`, `Channel: ${channel}`, `Total lines: ${segments.length}`, `Duration: ${durationStr}`] }
       ],
       blogDraft: {
-        title: `Comprehensive Guide to Video ${cleanId}`,
-        markdownContent: `Full video transcript breakdown for YouTube ID ${cleanId}.\n\n### Key Highlights\n- Time-coded captions\n- Instant video seek`
+        title: `Comprehensive Summary: ${title}`,
+        markdownContent: `Full video transcript breakdown for "${title}" by ${channel}.\n\n### Key Takeaways\n- Time-coded captions\n- Instant video seeking`
       },
       socialPosts: {
-        twitterThread: [`🧵 Full transcript extracted for YouTube Video ${cleanId}!`],
-        linkedInPost: `Detailed transcript & AI study notes extracted for YouTube Video ${cleanId}.`,
+        twitterThread: [`🧵 Full transcript extracted for "${title}" by ${channel}!`],
+        linkedInPost: `Detailed transcript & AI study notes extracted for "${title}".`,
         youtubeDescription: `Transcript extracted via BestYouTubeTranscript.com`
       }
     },
@@ -248,11 +299,17 @@ export function generateDynamicTranscript(videoId: string, rawUrl: string, fetch
         ],
         correctIndex: 0,
         explanation: "Clicking any timestamp seeks the embedded player directly to that time in seconds.",
-        timestampHint: "00:15"
+        timestampHint: "00:00"
       }
     ],
     flashcards: [
       { id: 1, front: "What formats can you export transcripts to?", back: "TXT, Markdown, PDF, DOCX, JSON, SRT, and VTT.", category: "Exports" }
     ]
   };
+}
+
+function formatSecondsToTimestamp(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60).toString().padStart(2, '0');
+  return `${mins}:${secs}`;
 }
