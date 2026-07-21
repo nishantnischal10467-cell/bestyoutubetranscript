@@ -1,0 +1,101 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { slug: 'best-youtube-transcript-vs-youtube-built-in' },
+      props: {
+        title: 'Best YouTube Transcript vs YouTube Built-in Transcript',
+        competitor: 'YouTube Built-in Transcript',
+        summary: 'YouTube built-in closed captions are hidden behind side menus, impossible to export directly to PDF or Markdown, and offer zero AI summaries or interactive study quizzes.'
+      }
+    },
+    {
+      params: { slug: 'best-youtube-transcript-vs-otter-ai' },
+      props: {
+        title: 'Best YouTube Transcript vs Otter.ai',
+        competitor: 'Otter.ai',
+        summary: 'Otter.ai requires account sign-ups, monthly subscription limits, and complex uploads. Best YouTube Transcript is 100% free for instant web extractions with no registration.'
+      }
+    },
+    {
+      params: { slug: 'best-youtube-transcript-vs-tactiq' },
+      props: {
+        title: 'Best YouTube Transcript vs Tactiq',
+        competitor: 'Tactiq Chrome Extension',
+        summary: 'Tactiq requires installing heavy browser extensions that slow down your browser. Best YouTube Transcript runs directly in any modern browser on desktop or mobile.'
+      }
+    },
+    {
+      params: { slug: 'best-youtube-transcript-vs-notta' },
+      props: {
+        title: 'Best YouTube Transcript vs Notta',
+        competitor: 'Notta',
+        summary: 'Notta locks multi-format exports like PDF and DOCX behind expensive subscription paywalls. We provide all 7 export formats free of charge.'
+      }
+    }
+  ];
+}
+
+const { title, competitor, summary } = Astro.props;
+---
+
+<Layout title={`${title} - Feature Comparison`}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="space-y-3 border-b border-[var(--color-hairline)] pb-6">
+      <a href="/compare" class="text-xs text-[var(--color-notion-blue)] hover:underline">← Back to Comparisons</a>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">{title}</h1>
+      <p class="text-sm text-[var(--color-ink-muted)]">{summary}</p>
+    </div>
+
+    <!-- Feature Matrix Table (Notion Data Table Style per DESIGN.md ex-data-table-cell) -->
+    <div class="notion-card overflow-hidden">
+      <table class="w-full text-left border-collapse text-xs md:text-sm">
+        <thead>
+          <tr class="bg-[var(--color-paper-soft)] border-b border-[var(--color-hairline)] uppercase text-[10px] font-semibold tracking-wider text-[var(--color-ink-secondary)]">
+            <th class="p-3.5">Feature</th>
+            <th class="p-3.5 text-[#0075de] font-bold">Best YouTube Transcript</th>
+            <th class="p-3.5 text-[var(--color-ink-muted)]">{competitor}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--color-hairline)] text-[var(--color-ink-secondary)]">
+          <tr>
+            <td class="p-3.5 font-medium">Account Required?</td>
+            <td class="p-3.5 font-semibold text-emerald-600">❌ No (100% Free Instant)</td>
+            <td class="p-3.5 text-red-600">⚠️ Yes (Mandatory Sign up)</td>
+          </tr>
+          <tr>
+            <td class="p-3.5 font-medium">Export Formats</td>
+            <td class="p-3.5 font-semibold text-emerald-600">✅ 7 Formats (TXT, MD, PDF, DOCX, JSON, SRT, VTT)</td>
+            <td class="p-3.5">Limited / Paid Only</td>
+          </tr>
+          <tr>
+            <td class="p-3.5 font-medium">Clickable Timestamps</td>
+            <td class="p-3.5 font-semibold text-emerald-600">✅ Instant Video Seeking</td>
+            <td class="p-3.5">Basic / Static</td>
+          </tr>
+          <tr>
+            <td class="p-3.5 font-medium">AI Workflows</td>
+            <td class="p-3.5 font-semibold text-emerald-600">✅ Executive Summary, Quiz, Flashcards, Chat</td>
+            <td class="p-3.5">Paid add-on</td>
+          </tr>
+          <tr>
+            <td class="p-3.5 font-medium">Design Aesthetic</td>
+            <td class="p-3.5 font-semibold text-emerald-600">🎨 Notion-Inspired Paper Soft Calm</td>
+            <td class="p-3.5">Cluttered / Ads</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CTA -->
+    <div class="p-6 rounded-xl border border-[var(--color-notion-blue)] bg-blue-50 dark:bg-blue-950/40 text-center space-y-3">
+      <h3 class="font-bold text-lg text-[var(--color-ink)]">Try the Best YouTube Transcript Experience Today</h3>
+      <p class="text-xs text-[var(--color-ink-muted)] max-w-lg mx-auto">No extensions to install. No credit cards. Instant YouTube video transcript extraction in seconds.</p>
+      <a href="/#app" class="inline-block px-5 py-2.5 rounded-lg bg-[#0075de] text-white text-xs font-semibold hover:bg-[#005bab] transition-all">
+        Extract Your First Transcript Free →
+      </a>
+    </div>
+  </div>
+</Layout>

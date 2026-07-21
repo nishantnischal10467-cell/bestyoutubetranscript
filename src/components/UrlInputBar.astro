@@ -1,0 +1,124 @@
+---
+---
+
+<div class="w-full max-w-3xl mx-auto px-4">
+  <form id="byt-url-form" class="relative flex items-center shadow-sm rounded-xl overflow-hidden border border-[var(--color-hairline)] bg-[var(--color-surface)] focus-within:border-[var(--color-notion-blue)] focus-within:ring-2 focus-within:ring-[#0075de]/20 transition-all">
+    <!-- Input Icon -->
+    <div class="pl-4 pr-2 text-[var(--color-ink-faint)]">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+      </svg>
+    </div>
+
+    <!-- Main Input -->
+    <input
+      id="byt-url-input"
+      type="text"
+      placeholder="Paste any YouTube video or playlist URL (e.g. youtube.com/watch?v=bMknfKXIFA8)"
+      class="w-full py-4 pr-32 text-sm md:text-base bg-transparent text-[var(--color-ink)] placeholder-[var(--color-ink-faint)] focus:outline-none"
+      autocomplete="off"
+    />
+
+    <!-- Quick Actions -->
+    <div class="absolute right-2 flex items-center gap-1.5">
+      <button
+        id="byt-paste-btn"
+        type="button"
+        class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium text-[var(--color-ink-secondary)] bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] hover:bg-[var(--color-surface-hover)] transition-colors"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        <span>Paste</span>
+      </button>
+
+      <button
+        type="submit"
+        class="px-4 py-2 rounded-lg bg-[#0075de] hover:bg-[#005bab] text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5"
+      >
+        <span>Extract</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </button>
+    </div>
+  </form>
+
+  <!-- Preset Sample Badges -->
+  <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
+    <span class="text-[var(--color-ink-muted)]">Try demo samples:</span>
+
+    <button
+      type="button"
+      data-sample="Astro5In100Sec"
+      class="sample-btn px-2.5 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-hairline)] text-[var(--color-ink-secondary)] hover:border-[var(--color-notion-blue)] hover:text-[var(--color-notion-blue)] transition-all flex items-center gap-1"
+    >
+      <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+      <span>Astro 5 in 100 Sec</span>
+    </button>
+
+    <button
+      type="button"
+      data-sample="React100Sec"
+      class="sample-btn px-2.5 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-hairline)] text-[var(--color-ink-secondary)] hover:border-[var(--color-notion-blue)] hover:text-[var(--color-notion-blue)] transition-all flex items-center gap-1"
+    >
+      <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+      <span>React in 100 Sec</span>
+    </button>
+
+    <button
+      type="button"
+      id="byt-playlist-demo-btn"
+      class="px-2.5 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-hairline)] text-[var(--color-ink-secondary)] hover:border-[var(--color-notion-blue)] hover:text-[var(--color-notion-blue)] transition-all flex items-center gap-1"
+    >
+      <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+      <span>Playlist Demo (2 Videos)</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Clipboard Paste Handler
+  const pasteBtn = document.getElementById('byt-paste-btn');
+  const inputEl = document.getElementById('byt-url-input') as HTMLInputElement;
+
+  if (pasteBtn && inputEl) {
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          inputEl.value = text;
+          inputEl.focus();
+          if (window.showToast) window.showToast('URL pasted from clipboard!', 'success');
+        }
+      } catch (err) {
+        if (window.showToast) window.showToast('Please press Ctrl+V to paste', 'info');
+      }
+    });
+  }
+
+  // Sample Buttons Handler
+  document.querySelectorAll('.sample-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const sampleKey = (e.currentTarget as HTMLElement).getAttribute('data-sample');
+      if (sampleKey && window.loadSampleVideo) {
+        window.loadSampleVideo(sampleKey);
+      }
+    });
+  });
+
+  document.getElementById('byt-playlist-demo-btn')?.addEventListener('click', () => {
+    if (window.openPlaylistDrawer) {
+      window.openPlaylistDrawer();
+    }
+  });
+
+  // Submit Handler
+  document.getElementById('byt-url-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = inputEl?.value.trim();
+    if (val && window.processUrlInput) {
+      window.processUrlInput(val);
+    }
+  });
+</script>

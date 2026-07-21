@@ -1,0 +1,92 @@
+---
+---
+
+<div id="byt-history-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+  <div class="w-full max-w-lg bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+    <!-- Header -->
+    <div class="p-4 border-b border-[var(--color-hairline)] flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[var(--color-notion-blue)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h3 class="font-semibold text-base text-[var(--color-ink)]">Recent Transcripts & Favorites</h3>
+      </div>
+      <button id="close-history-btn" class="p-1 rounded-md text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-hover)]">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- History Content -->
+    <div id="history-items-container" class="flex-grow overflow-y-auto p-4 space-y-3">
+      <!-- Items dynamically populated via JS script -->
+    </div>
+
+    <!-- Footer -->
+    <div class="p-3 border-t border-[var(--color-hairline)] bg-[var(--color-paper-soft)] flex items-center justify-between text-xs">
+      <span class="text-[var(--color-ink-muted)]">Saved locally in browser</span>
+      <button id="clear-history-btn" class="text-red-600 hover:text-red-700 font-medium">Clear History</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const historyModal = document.getElementById('byt-history-modal');
+  const closeHistoryBtn = document.getElementById('close-history-btn');
+  const clearHistoryBtn = document.getElementById('clear-history-btn');
+  const historyContainer = document.getElementById('history-items-container');
+
+  closeHistoryBtn?.addEventListener('click', () => {
+    historyModal?.classList.add('hidden');
+  });
+
+  historyModal?.addEventListener('click', (e) => {
+    if (e.target === historyModal) {
+      historyModal.classList.add('hidden');
+    }
+  });
+
+  clearHistoryBtn?.addEventListener('click', () => {
+    localStorage.removeItem('byt_history');
+    renderHistory();
+    if (window.showToast) window.showToast('History cleared', 'info');
+  });
+
+  export function renderHistory() {
+    if (!historyContainer) return;
+    const historyRaw = localStorage.getItem('byt_history');
+    const items = historyRaw ? JSON.parse(historyRaw) : [
+      { id: 'Astro5In100Sec', title: 'Astro 5 in 100 Seconds: Server Islands & Content Layer', channel: 'Fireship', time: '02:45', isFav: true },
+      { id: 'React100Sec', title: 'React in 100 Seconds', channel: 'Fireship', time: '02:24', isFav: false }
+    ];
+
+    if (items.length === 0) {
+      historyContainer.innerHTML = `<div class="text-center py-8 text-sm text-[var(--color-ink-muted)]">No recent history yet. Extracted YouTube videos will appear here.</div>`;
+      return;
+    }
+
+    historyContainer.innerHTML = items.map((item: any) => `
+      <div class="flex items-center justify-between p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:border-[var(--color-notion-blue)] transition-all group">
+        <div class="flex items-center gap-3 cursor-pointer flex-grow min-w-0" onclick="window.loadSampleVideo('${item.id}'); document.getElementById('byt-history-modal').classList.add('hidden');">
+          <div class="w-8 h-8 rounded bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-xs flex-shrink-0">
+            ▶
+          </div>
+          <div class="min-w-0">
+            <h4 class="text-xs font-semibold text-[var(--color-ink)] truncate group-hover:text-[var(--color-notion-blue)] transition-colors">${item.title}</h4>
+            <div class="flex items-center gap-2 text-[10px] text-[var(--color-ink-muted)] mt-0.5">
+              <span>${item.channel}</span>
+              <span>•</span>
+              <span>${item.time}</span>
+            </div>
+          </div>
+        </div>
+        <button class="p-1 text-amber-400 hover:scale-110 transition-transform" onclick="window.showToast('Updated favorites!', 'success')">
+          ${item.isFav ? '★' : '☆'}
+        </button>
+      </div>
+    `).join('');
+  }
+
+  renderHistory();
+</script>

@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { slug: 'how-to-extract-and-export-youtube-transcripts' },
+      props: {
+        title: 'How to Extract and Export YouTube Transcripts to PDF and DOCX',
+        date: 'July 2026',
+        category: 'Guides',
+        content: `
+          Extracting text transcripts from YouTube videos is one of the most effective ways to read long podcasts, analyze lectures, or convert video content into structured notes.
+
+          ### Step 1: Copy Any YouTube URL
+          Head to YouTube on web or mobile and copy the link to any video, Short, or playlist.
+
+          ### Step 2: Paste into Best YouTube Transcript
+          Paste the URL into our input bar at the top of the homepage. The system automatically detects the video metadata, channel details, duration, and time-coded transcript.
+
+          ### Step 3: Choose Your Export Format
+          Click **Export Transcript** to choose from 7 supported formats:
+          - **Plain Text (.txt)** for quick copying.
+          - **Markdown (.md)** for Notion, Obsidian, or GitHub.
+          - **PDF Document** for clean printable reading.
+          - **Word (.docx)** for Microsoft Office.
+          - **SRT / VTT** for video subtitles.
+        `
+      }
+    },
+    {
+      params: { slug: 'turn-youtube-videos-into-seo-blog-posts' },
+      props: {
+        title: 'Turn YouTube Videos into High-Ranking SEO Blog Posts using AI',
+        date: 'July 2026',
+        category: 'AI Workflows',
+        content: `
+          Content creators and marketers frequently waste hours transcribing YouTube videos manually. By leveraging Best YouTube Transcript's built-in AI Workbench, you can auto-generate structured blog post drafts in seconds.
+
+          ### Key Steps:
+          1. Extract the transcript using BestYouTubeTranscript.com.
+          2. Click the **AI Summary & Notes** tab.
+          3. Copy the pre-computed **Blog Post Draft** formatted in clean Markdown.
+          4. Publish directly to WordPress, Ghost, Astro, or Next.js!
+        `
+      }
+    },
+    {
+      params: { slug: 'study-10x-faster-with-transcripts-and-quizzes' },
+      props: {
+        title: 'How to Study 10x Faster with YouTube Transcripts & Interactive Quizzes',
+        date: 'July 2026',
+        category: 'Productivity',
+        content: `
+          Students and developers spend hours watching 2-hour lectures. Using time-coded interactive transcripts and AI study quizzes helps retain information 10x faster.
+
+          ### Active Recall with AI Quizzes:
+          - Open the **Quiz & Flashcards** tab in Best YouTube Transcript.
+          - Test your retention with 5 multiple-choice questions per video.
+          - Review instant feedback and timestamp hints to jump back to difficult concepts.
+        `
+      }
+    }
+  ];
+}
+
+const { title, date, category, content } = Astro.props;
+---
+
+<Layout title={`${title} - Best YouTube Transcript Blog`}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="space-y-4 border-b border-[var(--color-hairline)] pb-6">
+      <div class="flex items-center gap-2 text-xs">
+        <a href="/blog" class="text-[var(--color-notion-blue)] hover:underline">← Back to Blog</a>
+        <span>•</span>
+        <span class="font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">{category}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)] leading-tight">{title}</h1>
+      <div class="text-xs text-[var(--color-ink-faint)]">Published on {date} by Best YouTube Transcript Team</div>
+    </div>
+
+    <!-- Article Content styled Notion-like -->
+    <div class="prose prose-slate dark:prose-invert max-w-none text-sm leading-relaxed text-[var(--color-ink-secondary)] space-y-4 font-normal">
+      <div set:html={content.replace(/\n\n/g, '<br/><br/>').replace(/### (.*)/g, '<h3 class="font-bold text-lg text-[var(--color-ink)] mt-6 mb-2">$1</h3>')} />
+    </div>
+
+    <!-- CTA Box -->
+    <div class="p-6 rounded-xl border border-[var(--color-notion-blue)] bg-blue-50 dark:bg-blue-950/40 space-y-3">
+      <h3 class="font-bold text-base text-[var(--color-ink)]">Try Best YouTube Transcript Free</h3>
+      <p class="text-xs text-[var(--color-ink-muted)]">Extract closed captions and generate AI study notes from any YouTube video in seconds.</p>
+      <a href="/#app" class="inline-block px-4 py-2 rounded-lg bg-[#0075de] text-white text-xs font-semibold hover:bg-[#005bab] transition-colors">
+        Extract Transcript Now →
+      </a>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Documentation & Keyboard Shortcuts - Best YouTube Transcript">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Docs Header -->
+    <div class="space-y-3 border-b border-[var(--color-hairline)] pb-6">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">Documentation & Guide</h1>
+      <p class="text-sm text-[var(--color-ink-muted)]">Everything you need to know about using Best YouTube Transcript, keyboard shortcuts, and export specs.</p>
+    </div>
+
+    <!-- Keyboard Shortcuts Section -->
+    <div id="shortcuts" class="space-y-4">
+      <h2 class="text-xl font-bold text-[var(--color-ink)] flex items-center gap-2">
+        <span>⌨️</span>
+        <span>Keyboard Shortcuts</span>
+      </h2>
+      <div class="notion-card p-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm">
+          <div class="flex items-center justify-between p-2 rounded bg-[var(--color-paper-soft)] border border-[var(--color-hairline)]">
+            <span>Command Palette</span>
+            <kbd class="px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs">⌘ K / Ctrl+K</kbd>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded bg-[var(--color-paper-soft)] border border-[var(--color-hairline)]">
+            <span>Focus Search Bar</span>
+            <kbd class="px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs">/</kbd>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded bg-[var(--color-paper-soft)] border border-[var(--color-hairline)]">
+            <span>Toggle Timestamps</span>
+            <kbd class="px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs">T</kbd>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded bg-[var(--color-paper-soft)] border border-[var(--color-hairline)]">
+            <span>AI Executive Summary</span>
+            <kbd class="px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs">⌘ J</kbd>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded bg-[var(--color-paper-soft)] border border-[var(--color-hairline)]">
+            <span>Export Markdown</span>
+            <kbd class="px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs">⌘ E</kbd>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded bg-[var(--color-paper-soft)] border border-[var(--color-hairline)]">
+            <span>Toggle Dark Theme</span>
+            <kbd class="px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs">⌘ ⇧ D</kbd>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supported YouTube URLs -->
+    <div class="space-y-4">
+      <h2 class="text-xl font-bold text-[var(--color-ink)] flex items-center gap-2">
+        <span>🔗</span>
+        <span>Supported URL Formats</span>
+      </h2>
+      <div class="notion-card p-5 space-y-3 text-xs md:text-sm">
+        <p class="text-[var(--color-ink-muted)]">Best YouTube Transcript supports all standard YouTube URL structures:</p>
+        <ul class="space-y-2 font-mono text-xs text-[var(--color-notion-blue)] bg-[var(--color-paper-soft)] p-3 rounded-lg border border-[var(--color-hairline)]">
+          <li>https://www.youtube.com/watch?v=d96cjJhvlMA</li>
+          <li>https://youtu.be/d96cjJhvlMA</li>
+          <li>https://www.youtube.com/shorts/d96cjJhvlMA</li>
+          <li>https://www.youtube.com/embed/d96cjJhvlMA</li>
+          <li>https://www.youtube.com/playlist?list=PLrAXtmErZgOdP...</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Export Formats Specifications -->
+    <div class="space-y-4">
+      <h2 class="text-xl font-bold text-[var(--color-ink)] flex items-center gap-2">
+        <span>📄</span>
+        <span>Export Specifications</span>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+        <div class="notion-card p-4 space-y-2">
+          <h3 class="font-bold text-[var(--color-ink)]">Plain Text (.txt)</h3>
+          <p class="text-[var(--color-ink-muted)]">Clean time-stamped plain text file suitable for any text editor or LLM prompt input.</p>
+        </div>
+
+        <div class="notion-card p-4 space-y-2">
+          <h3 class="font-bold text-[var(--color-ink)]">Markdown (.md)</h3>
+          <p class="text-[var(--color-ink-muted)]">Formatted with Markdown headings, metadata callouts, inline timestamp code blocks, and bold speaker labels.</p>
+        </div>
+
+        <div class="notion-card p-4 space-y-2">
+          <h3 class="font-bold text-[var(--color-ink)]">PDF & Word Document</h3>
+          <p class="text-[var(--color-ink-muted)]">Printable formatted document with headers, channel details, and custom line styling.</p>
+        </div>
+
+        <div class="notion-card p-4 space-y-2">
+          <h3 class="font-bold text-[var(--color-ink)]">SRT & WebVTT Subtitles</h3>
+          <p class="text-[var(--color-ink-muted)]">Standard subtitle format with millisecond time-codes ready for Premiere Pro, Final Cut, or DaVinci Resolve.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

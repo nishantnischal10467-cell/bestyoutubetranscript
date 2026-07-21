@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const comparisons = [
+  {
+    slug: 'best-youtube-transcript-vs-youtube-built-in',
+    title: 'Best YouTube Transcript vs. YouTube Built-in Transcript',
+    description: 'Why native YouTube transcripts are painful to copy, lack search formatting, and lack AI summaries.',
+    badge: 'Popular'
+  },
+  {
+    slug: 'best-youtube-transcript-vs-otter-ai',
+    title: 'Best YouTube Transcript vs. Otter.ai',
+    description: 'Comparing zero-registration instant YouTube transcript downloads vs Otter.ai paid subscriptions.',
+    badge: 'Alternative'
+  },
+  {
+    slug: 'best-youtube-transcript-vs-tactiq',
+    title: 'Best YouTube Transcript vs. Tactiq',
+    description: 'Why you don’t need a browser extension to extract YouTube transcripts and AI flashcards.',
+    badge: 'Extension-Free'
+  },
+  {
+    slug: 'best-youtube-transcript-vs-notta',
+    title: 'Best YouTube Transcript vs. Notta',
+    description: 'Feature-by-feature comparison of Notion-styled transcript exports and study quizzes.',
+    badge: 'Aesthetic'
+  }
+];
+---
+
+<Layout title="Competitor Comparisons - Best YouTube Transcript">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">How Best YouTube Transcript Compares</h1>
+      <p class="text-sm text-[var(--color-ink-muted)]">See why students, creators, and researchers prefer our clean, Notion-inspired tool.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {comparisons.map(c => (
+        <a href={`/compare/${c.slug}`} class="notion-card p-6 space-y-3 hover:border-[var(--color-notion-blue)] transition-all group">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-[#0075de] dark:bg-blue-950 dark:text-blue-300">{c.badge}</span>
+            <span class="text-xs font-semibold text-[var(--color-notion-blue)] group-hover:translate-x-1 transition-transform">Read →</span>
+          </div>
+          <h2 class="font-bold text-base text-[var(--color-ink)] group-hover:text-[var(--color-notion-blue)] transition-colors">{c.title}</h2>
+          <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">{c.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,727 @@
+---
+import PlaylistDrawer from './PlaylistDrawer.astro';
+---
+
+<div id="app" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors duration-200">
+  <!-- Top Workspace Bar (Video Header Info) -->
+  <div id="video-header-card" class="mb-6 p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <img
+        id="channel-avatar"
+        src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80"
+        alt="Channel Avatar"
+        class="w-11 h-11 rounded-full object-cover border border-[var(--color-hairline)] flex-shrink-0"
+      />
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 id="video-title" class="font-bold text-base md:text-lg text-[var(--color-ink)] line-clamp-1">
+            Astro 5 in 100 Seconds: Server Islands & Content Layer
+          </h2>
+        </div>
+        <div class="flex items-center gap-2.5 text-xs text-[var(--color-ink-muted)] mt-0.5">
+          <span id="channel-name" class="font-semibold text-[var(--color-ink-secondary)]">Fireship</span>
+          <span>•</span>
+          <span id="video-duration">02:45</span>
+          <span>•</span>
+          <span id="view-count">620K views</span>
+          <span>•</span>
+          <span id="published-date">1 month ago</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Export & Favorite Buttons -->
+    <div class="flex items-center gap-2 self-start md:self-auto">
+      <button
+        id="quick-fav-btn"
+        type="button"
+        class="p-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:border-amber-400 text-amber-400 text-sm font-medium transition-all"
+        title="Save to Favorites"
+      >
+        ★ Favorite
+      </button>
+
+      <button
+        id="open-export-modal-btn"
+        type="button"
+        class="px-4 py-2 rounded-lg bg-[#0075de] hover:bg-[#005bab] text-white text-xs md:text-sm font-semibold shadow-xs transition-all flex items-center gap-1.5"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        <span>Export Transcript</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main 2-Column Split Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- LEFT COLUMN: Video Player & Chapters (5 Columns on Desktop) -->
+    <div class="lg:col-span-5 space-y-4">
+      <!-- YouTube Video Player Container -->
+      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-md border border-[var(--color-hairline)]">
+        <iframe
+          id="yt-player-iframe"
+          src="https://www.youtube-nocookie.com/embed/bMknfKXIFA8?enablejsapi=1"
+          title="YouTube Video Player"
+          class="w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Video Chapters & Summary Pills -->
+      <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">Video Chapters</h3>
+          <span id="chapter-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-notion-blue)]">4 Chapters</span>
+        </div>
+
+        <div id="chapters-container" class="flex flex-wrap gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Transcript & AI Workbench (7 Columns on Desktop) -->
+    <div class="lg:col-span-7 space-y-4">
+      <!-- Workspace Tabs: Transcript | AI Workbench | Quiz & Flashcards -->
+      <div class="flex items-center border-b border-[var(--color-hairline)] gap-1 text-sm font-medium">
+        <button
+          id="tab-transcript-btn"
+          type="button"
+          class="workspace-tab px-4 py-2.5 border-b-2 border-[#0075de] text-[#0075de] font-semibold transition-all flex items-center gap-2"
+        >
+          <span>📜 Transcript</span>
+        </button>
+
+        <button
+          id="tab-summary-btn"
+          type="button"
+          class="workspace-tab px-4 py-2.5 border-b-2 border-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-2"
+        >
+          <span>✨ AI Summary & Notes</span>
+        </button>
+
+        <button
+          id="tab-quiz-btn"
+          type="button"
+          class="workspace-tab px-4 py-2.5 border-b-2 border-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-2"
+        >
+          <span>🧠 Quiz & Flashcards</span>
+        </button>
+
+        <button
+          id="tab-chat-btn"
+          type="button"
+          class="workspace-tab px-4 py-2.5 border-b-2 border-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-2"
+        >
+          <span>💬 Chat with Video</span>
+        </button>
+      </div>
+
+      <!-- VIEW 1: Transcript Container -->
+      <div id="view-transcript" class="space-y-3">
+        <!-- Transcript Controls Toolbar -->
+        <div class="p-3 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <!-- Search Box inside Transcript -->
+          <div class="relative flex items-center min-w-[200px] flex-grow sm:flex-grow-0">
+            <input
+              id="transcript-search-input"
+              type="text"
+              placeholder="Search transcript..."
+              class="w-full pl-8 pr-16 py-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] text-[var(--color-ink)] placeholder-[var(--color-ink-faint)] focus:outline-none focus:border-[var(--color-notion-blue)]"
+            />
+            <svg class="w-4 h-4 absolute left-2.5 text-[var(--color-ink-faint)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <div id="search-counter" class="absolute right-2 text-[10px] text-[var(--color-ink-muted)] font-mono"></div>
+          </div>
+
+          <!-- Options Toggles -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <!-- Timestamps Toggle -->
+            <button
+              id="toggle-timestamps-btn"
+              type="button"
+              class="px-2.5 py-1 rounded-md border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:bg-[var(--color-surface-hover)] text-[var(--color-ink-secondary)] font-medium transition-colors flex items-center gap-1"
+            >
+              <span>⏱️ Timestamps: <strong id="timestamp-status" class="text-[var(--color-notion-blue)]">ON</strong></span>
+            </button>
+
+            <!-- Language Dropdown -->
+            <select
+              id="language-select"
+              class="px-2.5 py-1 rounded-md border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] text-[var(--color-ink-secondary)] font-medium focus:outline-none"
+            >
+              <option value="en">English (Original)</option>
+              <option value="es">Spanish (Auto)</option>
+              <option value="fr">French (Auto)</option>
+              <option value="de">German (Auto)</option>
+            </select>
+
+            <!-- View Mode Switcher -->
+            <select
+              id="view-mode-select"
+              class="px-2.5 py-1 rounded-md border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] text-[var(--color-ink-secondary)] font-medium focus:outline-none"
+            >
+              <option value="timestamped">Timestamp View</option>
+              <option value="paragraph">Paragraph View</option>
+              <option value="compact">Compact View</option>
+            </select>
+
+            <!-- Copy All Button -->
+            <button
+              id="copy-all-btn"
+              type="button"
+              class="px-2.5 py-1 rounded-md border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-[var(--color-ink)] font-medium transition-colors flex items-center gap-1"
+            >
+              <span>📋 Copy All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Transcript List Display -->
+        <div
+          id="transcript-content-box"
+          class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] max-h-[550px] overflow-y-auto space-y-3 font-normal text-sm leading-relaxed"
+        >
+          <!-- Segments populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- VIEW 2: AI Summary & Notes -->
+      <div id="view-summary" class="hidden space-y-4">
+        <div class="p-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="p-1 rounded bg-purple-100 text-purple-600 dark:bg-purple-950 dark:text-purple-300">⚡</span>
+            <h3 class="font-bold text-base text-[var(--color-ink)]">Executive Summary</h3>
+          </div>
+          <p id="ai-exec-summary" class="text-sm text-[var(--color-ink-secondary)] leading-relaxed bg-[var(--color-paper-soft)] p-3.5 rounded-lg border border-[var(--color-hairline)]">
+            Loading AI summary...
+          </p>
+
+          <div class="pt-2">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)] mb-3">Key Takeaways & Timestamps</h4>
+            <div id="ai-key-takeaways" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--color-hairline)]">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)] mb-3">Blog Post Draft</h4>
+            <div class="p-3.5 rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] space-y-2">
+              <h5 id="blog-draft-title" class="font-semibold text-sm text-[var(--color-ink)]"></h5>
+              <div id="blog-draft-content" class="text-xs text-[var(--color-ink-muted)] whitespace-pre-line font-mono"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: Interactive Quiz & Flashcards -->
+      <div id="view-quiz" class="hidden space-y-4">
+        <!-- Interactive Quiz Container -->
+        <div class="p-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="p-1 rounded bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">🧠</span>
+              <h3 class="font-bold text-base text-[var(--color-ink)]">Interactive Knowledge Quiz</h3>
+            </div>
+            <span id="quiz-score-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#0075de] border border-blue-200 dark:bg-blue-950/50 dark:border-blue-800">Score: 0 / 3</span>
+          </div>
+
+          <div id="quiz-questions-list" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Flashcards Container -->
+        <div class="p-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="p-1 rounded bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-300">🎴</span>
+            <h3 class="font-bold text-base text-[var(--color-ink)]">Study Flashcards</h3>
+          </div>
+
+          <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: Chat with Transcript -->
+      <div id="view-chat" class="hidden space-y-3">
+        <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] flex flex-col h-[500px]">
+          <!-- Chat Messages Container -->
+          <div id="chat-messages-box" class="flex-grow overflow-y-auto space-y-3 p-2 text-xs md:text-sm">
+            <div class="flex gap-2.5 max-w-[85%]">
+              <div class="w-7 h-7 rounded-full bg-[#0075de] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">AI</div>
+              <div class="p-3 rounded-xl bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-ink)]">
+                Hello! Ask me any question about this video's transcript (e.g. "Summarize minute 3", "What was said about pricing?", "List main points").
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Box -->
+          <form id="chat-input-form" class="mt-3 flex items-center gap-2">
+            <input
+              id="chat-user-input"
+              type="text"
+              placeholder="Ask a question about this transcript..."
+              class="w-full py-2.5 px-3.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] text-xs md:text-sm text-[var(--color-ink)] placeholder-[var(--color-ink-faint)] focus:outline-none focus:border-[var(--color-notion-blue)]"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2.5 rounded-lg bg-[#0075de] text-white text-xs font-semibold hover:bg-[#005bab] transition-colors"
+            >
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<div id="byt-export-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+  <div class="w-full max-w-md bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-xl shadow-2xl overflow-hidden p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-[var(--color-hairline)] pb-3">
+      <h3 class="font-bold text-base text-[var(--color-ink)]">Download Transcript</h3>
+      <button id="close-export-modal-btn" class="p-1 rounded-md text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-hover)]">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Export Format Selector -->
+    <div class="space-y-2">
+      <label class="text-xs font-semibold text-[var(--color-ink-secondary)]">Select Format:</label>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <button class="export-fmt-btn p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:border-[var(--color-notion-blue)] font-medium text-left transition-all active-fmt flex items-center gap-2" data-fmt="txt">
+          <span>📄 Plain Text (.txt)</span>
+        </button>
+        <button class="export-fmt-btn p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:border-[var(--color-notion-blue)] font-medium text-left transition-all flex items-center gap-2" data-fmt="md">
+          <span>📝 Markdown (.md)</span>
+        </button>
+        <button class="export-fmt-btn p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:border-[var(--color-notion-blue)] font-medium text-left transition-all flex items-center gap-2" data-fmt="pdf">
+          <span>📕 PDF Document</span>
+        </button>
+        <button class="export-fmt-btn p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:border-[var(--color-notion-blue)] font-medium text-left transition-all flex items-center gap-2" data-fmt="docx">
+          <span>📘 Word (.docx)</span>
+        </button>
+        <button class="export-fmt-btn p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:border-[var(--color-notion-blue)] font-medium text-left transition-all flex items-center gap-2" data-fmt="json">
+          <span>🌐 JSON Data</span>
+        </button>
+        <button class="export-fmt-btn p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:border-[var(--color-notion-blue)] font-medium text-left transition-all flex items-center gap-2" data-fmt="srt">
+          <span>🎬 Subtitles (.srt)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pt-2 space-y-2 text-xs">
+      <label class="flex items-center gap-2 cursor-pointer text-[var(--color-ink-secondary)]">
+        <input id="export-include-timestamps" type="checkbox" checked class="rounded border-[var(--color-hairline)] text-[#0075de]" />
+        <span>Include Timestamps in Export</span>
+      </label>
+    </div>
+
+    <div class="pt-3 flex justify-end gap-2">
+      <button id="modal-download-btn" class="w-full py-2.5 rounded-lg bg-[#0075de] hover:bg-[#005bab] text-white text-xs font-semibold shadow-xs transition-all">
+        Download File Now
+      </button>
+    </div>
+  </div>
+</div>
+
+<PlaylistDrawer />
+
+<script>
+  import { SAMPLE_VIDEOS, generateDynamicTranscript } from '../data/mockTranscripts';
+  import { generateExportContent, triggerDownload } from '../utils/export';
+  import { translateTranscript, processChatQuery } from '../utils/aiGenerator';
+  import { parseYouTubeUrl, formatSecondsToTimestamp } from '../utils/youtube';
+
+  let currentVideoData = SAMPLE_VIDEOS['Astro5In100Sec'];
+  let showTimestamps = true;
+  let currentViewMode: 'timestamped' | 'paragraph' | 'compact' = 'timestamped';
+  let selectedExportFmt: any = 'txt';
+  let activeSegments = [...currentVideoData.transcript];
+
+  // DOM Elements
+  const videoTitleEl = document.getElementById('video-title');
+  const channelNameEl = document.getElementById('channel-name');
+  const durationEl = document.getElementById('video-duration');
+  const viewCountEl = document.getElementById('view-count');
+  const publishedDateEl = document.getElementById('published-date');
+  const iframeEl = document.getElementById('yt-player-iframe') as HTMLIFrameElement;
+  const transcriptBox = document.getElementById('transcript-content-box');
+  const chaptersContainer = document.getElementById('chapters-container');
+  const chapterBadge = document.getElementById('chapter-count-badge');
+  const searchInput = document.getElementById('transcript-search-input') as HTMLInputElement;
+  const langSelect = document.getElementById('language-select') as HTMLSelectElement;
+  const viewModeSelect = document.getElementById('view-mode-select') as HTMLSelectElement;
+  const timestampBtn = document.getElementById('toggle-timestamps-btn');
+  const timestampStatus = document.getElementById('timestamp-status');
+
+  // Render Transcript
+  function renderTranscript(filterQuery: string = '') {
+    if (!transcriptBox) return;
+
+    const query = filterQuery.toLowerCase().trim();
+    activeSegments = [...currentVideoData.transcript];
+
+    if (query) {
+      activeSegments = activeSegments.filter(s => s.text.toLowerCase().includes(query));
+    }
+
+    if (activeSegments.length === 0) {
+      transcriptBox.innerHTML = `<div class="text-center py-8 text-xs text-[var(--color-ink-muted)]">No matching transcript lines found for "${filterQuery}".</div>`;
+      return;
+    }
+
+    if (currentViewMode === 'paragraph') {
+      transcriptBox.innerHTML = `
+        <div class="p-2 leading-relaxed text-[var(--color-ink-secondary)]">
+          ${activeSegments.map(s => s.text).join(' ')}
+        </div>
+      `;
+      return;
+    }
+
+    transcriptBox.innerHTML = activeSegments.map(seg => {
+      const timeStr = formatSecondsToTimestamp(seg.start);
+      let textHtml = seg.text;
+
+      if (query) {
+        const regex = new RegExp(`(${query})`, 'gi');
+        textHtml = textHtml.replace(regex, '<mark class="transcript-highlight">$1</mark>');
+      }
+
+      return `
+        <div class="transcript-row flex items-start gap-3 p-2 rounded-lg hover:bg-[var(--color-surface-hover)] transition-colors group" data-start="${seg.start}">
+          ${showTimestamps ? `
+            <button class="timestamp-link font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[var(--color-paper-soft)] text-[var(--color-notion-blue)] border border-[var(--color-hairline)] hover:bg-[var(--color-notion-blue)] hover:text-white transition-colors flex-shrink-0" data-time="${seg.start}">
+              ${timeStr}
+            </button>
+          ` : ''}
+          <div class="flex-grow min-w-0">
+            ${seg.speaker ? `<span class="font-semibold text-xs text-[var(--color-ink-muted)] mr-1.5">[${seg.speaker}]</span>` : ''}
+            <span class="text-[var(--color-ink-secondary)]">${textHtml}</span>
+          </div>
+          <button class="line-copy-btn opacity-0 group-hover:opacity-100 p-1 text-[var(--color-ink-faint)] hover:text-[var(--color-ink)] transition-opacity" data-text="${seg.text}" title="Copy line">
+            📋
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    // Attach timestamp seek listeners
+    document.querySelectorAll('.timestamp-link').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const t = (e.currentTarget as HTMLElement).getAttribute('data-time');
+        if (t && iframeEl) {
+          const seconds = parseFloat(t);
+          iframeEl.src = `https://www.youtube-nocookie.com/embed/${currentVideoData.metadata.id}?autoplay=1&start=${Math.floor(seconds)}`;
+          if (window.showToast) window.showToast(`Jumped to ${formatSecondsToTimestamp(seconds)}`, 'info');
+        }
+      });
+    });
+
+    // Attach line copy listeners
+    document.querySelectorAll('.line-copy-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const txt = (e.currentTarget as HTMLElement).getAttribute('data-text');
+        if (txt) {
+          navigator.clipboard.writeText(txt);
+          if (window.showToast) window.showToast('Copied line to clipboard!', 'success');
+        }
+      });
+    });
+  }
+
+  // Render Chapters
+  function renderChapters() {
+    if (!chaptersContainer) return;
+    const chapters = currentVideoData.metadata.chapters || [];
+    if (chapterBadge) chapterBadge.textContent = `${chapters.length} Chapters`;
+
+    chaptersContainer.innerHTML = chapters.map(ch => `
+      <button class="chapter-btn px-2.5 py-1 rounded-md bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-xs text-[var(--color-ink-secondary)] hover:border-[var(--color-notion-blue)] hover:text-[var(--color-notion-blue)] transition-all flex items-center gap-1.5" data-time="${ch.startTime}">
+        <span class="font-mono text-[10px] text-[var(--color-notion-blue)] font-semibold">${formatSecondsToTimestamp(ch.startTime)}</span>
+        <span>${ch.title}</span>
+      </button>
+    `).join('');
+
+    document.querySelectorAll('.chapter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const t = (e.currentTarget as HTMLElement).getAttribute('data-time');
+        if (t && iframeEl) {
+          iframeEl.src = `https://www.youtube-nocookie.com/embed/${currentVideoData.metadata.id}?autoplay=1&start=${t}`;
+        }
+      });
+    });
+  }
+
+  // Render AI Summary & Workbench
+  function renderAiSummary() {
+    const execEl = document.getElementById('ai-exec-summary');
+    const takeawaysEl = document.getElementById('ai-key-takeaways');
+    const draftTitleEl = document.getElementById('blog-draft-title');
+    const draftContentEl = document.getElementById('blog-draft-content');
+
+    if (execEl) execEl.textContent = currentVideoData.summary.executiveSummary;
+    if (draftTitleEl) draftTitleEl.textContent = currentVideoData.summary.blogDraft.title;
+    if (draftContentEl) draftContentEl.textContent = currentVideoData.summary.blogDraft.markdownContent;
+
+    if (takeawaysEl) {
+      takeawaysEl.innerHTML = currentVideoData.summary.keyTakeaways.map(t => `
+        <div class="p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-semibold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">${t.timestamp}</span>
+            <h5 class="font-semibold text-xs text-[var(--color-ink)]">${t.title}</h5>
+          </div>
+          <p class="text-xs text-[var(--color-ink-muted)] pl-1">${t.detail}</p>
+        </div>
+      `).join('');
+    }
+  }
+
+  // Render Quiz & Flashcards
+  function renderQuizAndCards() {
+    const quizBox = document.getElementById('quiz-questions-list');
+    const cardsBox = document.getElementById('flashcards-grid');
+
+    if (quizBox) {
+      quizBox.innerHTML = currentVideoData.quiz.map(q => `
+        <div class="p-4 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-3">
+          <div class="flex items-baseline justify-between">
+            <h4 class="font-semibold text-xs text-[var(--color-ink)]">Q${q.id}: ${q.question}</h4>
+            <span class="text-[10px] font-mono text-[var(--color-notion-blue)]">Hint: ${q.timestampHint}</span>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            ${q.options.map((opt, idx) => `
+              <button class="quiz-opt-btn w-full text-left p-2 rounded border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-colors" data-qid="${q.id}" data-idx="${idx}" data-correct="${q.correctIndex}">
+                ${String.fromCharCode(65 + idx)}) ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-explain-${q.id}" class="hidden text-xs p-2 rounded bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-medium">
+            Correct! ${q.explanation}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const el = e.currentTarget as HTMLElement;
+          const idx = parseInt(el.getAttribute('data-idx') || '0');
+          const correct = parseInt(el.getAttribute('data-correct') || '0');
+          const qid = el.getAttribute('data-qid');
+          const explainEl = document.getElementById(`quiz-explain-${qid}`);
+
+          if (idx === correct) {
+            el.classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-800');
+            if (explainEl) explainEl.classList.remove('hidden');
+            if (window.showToast) window.showToast('Correct answer!', 'success');
+          } else {
+            el.classList.add('bg-red-100', 'border-red-300', 'text-red-800');
+            if (window.showToast) window.showToast('Try again!', 'error');
+          }
+        });
+      });
+    }
+
+    if (cardsBox) {
+      cardsBox.innerHTML = currentVideoData.flashcards.map(c => `
+        <div class="flashcard-card p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] cursor-pointer hover:border-[var(--color-notion-blue)] transition-all shadow-2xs space-y-2">
+          <div class="text-[10px] uppercase font-semibold text-[var(--color-notion-blue)]">${c.category}</div>
+          <div class="font-semibold text-xs text-[var(--color-ink)]">${c.front}</div>
+          <div class="text-xs text-[var(--color-ink-muted)] pt-2 border-t border-[var(--color-hairline)] font-medium">
+            💡 ${c.back}
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // Load Video Function (with Python backend API fetching support)
+  window.loadSampleVideo = async function(sampleKey: string, rawUrl?: string) {
+    let data: any;
+
+    if (SAMPLE_VIDEOS[sampleKey]) {
+      data = SAMPLE_VIDEOS[sampleKey];
+    } else {
+      if (window.showToast) window.showToast('Fetching full transcript via python api...', 'info');
+      try {
+        const res = await fetch(`/api/transcript?videoId=${sampleKey}`);
+        const json = await res.json();
+        if (json.success && json.transcript && json.transcript.length > 0) {
+          data = generateDynamicTranscript(sampleKey, rawUrl || '', json.transcript);
+          if (window.showToast) window.showToast(`Fetched ${json.totalSegments} full transcript lines!`, 'success');
+        } else {
+          data = generateDynamicTranscript(sampleKey, rawUrl || '');
+        }
+      } catch (e) {
+        data = generateDynamicTranscript(sampleKey, rawUrl || '');
+      }
+    }
+
+    currentVideoData = data;
+
+    if (videoTitleEl) videoTitleEl.textContent = data.metadata.title;
+    if (channelNameEl) channelNameEl.textContent = data.metadata.channelTitle;
+    if (durationEl) durationEl.textContent = data.metadata.duration;
+    if (viewCountEl) viewCountEl.textContent = data.metadata.viewCount;
+    if (publishedDateEl) publishedDateEl.textContent = data.metadata.publishedAt;
+    if (iframeEl) iframeEl.src = `https://www.youtube-nocookie.com/embed/${data.metadata.id}?enablejsapi=1`;
+
+    renderChapters();
+    renderTranscript();
+    renderAiSummary();
+    renderQuizAndCards();
+
+    document.getElementById('app')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  window.processUrlInput = function(rawUrl: string) {
+    const parsed = parseYouTubeUrl(rawUrl);
+    if (parsed.videoId) {
+      window.loadSampleVideo?.(parsed.videoId, rawUrl);
+    } else if (parsed.playlistId) {
+      if (window.openPlaylistDrawer) window.openPlaylistDrawer();
+    } else {
+      if (window.showToast) window.showToast('Please enter a valid YouTube video or playlist URL', 'error');
+    }
+  };
+
+  // Workspace Tabs Switching
+  const tabs = [
+    { btn: 'tab-transcript-btn', view: 'view-transcript' },
+    { btn: 'tab-summary-btn', view: 'view-summary' },
+    { btn: 'tab-quiz-btn', view: 'view-quiz' },
+    { btn: 'tab-chat-btn', view: 'view-chat' },
+  ];
+
+  tabs.forEach(t => {
+    document.getElementById(t.btn)?.addEventListener('click', () => {
+      tabs.forEach(item => {
+        const b = document.getElementById(item.btn);
+        const v = document.getElementById(item.view);
+        if (item.btn === t.btn) {
+          b?.classList.add('border-[#0075de]', 'text-[#0075de]', 'font-semibold');
+          b?.classList.remove('border-transparent', 'text-[var(--color-ink-muted)]');
+          v?.classList.remove('hidden');
+        } else {
+          b?.classList.remove('border-[#0075de]', 'text-[#0075de]', 'font-semibold');
+          b?.classList.add('border-transparent', 'text-[var(--color-ink-muted)]');
+          v?.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Search Filter Handler
+  searchInput?.addEventListener('input', (e) => {
+    const val = (e.target as HTMLInputElement).value;
+    renderTranscript(val);
+  });
+
+  // Timestamps Toggle
+  timestampBtn?.addEventListener('click', () => {
+    showTimestamps = !showTimestamps;
+    if (timestampStatus) timestampStatus.textContent = showTimestamps ? 'ON' : 'OFF';
+    renderTranscript(searchInput?.value || '');
+  });
+
+  // View Mode Select
+  viewModeSelect?.addEventListener('change', (e) => {
+    currentViewMode = (e.target as HTMLSelectElement).value as any;
+    renderTranscript(searchInput?.value || '');
+  });
+
+  // Language Select
+  langSelect?.addEventListener('change', (e) => {
+    const lang = (e.target as HTMLSelectElement).value;
+    if (lang === 'en') {
+      currentVideoData.transcript = SAMPLE_VIDEOS['Astro5In100Sec'].transcript;
+    } else {
+      currentVideoData.transcript = translateTranscript(SAMPLE_VIDEOS['Astro5In100Sec'].transcript, lang);
+    }
+    renderTranscript();
+    if (window.showToast) window.showToast(`Translated transcript to ${lang.toUpperCase()}`, 'success');
+  });
+
+  // Copy All Handler
+  document.getElementById('copy-all-btn')?.addEventListener('click', () => {
+    const text = currentVideoData.transcript.map(s => `[${formatSecondsToTimestamp(s.start)}] ${s.text}`).join('\n');
+    navigator.clipboard.writeText(text);
+    if (window.showToast) window.showToast('Full transcript copied to clipboard!', 'success');
+  });
+
+  // Chat Form Handler
+  document.getElementById('chat-input-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const chatInput = document.getElementById('chat-user-input') as HTMLInputElement;
+    const chatBox = document.getElementById('chat-messages-box');
+    const val = chatInput?.value.trim();
+    if (!val || !chatBox) return;
+
+    // User Message
+    const userMsg = document.createElement('div');
+    userMsg.className = 'flex justify-end';
+    userMsg.innerHTML = `<div class="p-3 rounded-xl bg-[#0075de] text-white text-xs md:text-sm max-w-[80%]">${val}</div>`;
+    chatBox.appendChild(userMsg);
+    chatInput.value = '';
+
+    // AI Response
+    setTimeout(() => {
+      const responseText = processChatQuery(val, currentVideoData.transcript, currentVideoData.metadata.title);
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'flex gap-2.5 max-w-[85%]';
+      aiMsg.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-[#0075de] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">AI</div>
+        <div class="p-3 rounded-xl bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-ink)]">${responseText}</div>
+      `;
+      chatBox.appendChild(aiMsg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }, 400);
+  });
+
+  // Export Modal Handlers
+  const exportModal = document.getElementById('byt-export-modal');
+  document.getElementById('open-export-modal-btn')?.addEventListener('click', () => {
+    exportModal?.classList.remove('hidden');
+  });
+  document.getElementById('close-export-modal-btn')?.addEventListener('click', () => {
+    exportModal?.classList.add('hidden');
+  });
+
+  document.querySelectorAll('.export-fmt-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      document.querySelectorAll('.export-fmt-btn').forEach(b => b.classList.remove('border-[var(--color-notion-blue)]', 'bg-blue-50', 'dark:bg-blue-950'));
+      const el = e.currentTarget as HTMLElement;
+      el.classList.add('border-[var(--color-notion-blue)]', 'bg-blue-50', 'dark:bg-blue-950');
+      selectedExportFmt = el.getAttribute('data-fmt');
+    });
+  });
+
+  window.executeExport = function(fmtOverride?: any) {
+    const fmt = fmtOverride || selectedExportFmt;
+    const includeTime = (document.getElementById('export-include-timestamps') as HTMLInputElement)?.checked ?? true;
+    const result = generateExportContent(currentVideoData.metadata, currentVideoData.transcript, fmt, includeTime);
+    triggerDownload(result.filename, result.content, result.mimeType);
+    exportModal?.classList.add('hidden');
+    if (window.showToast) window.showToast(`Downloaded ${result.filename}`, 'success');
+  };
+
+  document.getElementById('modal-download-btn')?.addEventListener('click', () => {
+    window.executeExport?.();
+  });
+
+  // Initial Load
+  renderChapters();
+  renderTranscript();
+  renderAiSummary();
+  renderQuizAndCards();
+</script>

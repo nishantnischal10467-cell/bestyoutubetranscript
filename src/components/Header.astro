@@ -1,0 +1,119 @@
+---
+---
+
+<header class="sticky top-0 z-40 w-full bg-[var(--color-surface)] border-b border-[var(--color-hairline)] transition-colors duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a href="/" class="flex items-center gap-2.5 group">
+      <div class="w-7 h-7 rounded-md bg-[#0075de] flex items-center justify-center text-white font-bold text-xs shadow-sm group-hover:scale-105 transition-transform">
+        YT
+      </div>
+      <div class="flex items-baseline gap-1.5">
+        <span class="font-bold text-base tracking-tight text-[var(--color-ink)]">Best YouTube Transcript</span>
+        <span class="hidden md:inline-block text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-notion-blue)]">
+          v5.0
+        </span>
+      </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--color-ink-secondary)]">
+      <a href="/" class="hover:text-[var(--color-notion-blue)] transition-colors">Workspace</a>
+      <a href="/blog" class="hover:text-[var(--color-notion-blue)] transition-colors">Blog</a>
+      <a href="/compare" class="hover:text-[var(--color-notion-blue)] transition-colors">Compare</a>
+      <a href="/pricing" class="hover:text-[var(--color-notion-blue)] transition-colors">Pricing</a>
+      <a href="/docs" class="hover:text-[var(--color-notion-blue)] transition-colors">Docs</a>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="flex items-center gap-2.5">
+      <!-- Command Palette Quick Search Button -->
+      <button
+        id="byt-cmdk-trigger"
+        type="button"
+        class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-xs text-[var(--color-ink-muted)] hover:border-[var(--color-notion-blue)] transition-all"
+        title="Open Command Palette (Cmd+K)"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span>Search actions...</span>
+        <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] text-[10px] font-mono text-[var(--color-ink-muted)]">⌘K</kbd>
+      </button>
+
+      <!-- History Trigger -->
+      <button
+        id="byt-history-trigger"
+        type="button"
+        class="p-1.5 rounded-md hover:bg-[var(--color-surface-hover)] border border-transparent hover:border-[var(--color-hairline)] text-[var(--color-ink-secondary)] transition-all"
+        title="Recent History & Favorites"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button
+        id="byt-theme-toggle"
+        type="button"
+        class="p-1.5 rounded-md hover:bg-[var(--color-surface-hover)] border border-transparent hover:border-[var(--color-hairline)] text-[var(--color-ink-secondary)] transition-all"
+        title="Toggle Light/Dark Theme"
+      >
+        <!-- Sun Icon -->
+        <svg id="theme-sun-icon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+        <!-- Moon Icon -->
+        <svg id="theme-moon-icon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Theme Toggle Handler
+  const themeBtn = document.getElementById('byt-theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('byt_theme', isDark ? 'dark' : 'light');
+      if (window.showToast) {
+        window.showToast(`Switched to ${isDark ? 'Dark' : 'Light'} Mode`, 'info');
+      }
+    });
+  }
+
+  // Keyboard Shortcuts: Cmd+K / Ctrl+K
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      const cmdkModal = document.getElementById('byt-cmdk-modal');
+      if (cmdkModal) {
+        cmdkModal.classList.toggle('hidden');
+        if (!cmdkModal.classList.contains('hidden')) {
+          const input = cmdkModal.querySelector('input');
+          input?.focus();
+        }
+      }
+    }
+  });
+
+  document.getElementById('byt-cmdk-trigger')?.addEventListener('click', () => {
+    const cmdkModal = document.getElementById('byt-cmdk-modal');
+    if (cmdkModal) {
+      cmdkModal.classList.remove('hidden');
+      const input = cmdkModal.querySelector('input');
+      input?.focus();
+    }
+  });
+
+  document.getElementById('byt-history-trigger')?.addEventListener('click', () => {
+    const historyModal = document.getElementById('byt-history-modal');
+    if (historyModal) {
+      historyModal.classList.remove('hidden');
+    }
+  });
+</script>

@@ -1,11 +1,116 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import UrlInputBar from '../components/UrlInputBar.astro';
+import TranscriptApp from '../components/TranscriptApp.astro';
 ---
 
 <Layout>
-	<Welcome />
+  <!-- Notion-inspired Hero Band (Inverted Indigo Night Treatment per DESIGN.md) -->
+  <section class="relative overflow-hidden bg-[#213183] text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 shadow-inner">
+    <!-- Background Sticker Constellations -->
+    <div class="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    
+    <div class="relative max-w-4xl mx-auto text-center space-y-6">
+      <!-- Badge Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wide text-blue-200 backdrop-blur-xs">
+        <span class="w-2 h-2 rounded-full bg-[#62aef0]"></span>
+        <span>ASTRO 5 & TAILWIND V4 POWERED</span>
+      </div>
+
+      <!-- Main Display Headline -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+        Extract YouTube Transcripts <br class="hidden sm:inline" /> In Milliseconds.
+      </h1>
+
+      <p class="text-base sm:text-lg text-blue-100/90 max-w-2xl mx-auto leading-relaxed">
+        Search, summarize, format, and download YouTube transcripts in 7 formats. Built with Notion's paper-soft aesthetics, zero clutter, and AI study workflows.
+      </p>
+
+      <!-- URL Input Hero Component -->
+      <div class="pt-4">
+        <UrlInputBar />
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Transcript App Workspace Section -->
+  <section class="py-6">
+    <TranscriptApp />
+  </section>
+
+  <!-- Feature Grid Section (Notion Feature-Card System) -->
+  <section class="py-16 bg-[var(--color-paper-soft)] border-t border-[var(--color-hairline)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-ink)] tracking-tight">
+          Everything You Need For Video Learning & Content Creation
+        </h2>
+        <p class="text-sm text-[var(--color-ink-muted)]">
+          Designed with paper-soft clarity, keyboard efficiency, and powerful export tools.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="notion-card p-6 space-y-3 hover:border-[var(--color-notion-blue)] transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-lg">
+            ⏱️
+          </div>
+          <h3 class="font-bold text-base text-[var(--color-ink)]">Clickable Timestamps & Search</h3>
+          <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">
+            Click any line or timestamp to instantly seek the video player to that exact second. Search entire transcripts with match highlights and jump controls.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="notion-card p-6 space-y-3 hover:border-[var(--color-notion-blue)] transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-950 flex items-center justify-center text-purple-600 dark:text-purple-400 font-bold text-lg">
+            ⚡
+          </div>
+          <h3 class="font-bold text-base text-[var(--color-ink)]">7 Export Formats Included</h3>
+          <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">
+            Export transcripts directly into TXT, Markdown (.md), PDF, DOCX, JSON data, SRT subtitles, and WebVTT without any paywalls or watermarks.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="notion-card p-6 space-y-3 hover:border-[var(--color-notion-blue)] transition-colors">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold text-lg">
+            🧠
+          </div>
+          <h3 class="font-bold text-base text-[var(--color-ink)]">AI Quizzes, Notes & Flashcards</h3>
+          <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">
+            Turn long YouTube videos into interactive 5-question quizzes, study flashcards, executive summaries, blog drafts, and social threads in seconds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section class="py-16 bg-[var(--color-surface)] border-t border-[var(--color-hairline)]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-ink)] tracking-tight">Frequently Asked Questions</h2>
+        <p class="text-xs text-[var(--color-ink-muted)]">Everything you need to know about YouTube transcript extraction.</p>
+      </div>
+
+      <div class="space-y-4 text-xs md:text-sm">
+        <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-2">
+          <h3 class="font-bold text-[var(--color-ink)]">Is Best YouTube Transcript free to use?</h3>
+          <p class="text-[var(--color-ink-muted)] leading-relaxed">Yes! Core transcript extraction, interactive search, timestamps, and all 7 export formats (TXT, MD, PDF, DOCX, JSON, SRT, VTT) are 100% free with no login required.</p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-2">
+          <h3 class="font-bold text-[var(--color-ink)]">How do clickable timestamps work?</h3>
+          <p class="text-[var(--color-ink-muted)] leading-relaxed">Every transcript segment features a timestamp badge. Clicking any badge automatically syncs the embedded video player to that exact time in seconds.</p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-2">
+          <h3 class="font-bold text-[var(--color-ink)]">Can I extract transcripts from YouTube Playlists?</h3>
+          <p class="text-[var(--color-ink-muted)] leading-relaxed">Yes! Simply paste a playlist URL containing `list=...` and use our built-in Playlist Drawer to switch between videos and extract transcripts seamlessly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>

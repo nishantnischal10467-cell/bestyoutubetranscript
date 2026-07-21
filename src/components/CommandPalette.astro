@@ -1,0 +1,127 @@
+---
+---
+
+<div id="byt-cmdk-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/40 backdrop-blur-xs">
+  <div class="w-full max-w-xl bg-[var(--color-surface)] border border-[var(--color-hairline)] rounded-xl shadow-2xl overflow-hidden transition-all transform scale-100">
+    <!-- Search Bar -->
+    <div class="p-3 border-b border-[var(--color-hairline)] flex items-center gap-3">
+      <svg class="w-5 h-5 text-[var(--color-ink-faint)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <input
+        id="cmdk-input"
+        type="text"
+        placeholder="Type a command or search actions..."
+        class="w-full text-sm bg-transparent text-[var(--color-ink)] placeholder-[var(--color-ink-faint)] focus:outline-none"
+      />
+      <kbd class="px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-ink-muted)]">ESC</kbd>
+    </div>
+
+    <!-- Commands List -->
+    <div id="cmdk-list" class="max-h-80 overflow-y-auto p-2 space-y-1 text-xs">
+      <div class="px-3 py-1 font-semibold uppercase text-[10px] text-[var(--color-ink-faint)] tracking-wider">Quick Actions</div>
+      
+      <button class="cmdk-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors" data-action="ai-summary">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400">⚡</span>
+          <span>Generate AI Executive Summary</span>
+        </div>
+        <kbd class="text-[10px] font-mono text-[var(--color-ink-faint)]">⌘J</kbd>
+      </button>
+
+      <button class="cmdk-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors" data-action="export-md">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">📝</span>
+          <span>Export Transcript as Markdown (.md)</span>
+        </div>
+        <kbd class="text-[10px] font-mono text-[var(--color-ink-faint)]">⌘E</kbd>
+      </button>
+
+      <button class="cmdk-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors" data-action="export-pdf">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1 rounded bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400">📄</span>
+          <span>Export Transcript as PDF</span>
+        </div>
+      </button>
+
+      <button class="cmdk-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors" data-action="toggle-timestamps">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">⏱️</span>
+          <span>Toggle Timestamps ON / OFF</span>
+        </div>
+        <kbd class="text-[10px] font-mono text-[var(--color-ink-faint)]">T</kbd>
+      </button>
+
+      <div class="px-3 pt-3 py-1 font-semibold uppercase text-[10px] text-[var(--color-ink-faint)] tracking-wider">Demo Presets</div>
+
+      <button class="cmdk-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors" data-action="load-astro">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">🚀</span>
+          <span>Load Astro 5 in 100 Seconds</span>
+        </div>
+      </button>
+
+      <button class="cmdk-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors" data-action="load-react">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">⚛️</span>
+          <span>Load React in 100 Seconds</span>
+        </div>
+      </button>
+
+      <div class="px-3 pt-3 py-1 font-semibold uppercase text-[10px] text-[var(--color-ink-faint)] tracking-wider">Navigation</div>
+
+      <a href="/blog" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1 rounded bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400">📚</span>
+          <span>Go to Blog & Guides</span>
+        </div>
+      </a>
+
+      <a href="/compare" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-[var(--color-ink)] hover:bg-[var(--color-surface-hover)] transition-colors">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1 rounded bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400">⚖️</span>
+          <span>Go to Competitor Comparisons</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cmdkModal = document.getElementById('byt-cmdk-modal');
+
+  // Close on ESC or backdrop click
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cmdkModal && !cmdkModal.classList.contains('hidden')) {
+      cmdkModal.classList.add('hidden');
+    }
+  });
+
+  cmdkModal?.addEventListener('click', (e) => {
+    if (e.target === cmdkModal) {
+      cmdkModal.classList.add('hidden');
+    }
+  });
+
+  // Action Click Handlers
+  document.querySelectorAll('.cmdk-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      const action = (e.currentTarget as HTMLElement).getAttribute('data-action');
+      cmdkModal?.classList.add('hidden');
+
+      if (action === 'ai-summary') {
+        document.getElementById('tab-summary-btn')?.click();
+      } else if (action === 'export-md') {
+        window.executeExport?.('md');
+      } else if (action === 'export-pdf') {
+        window.executeExport?.('pdf');
+      } else if (action === 'toggle-timestamps') {
+        document.getElementById('toggle-timestamps-btn')?.click();
+      } else if (action === 'load-astro') {
+        window.loadSampleVideo?.('Astro5In100Sec');
+      } else if (action === 'load-react') {
+        window.loadSampleVideo?.('React100Sec');
+      }
+    });
+  });
+</script>

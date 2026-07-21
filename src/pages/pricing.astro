@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Pricing & Plans - Best YouTube Transcript">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <div class="text-center max-w-2xl mx-auto space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">Simple, Transparent Pricing</h1>
+      <p class="text-sm text-[var(--color-ink-muted)]">Core transcript extraction and exports are 100% free forever. Upgrade only if you need automated bulk API access.</p>
+    </div>
+
+    <!-- Pricing Grid (Notion Pricing Cards per DESIGN.md) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <!-- Tier 1: Free Forever -->
+      <div class="notion-card p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Individual</span>
+          <h2 class="font-bold text-xl text-[var(--color-ink)]">Free Forever</h2>
+          <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-[var(--color-ink)]">$0</span>
+            <span class="text-xs text-[var(--color-ink-muted)]">/ forever</span>
+          </div>
+          <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">Perfect for students, researchers, and casual video viewers.</p>
+
+          <ul class="space-y-2.5 text-xs text-[var(--color-ink-secondary)] pt-4 border-t border-[var(--color-hairline)]">
+            <li class="flex items-center gap-2">✓ <span>Unlimited transcript extractions</span></li>
+            <li class="flex items-center gap-2">✓ <span>Clickable timestamp synchronization</span></li>
+            <li class="flex items-center gap-2">✓ <span>All 7 Export Formats (TXT, MD, PDF, DOCX, etc.)</span></li>
+            <li class="flex items-center gap-2">✓ <span>Interactive AI Quizzes & Flashcards</span></li>
+            <li class="flex items-center gap-2">✓ <span>Command Palette (⌘K) & Dark Mode</span></li>
+          </ul>
+        </div>
+
+        <a href="/#app" class="w-full py-2.5 rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] hover:border-[var(--color-notion-blue)] hover:text-[var(--color-notion-blue)] text-center text-xs font-semibold transition-all">
+          Get Started Free
+        </a>
+      </div>
+
+      <!-- Tier 2: Pro (Featured Tier) -->
+      <div class="notion-card p-6 flex flex-col justify-between space-y-6 border-2 border-[var(--color-notion-blue)] relative shadow-lg bg-[var(--color-surface)]">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#0075de] text-white text-[10px] font-bold uppercase tracking-wider">
+          MOST POPULAR
+        </div>
+
+        <div class="space-y-4 pt-1">
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-[#0075de] dark:bg-blue-950 dark:text-blue-300">Creators & Power Users</span>
+          <h2 class="font-bold text-xl text-[var(--color-ink)]">Pro Creator</h2>
+          <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-[var(--color-ink)]">$9</span>
+            <span class="text-xs text-[var(--color-ink-muted)]">/ month</span>
+          </div>
+          <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">For content creators repurposing videos into daily blogs and social posts.</p>
+
+          <ul class="space-y-2.5 text-xs text-[var(--color-ink-secondary)] pt-4 border-t border-[var(--color-hairline)]">
+            <li class="flex items-center gap-2">✓ <span>Everything in Free</span></li>
+            <li class="flex items-center gap-2">✓ <span>Automated YouTube Channel Monitoring</span></li>
+            <li class="flex items-center gap-2">✓ <span>Custom AI Prompt Templates</span></li>
+            <li class="flex items-center gap-2">✓ <span>Bulk Export to Google Docs & Notion API</span></li>
+            <li class="flex items-center gap-2">✓ <span>Priority AI processing speed</span></li>
+          </ul>
+        </div>
+
+        <a href="/#app" class="w-full py-2.5 rounded-lg bg-[#0075de] hover:bg-[#005bab] text-white text-center text-xs font-semibold shadow-xs transition-all">
+          Start 14-Day Free Pro Trial
+        </a>
+      </div>
+
+      <!-- Tier 3: Team API -->
+      <div class="notion-card p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300">Developers & Teams</span>
+          <h2 class="font-bold text-xl text-[var(--color-ink)]">Team API</h2>
+          <div class="flex items-baseline gap-1">
+            <span class="text-3xl font-extrabold text-[var(--color-ink)]">$29</span>
+            <span class="text-xs text-[var(--color-ink-muted)]">/ month</span>
+          </div>
+          <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">REST API access for programmatic transcript extraction and webhook integration.</p>
+
+          <ul class="space-y-2.5 text-xs text-[var(--color-ink-secondary)] pt-4 border-t border-[var(--color-hairline)]">
+            <li class="flex items-center gap-2">✓ <span>10,000 API Requests / Month</span></li>
+            <li class="flex items-center gap-2">✓ <span>Structured JSON & Subtitle API Endpoints</span></li>
+            <li class="flex items-center gap-2">✓ <span>99.9% Uptime SLA</span></li>
+            <li class="flex items-center gap-2">✓ <span>Dedicated Discord Support</span></li>
+          </ul>
+        </div>
+
+        <a href="/docs" class="w-full py-2.5 rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] hover:border-[var(--color-notion-blue)] hover:text-[var(--color-notion-blue)] text-center text-xs font-semibold transition-all">
+          View API Documentation
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
