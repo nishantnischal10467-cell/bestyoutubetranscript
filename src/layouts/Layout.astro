@@ -13,15 +13,18 @@ interface Props {
 }
 
 const {
-  title = "Best YouTube Transcript: Fast, Free & Notion-Styled Video Transcripts",
-  description = "Instantly extract, search, summarize, and export YouTube transcripts in TXT, Markdown, PDF, DOCX, JSON, SRT, and VTT formats. Features AI summaries, quizzes, flashcards, and dark mode.",
+  title = "Free YouTube Transcript Generator & Downloader | Best YouTube Transcript",
+  description = "Get free YouTube transcripts by URL with our instant YouTube transcript generator & AI tool. Download YouTube video transcripts in TXT, MD, PDF, DOCX, JSON, SRT & VTT.",
   image = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80",
   canonicalUrl = Astro.url.href,
 } = Astro.props;
 
-const jsonLd = {
+const siteName = "Best YouTube Transcript";
+const keywordsStr = "youtube transcript, youtube transcript generator, youtube transcript extractor, youtube transcript download, free youtube transcript generator, youtube transcript generator free, yt transcript, youtube video transcript, youtube to transcript, youtube transcript downloader online, get youtube transcript, youtube transcript api, get youtube transcript by url, youtube transcript tool, youtube transcript ai";
+
+const jsonLdApp = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "Best YouTube Transcript",
   "url": "https://bestyoutubetranscript.com",
   "description": description,
@@ -33,29 +36,64 @@ const jsonLd = {
     "priceCurrency": "USD"
   }
 };
+
+const jsonLdHowTo = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Get YouTube Transcript by URL",
+  "description": "Step-by-step guide to extract and download YouTube video transcripts using Best YouTube Transcript tool.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Paste YouTube URL",
+      "text": "Copy any YouTube video link or URL and paste it into the YouTube transcript generator input bar."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Extract & Search Captions",
+      "text": "The YouTube transcript extractor instantly loads time-coded captions with clickable timestamps and search functionality."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Download & Export Transcript",
+      "text": "Choose your preferred transcript format (TXT, Markdown, PDF, DOCX, JSON, SRT, VTT) and click download."
+    }
+  ]
+};
 ---
 
-<!ts-html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="keywords" content={keywordsStr} />
+    <meta name="author" content="Best YouTube Transcript" />
+
+    <!-- Favicons & Manifest -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="YTScript" />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Title & Description -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -69,8 +107,9 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdApp)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdHowTo)} />
 
     <!-- Dark Mode inline script to prevent flash -->
     <script is:inline>

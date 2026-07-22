@@ -2,26 +2,88 @@
 import Layout from '../layouts/Layout.astro';
 import UrlInputBar from '../components/UrlInputBar.astro';
 import TranscriptApp from '../components/TranscriptApp.astro';
+
+const seoTitle = "Free YouTube Transcript Generator & Downloader | Best YouTube Transcript";
+const seoDescription = "Extract, search, and download YouTube video transcripts instantly by URL. Free YouTube transcript generator & AI tool supporting TXT, MD, PDF, DOCX, JSON, SRT & VTT exports.";
+
+const faqList = [
+  {
+    q: "How to get transcript of youtube video",
+    a: "To get a transcript of a YouTube video, copy the video URL from YouTube, paste it into our search input bar at the top of the page, and click 'Extract Transcript'. The tool automatically fetches full time-coded captions in seconds."
+  },
+  {
+    q: "Is there a limit to the number of transcripts I can generate?",
+    a: "No, there are zero limits! You can extract, search, and download as many YouTube video transcripts as you need, 100% free with no account registration or daily caps."
+  },
+  {
+    q: "How can I create a transcript for free?",
+    a: "You can create and extract a YouTube transcript for free using Best YouTube Transcript. Simply paste any YouTube link or video ID to instantly generate time-coded captions, AI executive summaries, and study flashcards without paying a dime."
+  },
+  {
+    q: "How accurate are the transcriptions?",
+    a: "Our transcriptions extract official YouTube closed captions and high-precision auto-captions with 95%+ accuracy. Special characters, currency symbols, and multi-speaker segments are preserved seamlessly."
+  },
+  {
+    q: "Can I translate the transcript to other languages?",
+    a: "Yes! You can translate YouTube transcripts into over 25+ languages, including Hindi, Bengali, Spanish, Arabic, French, German, Japanese, Russian, Portuguese, Urdu, Tamil, Telugu, and more using our built-in multi-language selector."
+  },
+  {
+    q: "Can I edit the transcript after it's generated?",
+    a: "Yes! You can search, copy individual lines, toggle timestamps on/off, or switch between Timestamp View, Paragraph View, and Compact View to refine your transcript before exporting."
+  },
+  {
+    q: "Can I download the transcript?",
+    a: "Yes, you can download the full transcript instantly to your computer or mobile device in 7 popular formats including TXT, Markdown (.md), PDF, DOCX, JSON, SRT, and WebVTT."
+  },
+  {
+    q: "How long does it take to generate the transcript?",
+    a: "It takes under 2 seconds! Our high-performance transcript extraction engine fetches full time-coded captions virtually instantaneously for both short clips and long 3-hour podcasts."
+  },
+  {
+    q: "Can I export the transcript to other formats?",
+    a: "Yes! You can export your transcript to Plain Text (.txt), Markdown (.md), PDF Document, Word (.docx), JSON Data, SRT Subtitles, and WebVTT subtitle files for video editing software like Premiere Pro."
+  },
+  {
+    q: "Is Best YouTube Transcript suitable for professional use?",
+    a: "Absolutely. Best YouTube Transcript is designed for content creators, SEO marketers, journalists, researchers, and students who need high-fidelity transcripts, AI executive summaries, and structured export formats for professional workflows."
+  }
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqList.map(item => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": `<p>${item.a}</p>`
+    }
+  }))
+};
 ---
 
-<Layout>
-  <!-- Notion-Style Professional Hero Section (Warm Paper Canvas per DESIGN.md) -->
+<Layout title={seoTitle} description={seoDescription}>
+  <!-- Inject JSON-LD FAQPage Schema into Head -->
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqJsonLd)} />
+
+  <!-- Notion-Style Professional Hero Section -->
   <section class="relative bg-[var(--color-paper-soft)] border-b border-[var(--color-hairline)] pt-14 pb-16 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
     <div class="relative max-w-4xl mx-auto text-center space-y-6">
-      <!-- Eyebrow Pill Badge (Notion Badge Pill style) -->
+      <!-- Eyebrow Pill Badge -->
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-hairline)] text-xs font-semibold text-[var(--color-notion-blue)] shadow-2xs">
         <span class="w-2 h-2 rounded-full bg-[#0075de]"></span>
-        <span>INSTANT YOUTUBE TRANSCRIPTS & AI WORKSPACE</span>
+        <span>FREE YOUTUBE TRANSCRIPT GENERATOR & AI TOOL</span>
       </div>
 
-      <!-- Main Display Headline -->
+      <!-- Main Display H1 Headline -->
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--color-ink)] leading-[1.1]">
-        Extract YouTube Transcripts <br class="hidden sm:inline" /> in Seconds.
+        Free YouTube Transcript <br class="hidden sm:inline" /> Generator & Extractor
       </h1>
 
-      <!-- Professional Subtitle (Removed requested line completely) -->
+      <!-- Subtitle -->
       <p class="text-base sm:text-lg text-[var(--color-ink-muted)] max-w-2xl mx-auto leading-relaxed font-normal">
-        Search video captions, generate AI executive summaries, interactive study quizzes, and export to 7 formats instantaneously.
+        Get full YouTube video transcripts by URL in seconds. Search captions, generate AI summaries, interactive quizzes, and export to 7 formats with zero clutter.
       </p>
 
       <!-- URL Input Hero Component -->
@@ -36,15 +98,15 @@ import TranscriptApp from '../components/TranscriptApp.astro';
     <TranscriptApp />
   </section>
 
-  <!-- Feature Grid Section (Notion Feature-Card System) -->
+  <!-- Feature Grid Section -->
   <section class="py-16 bg-[var(--color-paper-soft)] border-t border-[var(--color-hairline)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       <div class="text-center max-w-2xl mx-auto space-y-3">
         <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-ink)] tracking-tight">
-          Everything You Need For Video Learning & Content Creation
+          Everything You Need for YouTube Video Transcripts & AI Learning
         </h2>
         <p class="text-sm text-[var(--color-ink-muted)]">
-          Designed with paper-soft clarity, keyboard efficiency, and powerful export tools.
+          The ultimate youtube transcript tool built for paper-soft clarity, keyboard speed, and 7 export formats.
         </p>
       </div>
 
@@ -54,9 +116,9 @@ import TranscriptApp from '../components/TranscriptApp.astro';
           <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-lg">
             ⏱️
           </div>
-          <h3 class="font-bold text-base text-[var(--color-ink)]">Clickable Timestamps & Search</h3>
+          <h3 class="font-bold text-base text-[var(--color-ink)]">Clickable Timestamps & Caption Search</h3>
           <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">
-            Click any line or timestamp to instantly seek the video player to that exact second. Search entire transcripts with match highlights and jump controls.
+            Click any line or timestamp in your <strong>youtube video transcript</strong> to seek video playback to that exact second. Search full captions with match highlights instantly.
           </p>
         </div>
 
@@ -65,9 +127,9 @@ import TranscriptApp from '../components/TranscriptApp.astro';
           <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-950 flex items-center justify-center text-purple-600 dark:text-purple-400 font-bold text-lg">
             ⚡
           </div>
-          <h3 class="font-bold text-base text-[var(--color-ink)]">7 Export Formats Included</h3>
+          <h3 class="font-bold text-base text-[var(--color-ink)]">YouTube Transcript Download Online</h3>
           <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">
-            Export transcripts directly into TXT, Markdown (.md), PDF, DOCX, JSON data, SRT subtitles, and WebVTT without any paywalls or watermarks.
+            Perform a <strong>youtube transcript download</strong> in TXT, Markdown (.md), PDF, DOCX, JSON, SRT subtitles, and WebVTT without watermarks or character limits.
           </p>
         </div>
 
@@ -76,39 +138,188 @@ import TranscriptApp from '../components/TranscriptApp.astro';
           <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-bold text-lg">
             🧠
           </div>
-          <h3 class="font-bold text-base text-[var(--color-ink)]">AI Quizzes, Notes & Flashcards</h3>
+          <h3 class="font-bold text-base text-[var(--color-ink)]">YouTube Transcript AI Workflows</h3>
           <p class="text-xs text-[var(--color-ink-muted)] leading-relaxed">
-            Turn long YouTube videos into interactive 5-question quizzes, study flashcards, executive summaries, blog drafts, and social threads in seconds.
+            Use our advanced <strong>youtube transcript ai</strong> engine to generate executive summaries, interactive study quizzes, flashcards, and blog drafts from any video.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ Accordion Section -->
-  <section class="py-16 bg-[var(--color-surface)] border-t border-[var(--color-hairline)]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div class="text-center space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-ink)] tracking-tight">Frequently Asked Questions</h2>
-        <p class="text-xs text-[var(--color-ink-muted)]">Everything you need to know about YouTube transcript extraction.</p>
+  <!-- 600+ WORD COMPREHENSIVE ON-PAGE SEO ARTICLE SECTION -->
+  <article class="py-16 bg-[var(--color-surface)] border-t border-[var(--color-hairline)]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+      
+      <!-- Section Header -->
+      <div class="space-y-3 border-b border-[var(--color-hairline)] pb-6">
+        <h2 class="text-3xl font-extrabold text-[var(--color-ink)] tracking-tight">
+          The Ultimate Free YouTube Transcript Generator & Extractor
+        </h2>
+        <p class="text-base text-[var(--color-ink-muted)] font-normal">
+          Learn how to convert any <strong>youtube to transcript</strong>, download time-coded captions, and leverage <strong>youtube transcript ai</strong> for study and content creation.
+        </p>
       </div>
 
-      <div class="space-y-4 text-xs md:text-sm">
-        <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-2">
-          <h3 class="font-bold text-[var(--color-ink)]">Is Best YouTube Transcript free to use?</h3>
-          <p class="text-[var(--color-ink-muted)] leading-relaxed">Yes! Core transcript extraction, interactive search, timestamps, and all 7 export formats (TXT, MD, PDF, DOCX, JSON, SRT, VTT) are 100% free with no login required.</p>
-        </div>
+      <!-- Section 1 -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-[var(--color-ink)]">
+          What is a Free YouTube Transcript Generator?
+        </h3>
+        <p>
+          A <strong>free youtube transcript generator</strong> is an online web application that converts audio speech from YouTube videos into structured, time-coded text captions. Whether you are a student taking lecture notes, a researcher analyzing interviews, or a content marketer repurposing video content into blog posts, using a reliable <strong>youtube transcript extractor</strong> saves hours of manual transcription.
+        </p>
+        <p>
+          With <strong>Best YouTube Transcript</strong>, you can instantly <strong>get youtube transcript</strong> data directly in your browser. Unlike default video player captions that are difficult to copy or search, our <strong>youtube transcript tool</strong> organizes captions into interactive timestamps, multi-format file exports, and AI-powered study workflows.
+        </p>
+      </div>
 
-        <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-2">
-          <h3 class="font-bold text-[var(--color-ink)]">How do clickable timestamps work?</h3>
-          <p class="text-[var(--color-ink-muted)] leading-relaxed">Every transcript segment features a timestamp badge. Clicking any badge automatically syncs the embedded video player to that exact time in seconds.</p>
-        </div>
+      <!-- Section 2 -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-[var(--color-ink)]">
+          How to Get YouTube Transcript by URL in 3 Simple Steps
+        </h3>
+        <p>
+          Getting a full <strong>youtube video transcript</strong> takes less than five seconds using our streamlined workflow:
+        </p>
+        <ol class="list-decimal list-inside space-y-2 pl-2 text-[var(--color-ink)]">
+          <li><strong>Copy the Video URL:</strong> Open any video or playlist on YouTube and copy the link from your browser's address bar or share menu.</li>
+          <li><strong>Paste into the Generator:</strong> Use our <strong>get youtube transcript by url</strong> search bar at the top of the page and click <em>Extract Transcript</em>.</li>
+          <li><strong>Search & Export:</strong> View the complete <strong>yt transcript</strong> with interactive time-coded buttons, search keywords, or download the transcript in your favorite file format.</li>
+        </ol>
+      </div>
 
-        <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-2">
-          <h3 class="font-bold text-[var(--color-ink)]">Can I extract transcripts from YouTube Playlists?</h3>
-          <p class="text-[var(--color-ink-muted)] leading-relaxed">Yes! Simply paste a playlist URL containing `list=...` and use our built-in Playlist Drawer to switch between videos and extract transcripts seamlessly.</p>
+      <!-- Section 3 -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-[var(--color-ink)]">
+          Why Use Best YouTube Transcript Over Other Tools?
+        </h3>
+        <p>
+          While many basic <strong>youtube transcript downloader online</strong> websites restrict users with hidden paywalls, 0-byte file exports, or intrusive ad popups, <strong>Best YouTube Transcript</strong> is built with paper-soft clarity and zero clutter:
+        </p>
+        <ul class="list-disc list-inside space-y-2 pl-2">
+          <li><strong>100% Free & Unlimited:</strong> Experience a <strong>youtube transcript generator free</strong> of cost with no account signup required.</li>
+          <li><strong>Interactive Timestamps:</strong> Click any timestamp line to seek the embedded video player directly to that exact second.</li>
+          <li><strong>25+ Languages Supported:</strong> Extract native captions or auto-translate captions into Hindi, Bengali, Spanish, Arabic, French, German, Japanese, Russian, Portuguese, and more.</li>
+          <li><strong>Long Video Support:</strong> Seamlessly process 1-hour to 3-hour podcasts, lectures, and tutorials with 1,000+ time-coded caption lines.</li>
+        </ul>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-[var(--color-ink)]">
+          Download YouTube Video Transcripts in 7 Export Formats
+        </h3>
+        <p>
+          Need to save your transcript for offline study, video editing, or blog post drafting? Our <strong>youtube transcript download</strong> feature supports 7 primary file formats:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)]">
+            <h4 class="font-bold text-xs text-[var(--color-ink)]">📄 Plain Text (.txt)</h4>
+            <p class="text-xs text-[var(--color-ink-muted)]">Clean, unformatted text for simple reading and quick copy-paste.</p>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)]">
+            <h4 class="font-bold text-xs text-[var(--color-ink)]">📝 Markdown (.md)</h4>
+            <p class="text-xs text-[var(--color-ink-muted)]">Formatted with headers and bullet points for Notion, Obsidian, and Roam.</p>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)]">
+            <h4 class="font-bold text-xs text-[var(--color-ink)]">📕 PDF & Word (.docx)</h4>
+            <p class="text-xs text-[var(--color-ink-muted)]">Publication-ready document layouts with custom margins and typography.</p>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)]">
+            <h4 class="font-bold text-xs text-[var(--color-ink)]">🎬 Subtitles (.srt & .vtt)</h4>
+            <p class="text-xs text-[var(--color-ink-muted)]">Standard subtitle files for video editors like Premiere, Premiere Pro, and Final Cut.</p>
+          </div>
         </div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-[var(--color-ink)]">
+          Developer-Friendly YouTube Transcript API Integration
+        </h3>
+        <p>
+          Building an automated workflow or AI assistant? Our platform offers a developer-friendly <strong>youtube transcript api</strong> endpoint. By making a simple GET request with a video ID and target language parameter, developers receive structured JSON output containing exact timestamps, duration, and clean caption text segments:
+        </p>
+
+        <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] font-mono text-xs overflow-x-auto space-y-1">
+          <div class="text-emerald-600 dark:text-emerald-400">// GET /api/transcript?videoId=bMknfKXIFA8&lang=en</div>
+          <div class="text-[var(--color-ink)]">&#123;</div>
+          <div class="pl-4 text-[var(--color-ink-muted)]">"success": true,</div>
+          <div class="pl-4 text-[var(--color-ink-muted)]">"videoId": "bMknfKXIFA8",</div>
+          <div class="pl-4 text-[var(--color-ink-muted)]">"title": "Astro 5 in 100 Seconds",</div>
+          <div class="pl-4 text-[var(--color-ink-muted)]">"totalSegments": 62,</div>
+          <div class="pl-4 text-[var(--color-ink-muted)]">"transcript": [ &#123; "start": 0.04, "duration": 5.52, "text": "Astro is one of..." &#125; ]</div>
+          <div class="text-[var(--color-ink)]">&#125;</div>
+        </div>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- INTERACTIVE ACCORDION FAQ SECTION WITH JSON-LD FAQPAGE SCHEMA -->
+  <section class="py-16 bg-[var(--color-paper-soft)] border-t border-[var(--color-hairline)]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-surface)] border border-[var(--color-hairline)] text-xs font-semibold text-[var(--color-notion-blue)] shadow-2xs">
+          <span>FREQUENTLY ASKED QUESTIONS</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--color-ink)] tracking-tight">
+          Everything You Need to Know About YouTube Transcripts
+        </h2>
+        <p class="text-xs text-[var(--color-ink-muted)]">
+          Click any question below to expand the answer. Structured for Google FAQ Rich Snippets.
+        </p>
+      </div>
+
+      <!-- Accordion List Container -->
+      <div id="faq-accordion-container" class="space-y-3">
+        {faqList.map((faq, idx) => (
+          <div class="faq-item rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] overflow-hidden transition-all shadow-2xs">
+            <button
+              type="button"
+              class="faq-toggle-btn w-full px-5 py-4 text-left font-bold text-sm text-[var(--color-ink)] hover:text-[#0075de] flex items-center justify-between gap-4 transition-colors"
+              data-target={`faq-content-${idx}`}
+            >
+              <span>{faq.q}</span>
+              <svg class="faq-icon w-5 h-5 text-[var(--color-ink-muted)] transition-transform duration-200 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            
+            <div id={`faq-content-${idx}`} class="faq-content hidden px-5 pb-5 pt-1 text-xs md:text-sm text-[var(--color-ink-muted)] leading-relaxed border-t border-[var(--color-hairline)]/50 bg-[var(--color-paper-soft)]/50">
+              <p>{faq.a}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 </Layout>
+
+<script>
+  // FAQ Accordion Dropdown Toggle Handler
+  document.querySelectorAll('.faq-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const button = e.currentTarget as HTMLElement;
+      const targetId = button.getAttribute('data-target');
+      if (!targetId) return;
+
+      const content = document.getElementById(targetId);
+      const icon = button.querySelector('.faq-icon');
+
+      if (content) {
+        const isExpanded = !content.classList.contains('hidden');
+
+        // Close all other accordions for clean accordion UX
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+
+        if (!isExpanded) {
+          content.classList.remove('hidden');
+          icon?.classList.add('rotate-180');
+        }
+      }
+    });
+  });
+</script>
