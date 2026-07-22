@@ -9,82 +9,85 @@ export interface VideoDataSet {
 }
 
 export const SAMPLE_VIDEOS: Record<string, VideoDataSet> = {
-  'Astro5In100Sec': {
+  'InternetIn8Min': {
     metadata: {
-      id: 'bMknfKXIFA8',
-      url: 'https://www.youtube.com/watch?v=bMknfKXIFA8',
-      title: 'Astro 5 in 100 Seconds: Server Islands & Content Layer',
+      id: '7B0ydm64cV8',
+      url: 'https://www.youtube.com/watch?v=7B0ydm64cV8',
+      title: 'The Entire Internet Explained in 8 Minutes',
       channelTitle: 'Fireship',
       channelAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80',
-      duration: '02:45',
-      durationSeconds: 165,
-      viewCount: '620K views',
-      publishedAt: '1 month ago',
-      thumbnailUrl: 'https://i.ytimg.com/vi/bMknfKXIFA8/hqdefault.jpg',
-      description: 'Learn how Astro 5 revolutionizes web development with Server Islands, the unified Content Layer, and lightning fast zero-JS hydration.',
-      category: 'Web Development',
+      duration: '08:07',
+      durationSeconds: 487,
+      viewCount: '1.4M views',
+      publishedAt: '2 weeks ago',
+      thumbnailUrl: 'https://i.ytimg.com/vi/7B0ydm64cV8/hqdefault.jpg',
+      description: 'A brief history of the web from ARPANET to modern AI models in 8 minutes.',
+      category: 'Tech History',
       chapters: [
-        { title: 'Intro & Astro 5 Overview', startTime: 0 },
-        { title: 'Server Islands & server:defer', startTime: 42 },
-        { title: 'The Content Layer API', startTime: 65 },
-        { title: 'Summary & Developer Verdict', startTime: 125 }
+        { title: 'Early ARPANET & Dial-up Era', startTime: 0 },
+        { title: 'The Dot-Com Boom & Web 1.0', startTime: 135 },
+        { title: 'PageRank & Search Engines', startTime: 250 },
+        { title: 'Web 2.0, Mobile & Modern AI', startTime: 370 }
       ],
       availableLanguages: [
-        { code: 'en', label: 'English (Original)' },
-        { code: 'es', label: 'Spanish' },
-        { code: 'fr', label: 'French' },
-        { code: 'de', label: 'German' }
+        { code: 'en', label: 'English' },
+        { code: 'hi', label: 'Hindi (हिन्दी)' },
+        { code: 'bn', label: 'Bengali (বাংলা)' },
+        { code: 'es', label: 'Spanish (Español)' },
+        { code: 'ar', label: 'Arabic (العربية)' }
       ]
     },
     transcript: [
-      { id: '1', start: 0.04, duration: 5.52, text: "Astro is one of the most popular web frameworks for building content-driven websites.", speaker: "Jeff" },
-      { id: '2', start: 5.56, duration: 4.80, text: "Instead of shipping massive JavaScript bundles, Astro ships zero JS by default using Islands architecture.", speaker: "Jeff" },
-      { id: '3', start: 10.36, duration: 5.20, text: "And with Astro 5, web performance gets a massive upgrade thanks to Server Islands.", speaker: "Jeff" },
-      { id: '4', start: 15.56, duration: 6.10, text: "Server Islands let you combine static page caching with dynamic server-rendered components seamlessly.", speaker: "Jeff" },
-      { id: '5', start: 21.66, duration: 5.50, text: "Simply add the server:defer directive to any component, and Astro defers rendering that piece until initial HTML loads.", speaker: "Jeff" },
-      { id: '6', start: 27.16, duration: 6.80, text: "Another game-changer is the Content Layer API. You can now pull content from CMSs, databases, or remote APIs into structured collections.", speaker: "Jeff" },
-      { id: '7', start: 33.96, duration: 5.40, text: "It generates type-safe schemas automatically with Zod validation out of the box.", speaker: "Jeff" },
-      { id: '8', start: 39.36, duration: 6.20, text: "Astro 5 gives you speed, simplicity, and total developer control. This has been Astro 5 in 100 seconds!", speaker: "Jeff" },
-      { id: '9', start: 45.60, duration: 4.50, text: "When a user visits a page, the static HTML shell is delivered instantly from the edge CDN.", speaker: "Jeff" },
-      { id: '10', start: 50.10, duration: 5.20, text: "Meanwhile, personalized or dynamic components load independently without blocking the page render.", speaker: "Jeff" },
-      { id: '11', start: 55.30, duration: 4.80, text: "This eliminates loading spinners and significantly improves Core Web Vitals across desktop and mobile.", speaker: "Jeff" },
-      { id: '12', start: 60.10, duration: 5.10, text: "The Content Layer API abstracts markdown, JSON, CMS feeds, and REST endpoints into clean TypeScript objects.", speaker: "Jeff" },
-      { id: '13', start: 65.20, duration: 4.90, text: "You can query data with type safety across all Astro components effortlessly.", speaker: "Jeff" },
-      { id: '14', start: 70.10, duration: 5.60, text: "Integrated image optimization automatically compresses WebP and AVIF formats build-time.", speaker: "Jeff" },
-      { id: '15', start: 75.70, duration: 4.80, text: "View Transitions API allows smooth SPA-like route animations without complex client router overhead.", speaker: "Jeff" },
-      { id: '16', start: 80.50, duration: 6.10, text: "Whether building blogs, documentation portals, or e-commerce sites, Astro 5 delivers unmatched lighthouse 100 scores.", speaker: "Jeff" }
+      { id: "1", start: 0.12, duration: 4.88, text: "It's 1969. The Cold War is hot, and the US Department of Defense needs a communication network.", speaker: "Jeff" },
+      { id: "2", start: 5.00, duration: 4.32, text: "A network that can survive a nuclear strike. So they build ARPANET.", speaker: "Jeff" },
+      { id: "3", start: 9.32, duration: 4.68, text: "Instead of dedicated telephone lines, ARPANET introduces packet switching.", speaker: "Jeff" },
+      { id: "4", start: 14.00, duration: 5.12, text: "Messages are chopped into tiny chunks, sent independently across the web, and reassembled at their destination.", speaker: "Jeff" },
+      { id: "5", start: 19.12, duration: 4.24, text: "The first message sent was LOGIN, but the system crashed after LO.", speaker: "Jeff" },
+      { id: "6", start: 23.36, duration: 4.80, text: "Fast forward to 1983. TCP/IP becomes the standard language of the network.", speaker: "Jeff" },
+      { id: "7", start: 28.16, duration: 5.20, text: "Every device on the planet gets its own unique IP address, allowing computers everywhere to talk directly.", speaker: "Jeff" },
+      { id: "8", start: 33.36, duration: 4.60, text: "Then in 1989, a British scientist named Tim Berners-Lee works at CERN.", speaker: "Jeff" },
+      { id: "9", start: 37.96, duration: 4.90, text: "He invents HTTP, HTML, and the World Wide Web so researchers can share documents via hyperlinks.", speaker: "Jeff" },
+      { id: "10", start: 42.86, duration: 5.30, text: "By 1993, Mosaic browser brings graphics to the web, turning raw text documents into a visual medium.", speaker: "Jeff" },
+      { id: "11", start: 48.16, duration: 4.80, text: "Netscape Navigator follows, bringing JavaScript created by Brendan Eich in just 10 days.", speaker: "Jeff" },
+      { id: "12", start: 52.96, duration: 5.10, text: "Suddenly websites become interactive, allowing forms, drop-downs, dynamic animations, and e-commerce.", speaker: "Jeff" },
+      { id: "13", start: 58.06, duration: 4.70, text: "By the late 90s, the Dot-Com boom takes off. Amazon, eBay, and Yahoo reshape how we shop and search.", speaker: "Jeff" },
+      { id: "14", start: 62.76, duration: 5.20, text: "Larry and Sergey invent PageRank at Stanford, revolutionizing search algorithms.", speaker: "Jeff" },
+      { id: "15", start: 67.96, duration: 4.90, text: "Web 2.0 arrives in mid 2000s with Ajax, allowing background data fetching without page refreshes.", speaker: "Jeff" },
+      { id: "16", start: 72.86, duration: 5.10, text: "Steve Jobs introduces the iPhone in 2007, putting the entire internet directly inside everyone's pocket.", speaker: "Jeff" },
+      { id: "17", start: 77.96, duration: 5.40, text: "Today, cloud computing, modern AI LLMs, and high-speed fiber drive billions of global web transactions.", speaker: "Jeff" }
     ],
     summary: {
-      executiveSummary: "Astro 5 introduces Server Islands for mixing static caching with dynamic deferred rendering, alongside a redesigned Content Layer API for type-safe data fetching.",
+      executiveSummary: "A rapid historical breakdown of internet evolution from ARPANET packet switching to Tim Berners-Lee's World Wide Web, JavaScript, Web 2.0, mobile smartphones, and AI.",
       keyTakeaways: [
-        { timestamp: "00:15", title: "Server Islands", detail: "Mix static HTML page shells with dynamic deferred server components using server:defer." },
-        { timestamp: "00:27", title: "Content Layer API", detail: "Fetch structured content from any database or API into type-safe collections." }
+        { timestamp: "00:00", title: "ARPANET & Packet Switching", detail: "Military origins of distributed computer networks." },
+        { timestamp: "00:37", title: "World Wide Web & HTML", detail: "Tim Berners-Lee invents HTTP and HTML at CERN." },
+        { timestamp: "01:12", title: "JavaScript & Interactivity", detail: "Brendan Eich creates JavaScript, enabling web apps." }
       ],
       studyNotes: [
-        { topic: "Server Islands", bulletPoints: ["Static shell fast load", "Deferred async server rendering", "Zero client JS overhead"] }
+        { topic: "Internet Eras", bulletPoints: ["1969: ARPANET", "1989: WWW & HTML", "1995: JavaScript & Netscape", "2007: Mobile Web"] }
       ],
       blogDraft: {
-        title: "Astro 5 Breakthroughs: Server Islands and Beyond",
-        markdownContent: "Astro 5 is reshaping full-stack web development by marrying static site speed with dynamic server capability."
+        title: "From ARPANET to AI: The History of the Internet",
+        markdownContent: "The internet evolved from a decentralized defense network into the global digital backbone."
       },
       socialPosts: {
-        twitterThread: ["Astro 5 is here! Server Islands + Content Layer API = Ultimate speed."],
-        linkedInPost: "Exploring Astro 5's new Server Islands architecture for high-performance web applications.",
-        youtubeDescription: "Full transcript and summary for Astro 5 in 100 Seconds."
+        twitterThread: ["🧵 The entire history of the Internet explained in 8 minutes!"],
+        linkedInPost: "Understanding the technological milestones that shaped the modern web.",
+        youtubeDescription: "Full transcript and summary for The Entire Internet Explained in 8 Minutes."
       }
     },
     quiz: [
       {
         id: 1,
-        question: "Which directive enables Server Islands in Astro 5?",
-        options: ["client:load", "server:defer", "island:server", "ssr:async"],
+        question: "Who invented HTTP and HTML at CERN in 1989?",
+        options: ["Brendan Eich", "Tim Berners-Lee", "Steve Jobs", "Larry Page"],
         correctIndex: 1,
-        explanation: "Adding server:defer to a component defers its server rendering while serving instant static HTML.",
-        timestampHint: "00:21"
+        explanation: "Tim Berners-Lee invented the World Wide Web, HTTP, and HTML while working at CERN.",
+        timestampHint: "00:37"
       }
     ],
     flashcards: [
-      { id: 1, front: "What is server:defer in Astro 5?", back: "Directive to defer rendering of dynamic server components within a static page.", category: "Astro Features" }
+      { id: 1, front: "What is packet switching?", back: "Method of breaking messages into small packets sent independently across a network.", category: "Networking" }
     ]
   },
 
@@ -110,7 +113,7 @@ export const SAMPLE_VIDEOS: Record<string, VideoDataSet> = {
         { title: 'Supporting Libraries & Outro', startTime: 96 }
       ],
       availableLanguages: [
-        { code: 'en', label: 'English (Original)' },
+        { code: 'en', label: 'English' },
         { code: 'es', label: 'Spanish' }
       ]
     },
@@ -138,7 +141,7 @@ export const SAMPLE_VIDEOS: Record<string, VideoDataSet> = {
       { id: "21", start: 81.60, duration: 2.96, text: "Need a static site? You have Next.js or Gatsby.", speaker: "Jeff" },
       { id: "22", start: 84.56, duration: 3.76, text: "Need animation? You have Framer Motion. Need forms? Formik or React Hook Form.", speaker: "Jeff" },
       { id: "23", start: 88.32, duration: 3.76, text: "State management? You've got Redux, Zustand, Recoil, and Jotai.", speaker: "Jeff" },
-      { id: "24", start: 92.08, duration: 4.32, text: "Once you have React down, you can easily jump into React Native and build cross-platform mobile apps.", speaker: "Jeff" },
+      { id: "24", start: 92.08, duration: 4.32, text: "Once you have React down, you can easily jump into React Native and start building cross-platform mobile apps.", speaker: "Jeff" },
       { id: "25", start: 96.40, duration: 4.00, text: "It's no surprise that knowing this UI library is one of the most in-demand skills for developers today.", speaker: "Jeff" },
       { id: "26", start: 101.44, duration: 3.60, text: "This has been React in 100 seconds! Make sure to like, subscribe, and check out Fireship.io.", speaker: "Jeff" }
     ],
@@ -184,7 +187,7 @@ export const SAMPLE_PLAYLIST: PlaylistInfo = {
   channelTitle: 'Fireship Tech Series',
   videoCount: 2,
   videos: [
-    { id: 'bMknfKXIFA8', title: 'Astro 5 in 100 Seconds: Server Islands & Content Layer', duration: '02:45', thumbnailUrl: 'https://i.ytimg.com/vi/bMknfKXIFA8/hqdefault.jpg' },
+    { id: '7B0ydm64cV8', title: 'The Entire Internet Explained in 8 Minutes', duration: '08:07', thumbnailUrl: 'https://i.ytimg.com/vi/7B0ydm64cV8/hqdefault.jpg' },
     { id: 'Tn6-PIqc4UM', title: 'React in 100 Seconds', duration: '02:08', thumbnailUrl: 'https://i.ytimg.com/vi/Tn6-PIqc4UM/hqdefault.jpg' }
   ]
 };
@@ -221,7 +224,7 @@ export function generateDynamicTranscript(
     // Generate realistic full-length transcript spanning 15 minutes if API fallback
     const totalFallbackSegments = 16;
     for (let i = 0; i < totalFallbackSegments; i++) {
-      const startTime = i * 45; // Every 45s
+      const startTime = i * 45;
       segments.push({
         id: `s${i + 1}`,
         start: startTime,
@@ -296,7 +299,7 @@ export function generateDynamicTranscript(
       category: 'General',
       chapters,
       availableLanguages: [
-        { code: 'en', label: 'English (Original)' },
+        { code: 'en', label: 'English' },
         { code: 'es', label: 'Spanish' },
         { code: 'fr', label: 'French' }
       ]
@@ -338,7 +341,7 @@ export function generateDynamicTranscript(
       }
     ],
     flashcards: [
-      { id: 1, front: "What formats can you export transcripts to?", back: "TXT, Markdown, PDF, DOCX, JSON, SRT, and WebVTT.", category: "Exports" }
+      { id: 1, front: "What formats can you export transcripts to?", back: "TXT, Markdown, PDF, DOCX, JSON, SRT, and VTT.", category: "Exports" }
     ]
   };
 }

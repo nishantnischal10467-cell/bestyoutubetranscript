@@ -16,15 +16,15 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h2 id="video-title" class="font-bold text-base md:text-lg text-[var(--color-ink)] line-clamp-1">
-            Astro 5 in 100 Seconds: Server Islands & Content Layer
+            The Entire Internet Explained in 8 Minutes
           </h2>
         </div>
         <div class="flex items-center gap-2.5 text-xs text-[var(--color-ink-muted)] mt-0.5 flex-wrap">
           <span id="channel-name" class="font-semibold text-[var(--color-ink-secondary)]">Fireship</span>
           <span>•</span>
-          <span id="video-duration">02:45</span>
+          <span id="video-duration">08:07</span>
           <span>•</span>
-          <span id="view-count">620K views</span>
+          <span id="view-count">1.4M views</span>
           <span>•</span>
           <span id="published-date">Verified Transcript</span>
         </div>
@@ -63,7 +63,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-md border border-[var(--color-hairline)]">
         <iframe
           id="yt-player-iframe"
-          src="https://www.youtube-nocookie.com/embed/bMknfKXIFA8?enablejsapi=1"
+          src="https://www.youtube-nocookie.com/embed/7B0ydm64cV8?enablejsapi=1"
           title="YouTube Video Player"
           class="w-full h-full border-0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -352,7 +352,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
   import { processChatQuery } from '../utils/aiGenerator';
   import { parseYouTubeUrl, formatSecondsToTimestamp } from '../utils/youtube';
 
-  let currentVideoData = SAMPLE_VIDEOS['Astro5In100Sec'];
+  let currentVideoData = SAMPLE_VIDEOS['InternetIn8Min'];
   let showTimestamps = true;
   let currentViewMode: 'timestamped' | 'paragraph' | 'compact' = 'timestamped';
   let selectedExportFmt: any = 'txt';
