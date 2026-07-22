@@ -4,7 +4,7 @@
 <header class="sticky top-0 z-40 w-full bg-[var(--color-surface)] border-b border-[var(--color-hairline)] transition-colors duration-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
     <!-- Brand Logo -->
-    <a href="/" class="flex items-center gap-2.5 group">
+    <a href="/" class="flex items-center gap-2.5 group shrink-0">
       <img
         src="/favicon.svg"
         alt="Best YouTube Transcript Logo"
@@ -12,23 +12,27 @@
       />
       <div class="flex items-baseline gap-1.5">
         <span class="font-bold text-base tracking-tight text-[var(--color-ink)]">Best YouTube Transcript</span>
-        <span class="hidden md:inline-block text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-notion-blue)]">
+        <span class="hidden xl:inline-block text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-notion-blue)]">
           v5.0
         </span>
       </div>
     </a>
 
-    <!-- Navigation Links -->
-    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--color-ink-secondary)]">
+    <!-- Navigation Links (Desktop) -->
+    <nav class="hidden md:flex items-center gap-3.5 lg:gap-5 text-xs lg:text-sm font-medium text-[var(--color-ink-secondary)]">
       <a href="/" class="hover:text-[var(--color-notion-blue)] transition-colors">Workspace</a>
+      <a href="/about" class="hover:text-[var(--color-notion-blue)] transition-colors">About</a>
       <a href="/blog" class="hover:text-[var(--color-notion-blue)] transition-colors">Blog</a>
       <a href="/compare" class="hover:text-[var(--color-notion-blue)] transition-colors">Compare</a>
       <a href="/pricing" class="hover:text-[var(--color-notion-blue)] transition-colors">Pricing</a>
       <a href="/docs" class="hover:text-[var(--color-notion-blue)] transition-colors">Docs</a>
+      <a href="/contact" class="hover:text-[var(--color-notion-blue)] transition-colors">Contact</a>
+      <a href="/privacy" class="hover:text-[var(--color-notion-blue)] transition-colors">Privacy</a>
+      <a href="/terms" class="hover:text-[var(--color-notion-blue)] transition-colors">Terms</a>
     </nav>
 
     <!-- Header Actions -->
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2">
       <!-- Command Palette Quick Search Button -->
       <button
         id="byt-cmdk-trigger"
@@ -39,7 +43,7 @@
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
-        <span>Search actions...</span>
+        <span>Search...</span>
         <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] text-[10px] font-mono text-[var(--color-ink-muted)]">⌘K</kbd>
       </button>
 
@@ -71,6 +75,33 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
         </svg>
       </button>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        id="byt-mobile-menu-trigger"
+        type="button"
+        class="md:hidden p-1.5 rounded-md hover:bg-[var(--color-surface-hover)] border border-transparent hover:border-[var(--color-hairline)] text-[var(--color-ink-secondary)] transition-all"
+        title="Toggle Navigation Menu"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div id="byt-mobile-menu" class="hidden md:hidden border-t border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-3 space-y-2 text-xs font-medium border-b border-[var(--color-hairline)]">
+    <div class="grid grid-cols-2 gap-2">
+      <a href="/" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Workspace</a>
+      <a href="/about" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">About Us</a>
+      <a href="/blog" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Blog & Guides</a>
+      <a href="/compare" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Compare</a>
+      <a href="/pricing" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Pricing</a>
+      <a href="/docs" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Docs & API</a>
+      <a href="/contact" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Contact Us</a>
+      <a href="/privacy" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Privacy Policy</a>
+      <a href="/terms" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Terms & Conditions</a>
     </div>
   </div>
 </header>
@@ -85,6 +116,15 @@
       if (window.showToast) {
         window.showToast(`Switched to ${isDark ? 'Dark' : 'Light'} Mode`, 'info');
       }
+    });
+  }
+
+  // Mobile Menu Toggle Handler
+  const mobileBtn = document.getElementById('byt-mobile-menu-trigger');
+  const mobileMenu = document.getElementById('byt-mobile-menu');
+  if (mobileBtn && mobileMenu) {
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
     });
   }
 
@@ -119,3 +159,4 @@
     }
   });
 </script>
+

@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Terms & Conditions | Best YouTube Transcript"
+  description="Read the Terms & Conditions for using Best YouTube Transcript, including acceptable use guidelines, YouTube API compliance, and intellectual property terms."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Header -->
+    <div class="space-y-4 border-b border-[var(--color-hairline)] pb-8">
+      <nav class="flex items-center gap-2 text-xs text-[var(--color-ink-muted)]">
+        <a href="/" class="hover:text-[var(--color-notion-blue)] transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-[var(--color-ink)] font-medium">Terms & Conditions</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
+        Terms & Conditions
+      </h1>
+      <p class="text-xs text-[var(--color-ink-muted)]">
+        Last updated: <time datetime="2026-07-22">July 22, 2026</time> • Effective Date: January 1, 2026
+      </p>
+    </div>
+
+    <!-- Quick Callout -->
+    <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-start gap-3.5">
+      <span class="text-xl">⚖️</span>
+      <div class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 space-y-1">
+        <strong class="font-semibold block">Key Compliance Notice</strong>
+        <p class="leading-relaxed">
+          Best YouTube Transcript operates in strict compliance with YouTube's Terms of Service and Developer Policies. You are responsible for ensuring that your usage of exported transcripts respects original video creators' copyright and fair use guidelines.
+        </p>
+      </div>
+    </div>
+
+    <!-- Terms Body Content -->
+    <div class="space-y-8 text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+      <!-- Section 1 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">1. Acceptance of Agreement</h2>
+        <p>
+          By accessing or using <strong>Best YouTube Transcript</strong> ("the Site", "our Service"), located at <a href="https://bestyoutubetranscript.com" class="text-[var(--color-notion-blue)] hover:underline">bestyoutubetranscript.com</a>, you agree to comply with and be bound by these Terms & Conditions. If you do not agree with any part of these terms, you must discontinue using our website and services immediately.
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">2. YouTube API Services & Third-Party Terms</h2>
+        <p>
+          Our application accesses publicly available captions and metadata via YouTube API Services. By using our website, users acknowledge and agree to comply with:
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 pl-2 text-xs sm:text-sm text-[var(--color-ink-muted)]">
+          <li><a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[var(--color-notion-blue)] hover:underline">YouTube Terms of Service</a></li>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[var(--color-notion-blue)] hover:underline">Google Privacy Policy</a></li>
+          <li><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[var(--color-notion-blue)] hover:underline">YouTube API Services Terms of Service</a></li>
+        </ul>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">3. Acceptable Use Policy</h2>
+        <p>
+          You agree to use the Service solely for lawful purposes. You shall NOT:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="notion-card p-4 space-y-1">
+            <strong class="text-red-600 font-semibold">❌ No Automated Scraping Abuse</strong>
+            <p class="text-[var(--color-ink-muted)]">Do not launch automated bot nets or denial of service attacks against our servers.</p>
+          </div>
+          <div class="notion-card p-4 space-y-1">
+            <strong class="text-red-600 font-semibold">❌ No Copyright Infringement</strong>
+            <p class="text-[var(--color-ink-muted)]">Do not claim ownership of extracted transcripts or re-publish copyrighted content without license.</p>
+          </div>
+          <div class="notion-card p-4 space-y-1">
+            <strong class="text-red-600 font-semibold">❌ No Reverse Engineering</strong>
+            <p class="text-[var(--color-ink-muted)]">Do not decompile, attempt to extract source code, or bypass security rate limiters.</p>
+          </div>
+          <div class="notion-card p-4 space-y-1">
+            <strong class="text-red-600 font-semibold">❌ No Malicious Injection</strong>
+            <p class="text-[var(--color-ink-muted)]">Do not submit malicious scripts or attempt cross-site scripting vulnerabilities.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">4. Intellectual Property Rights</h2>
+        <p>
+          The software, branding, code, domain name, logos, and UI designs of <strong>Best YouTube Transcript</strong> are the exclusive property of Best YouTube Transcript. All video content, transcripts, titles, channel names, and thumbnail images belong to their respective copyright holders on YouTube.
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">5. Disclaimer of Warranties</h2>
+        <p>
+          The Service is provided on an <em>"AS IS"</em> and <em>"AS AVAILABLE"</em> basis without warranties of any kind, whether express or implied. We do not guarantee uninterrupted availability, error-free transcript speech recognition, or absolute accuracy of automated closed captions generated by third-party platforms.
+        </p>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">6. Limitation of Liability</h2>
+        <p>
+          In no event shall Best YouTube Transcript, its operators, employees, or partners be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your access to or inability to access the service.
+        </p>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">7. Modifications to Terms</h2>
+        <p>
+          We reserve the right to revise or modify these Terms & Conditions at any time. Continued use of the website following the posting of modifications constitutes acceptance of the revised terms.
+        </p>
+      </section>
+
+      <!-- Section 8 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">8. Contact Information</h2>
+        <p>
+          For legal inquiries or questions regarding these Terms & Conditions, please visit our <a href="/contact" class="text-[var(--color-notion-blue)] hover:underline font-medium">Contact Us page</a> or email <a href="mailto:legal@bestyoutubetranscript.com" class="text-[var(--color-notion-blue)] hover:underline">legal@bestyoutubetranscript.com</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>

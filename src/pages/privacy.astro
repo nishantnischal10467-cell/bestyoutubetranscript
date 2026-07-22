@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Privacy Policy | Best YouTube Transcript"
+  description="Read our Privacy Policy to understand how Best YouTube Transcript respects your privacy, handles YouTube API data, and uses browser local storage."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Breadcrumb & Header -->
+    <div class="space-y-4 border-b border-[var(--color-hairline)] pb-8">
+      <nav class="flex items-center gap-2 text-xs text-[var(--color-ink-muted)]">
+        <a href="/" class="hover:text-[var(--color-notion-blue)] transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-[var(--color-ink)] font-medium">Privacy Policy</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-ink)]">
+        Privacy Policy
+      </h1>
+      <p class="text-xs text-[var(--color-ink-muted)]">
+        Last updated: <time datetime="2026-07-22">July 22, 2026</time> • Effective Date: January 1, 2026
+      </p>
+    </div>
+
+    <!-- Callout Box -->
+    <div class="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 flex items-start gap-3.5">
+      <span class="text-xl">🔒</span>
+      <div class="text-xs sm:text-sm text-blue-950 dark:text-blue-200 space-y-1">
+        <strong class="font-semibold block">Privacy First Promise</strong>
+        <p class="leading-relaxed">
+          Best YouTube Transcript does not require account creation to extract transcripts. We do not store your requested video URLs or generated transcripts on our servers. All extractions happen instantly and locally in your browser.
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Policy Content -->
+    <div class="space-y-8 text-sm text-[var(--color-ink-secondary)] leading-relaxed">
+      <!-- Section 1 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">1. Overview & Commitment to Privacy</h2>
+        <p>
+          At <strong>Best YouTube Transcript</strong> ("we", "our", or "us"), reachable at <a href="https://bestyoutubetranscript.com" class="text-[var(--color-notion-blue)] hover:underline">bestyoutubetranscript.com</a>, we respect your privacy and are committed to safeguarding personal data. This Privacy Policy details how we handle data when you use our web application, browser features, and transcript export services.
+        </p>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">2. YouTube API Services & Video Data Processing</h2>
+        <p>
+          Our application interacts with publicly available YouTube metadata and closed caption tracks to deliver time-coded transcript extracts. By using our service, you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[var(--color-notion-blue)] hover:underline">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[var(--color-notion-blue)] hover:underline">Google Privacy Policy</a>.
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 pl-2 text-xs sm:text-sm text-[var(--color-ink-muted)]">
+          <li>We only fetch publicly accessible caption files provided by video uploaders or YouTube's automated speech recognition.</li>
+          <li>We do not download, store, re-broadcast, or host copyrighted video or audio binary media files.</li>
+          <li>No personal YouTube account tokens or OAuth credentials are harvested or retained.</li>
+        </ul>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">3. Data We Collect & Client-Side Storage</h2>
+        <p>
+          We prioritize data minimization. The table below outlines what information is processed and where it is stored:
+        </p>
+        <div class="overflow-x-auto rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-[var(--color-paper-soft)] border-b border-[var(--color-hairline)] font-semibold text-[var(--color-ink)]">
+              <tr>
+                <th class="p-3">Data Category</th>
+                <th class="p-3">Storage Location</th>
+                <th class="p-3">Purpose & Retention</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--color-hairline)] text-[var(--color-ink-muted)]">
+              <tr>
+                <td class="p-3 font-medium text-[var(--color-ink)]">Recent Transcript History</td>
+                <td class="p-3">Browser LocalStorage</td>
+                <td class="p-3">Powers your offline history drawer. Cleared when browser cache is reset.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[var(--color-ink)]">Theme Preference (Light/Dark)</td>
+                <td class="p-3">Browser LocalStorage</td>
+                <td class="p-3">Remembers your visual theme choice across page reloads.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-[var(--color-ink)]">Server Log Files</td>
+                <td class="p-3">Temporary Web Logs</td>
+                <td class="p-3">Anonymized IP, user agent, and timestamp logs retained for up to 30 days for anti-abuse & rate limiting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">4. Cookies & Analytics</h2>
+        <p>
+          We use minimal, privacy-focused analytical cookies to understand basic traffic patterns, such as daily pageviews, popular export formats, and browser performance metrics. We do not use intrusive cross-site tracking cookies or sell your browsing history to third-party ad brokers.
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">5. Third-Party Services & Links</h2>
+        <p>
+          Our application contains links to external platforms including YouTube, GitHub, Notion, and competitor services. We are not responsible for the privacy practices or content of third-party websites. We encourage you to review their respective privacy policies.
+        </p>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">6. Data Security</h2>
+        <p>
+          We enforce industry-standard security protocols, including 256-bit TLS/SSL encryption across all connections (`https://`), HTTP Strict Transport Security (HSTS), and Content Security Policy headers to protect against data interception and cross-site scripting (XSS).
+        </p>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">7. Your Data Protection Rights (GDPR & CCPA)</h2>
+        <p>
+          Depending on your jurisdiction, you have the right to request access to, correction of, or deletion of personal data. Because we store no personal accounts or transcripts on server databases, you can clear all stored local state at any time by clearing your browser's site data for `bestyoutubetranscript.com`.
+        </p>
+      </section>
+
+      <!-- Section 8 -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[var(--color-ink)] tracking-tight">8. Contact & Updates</h2>
+        <p>
+          We may update this Privacy Policy periodically to reflect technological improvements or legal requirements. If you have any questions regarding this policy, please reach out through our <a href="/contact" class="text-[var(--color-notion-blue)] hover:underline font-medium">Contact Us page</a> or email us at <a href="mailto:privacy@bestyoutubetranscript.com" class="text-[var(--color-notion-blue)] hover:underline">privacy@bestyoutubetranscript.com</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>
