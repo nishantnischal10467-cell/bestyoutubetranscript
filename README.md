@@ -1,46 +1,37 @@
-# Astro Starter Kit: Basics
+# Best YouTube Transcript (bestyoutubetranscript.com)
 
-```sh
-npm create astro@latest -- --template basics
-```
+Best YouTube Transcript is a fast, free, and Notion-styled YouTube transcript generator and downloader. Extract, search, and export YouTube video transcripts instantly in 7 popular formats (TXT, Markdown, PDF, DOCX, JSON, SRT, and WebVTT).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 🚀 Features
 
-## 🚀 Project Structure
+- **Instant Transcript Extraction:** Paste any YouTube video or playlist URL to retrieve time-coded transcripts immediately.
+- **Interactive Timestamps:** Click any timestamp link to seek the embedded video player directly to that second.
+- **Multi-Language Support:** Detects native video captions and translates them into over 25+ languages (including Hindi, Bengali, Spanish, Arabic, French, German, Japanese, Russian, Portuguese, Urdu, Tamil, Telugu, and more).
+- **AI-Powered Workflows:** Generate executive summaries, key takeaways, blog drafts, study flashcards, and interactive quizzes.
+- **7 Export Formats:** Download transcripts as Plain Text, Markdown (.md), PDF Document, Word (.docx), JSON Data, SRT, and WebVTT subtitle files.
+- **Premium Aesthetics:** Clean paper-soft user interface design with full dark mode support, Command Palette (`Cmd+K`), and keyboard navigation.
 
-Inside of your Astro project, you'll see the following folders and files:
+## 🛠️ Tech Stack
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+- **Framework:** Astro 5
+- **Styling:** Tailwind CSS v4 (with Vanilla CSS variables)
+- **Language:** TypeScript & Python (for high-fidelity caption extraction)
+- **Structured Data:** Schema.org JSON-LD (SoftwareApplication, HowTo, and FAQPage)
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## 🧞 Getting Started
 
-## 🧞 Commands
+1. **Install Dependencies:**
+   ```bash
+   npm install
+   pip install youtube-transcript-api
+   ```
 
-All commands are run from the root of the project, from a terminal:
+2. **Run Local Dev Server:**
+   ```bash
+   npm run dev
+   ```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+3. **Build for Production:**
+   ```bash
+   npm run build
+   ```
