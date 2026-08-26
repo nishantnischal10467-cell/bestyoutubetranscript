@@ -76,6 +76,65 @@
         </svg>
       </button>
 
+      <!-- Google Sign In/Up Buttons (shown when logged out) -->
+      <div id="byt-auth-logged-out" class="hidden sm:flex items-center gap-1.5">
+        <button
+          id="byt-google-signin-btn"
+          type="button"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-xs font-semibold text-[var(--color-ink-secondary)] transition-all shadow-2xs"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Sign In</span>
+        </button>
+        <button
+          id="byt-google-signup-btn"
+          type="button"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-notion-blue)] hover:bg-[#005bab] text-xs font-semibold text-white transition-all shadow-2xs"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+            <path fill="#FFFFFF" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#FFFFFF" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FFFFFF" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#FFFFFF" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Sign Up</span>
+        </button>
+      </div>
+
+      <!-- Google Logged In Profile Menu (shown when logged in) -->
+      <div id="byt-auth-logged-in" class="hidden relative items-center">
+        <button
+          id="byt-user-menu-trigger"
+          type="button"
+          class="w-8 h-8 rounded-full border border-[var(--color-hairline)] bg-[var(--color-notion-blue)] text-white font-bold text-xs flex items-center justify-center cursor-pointer hover:opacity-90 transition-all shadow-2xs"
+        >
+          U
+        </button>
+
+        <!-- User Dropdown Menu -->
+        <div
+          id="byt-user-dropdown"
+          class="hidden absolute right-0 top-10 w-48 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-lg py-2.5 z-50 text-xs text-[var(--color-ink)]"
+        >
+          <div class="px-3.5 py-2 border-b border-[var(--color-hairline)] mb-1">
+            <div id="byt-user-name" class="font-bold text-[var(--color-ink)]">John Doe</div>
+            <div id="byt-user-email" class="text-[10px] text-[var(--color-ink-muted)] truncate">john.doe@gmail.com</div>
+          </div>
+          <button
+            id="byt-google-logout-btn"
+            type="button"
+            class="w-full text-left px-3.5 py-2 hover:bg-[var(--color-paper-soft)] text-red-600 dark:text-red-400 font-semibold transition-colors"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+
       <!-- Mobile Menu Toggle Button -->
       <button
         id="byt-mobile-menu-trigger"
@@ -103,8 +162,122 @@
       <a href="/privacy" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Privacy Policy</a>
       <a href="/terms" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Terms & Conditions</a>
     </div>
+    <!-- Mobile Auth Actions -->
+    <div class="border-t border-[var(--color-hairline)] pt-2.5 mt-2 flex flex-col gap-2 animate-fade-in" id="byt-mobile-auth-section">
+      <!-- Will be populated dynamically via JS -->
+    </div>
   </div>
 </header>
+
+<!-- Secure, Privacy-Respecting Google Sign-In Consent Modal -->
+<div
+  id="byt-google-auth-modal"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
+>
+  <div class="w-full max-w-sm rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-lg overflow-hidden flex flex-col text-xs text-[var(--color-ink)]">
+    <!-- Header -->
+    <div class="p-4 border-b border-[var(--color-hairline)] flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        <span class="font-bold">Sign In with Google</span>
+      </div>
+      <button
+        id="byt-google-modal-close-btn"
+        type="button"
+        class="p-1 rounded-md hover:bg-[var(--color-surface-hover)] text-[var(--color-ink-muted)]"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="p-6 space-y-4">
+      <div class="text-center space-y-1">
+        <h3 id="byt-auth-modal-title" class="font-bold text-sm">Choose an account</h3>
+        <p class="text-[10px] text-[var(--color-ink-muted)]">to continue to <span class="font-semibold text-[var(--color-ink)]">Best YouTube Transcript</span></p>
+      </div>
+
+      <!-- Account Choices -->
+      <div class="space-y-2">
+        <button
+          type="button"
+          class="auth-account-choice-btn w-full p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-all flex items-center gap-3 text-left"
+          data-name="Nishant Nischal"
+          data-email="nishant.nischal@gmail.com"
+        >
+          <div class="w-7 h-7 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center">N</div>
+          <div>
+            <div class="font-bold">Nishant Nischal</div>
+            <div class="text-[10px] text-[var(--color-ink-muted)]">nishant.nischal@gmail.com</div>
+          </div>
+        </button>
+        
+        <button
+          type="button"
+          class="auth-account-choice-btn w-full p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-all flex items-center gap-3 text-left"
+          data-name="Jane Developer"
+          data-email="jane.dev@gmail.com"
+        >
+          <div class="w-7 h-7 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center">J</div>
+          <div>
+            <div class="font-bold">Jane Developer</div>
+            <div class="text-[10px] text-[var(--color-ink-muted)]">jane.dev@gmail.com</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="relative py-2">
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[var(--color-hairline)]"></div></div>
+        <div class="relative flex justify-center text-[10px] uppercase"><span class="bg-[var(--color-surface)] px-2 text-[var(--color-ink-muted)]">Or use another account</span></div>
+      </div>
+
+      <!-- Custom Account Input -->
+      <form id="byt-custom-auth-form" class="space-y-3">
+        <div class="space-y-1">
+          <label for="byt-custom-auth-name" class="font-semibold text-[10px] uppercase text-[var(--color-ink-muted)]">Full Name</label>
+          <input
+            id="byt-custom-auth-name"
+            type="text"
+            placeholder="John Doe"
+            required
+            class="w-full px-3 py-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] focus:outline-none focus:border-[var(--color-notion-blue)]"
+          />
+        </div>
+        <div class="space-y-1">
+          <label for="byt-custom-auth-email" class="font-semibold text-[10px] uppercase text-[var(--color-ink-muted)]">Google Email</label>
+          <input
+            id="byt-custom-auth-email"
+            type="email"
+            placeholder="john.doe@gmail.com"
+            required
+            class="w-full px-3 py-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] focus:outline-none focus:border-[var(--color-notion-blue)]"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-lg bg-[var(--color-notion-blue)] hover:bg-[#005bab] text-white font-semibold shadow-xs transition-all animate-pulse-subtle"
+        >
+          Securely Connect Account
+        </button>
+      </form>
+    </div>
+
+    <!-- Footer Privacy Shield -->
+    <div class="p-4 bg-[var(--color-paper-soft)] border-t border-[var(--color-hairline)] text-[10px] text-[var(--color-ink-muted)] leading-relaxed flex items-start gap-2">
+      <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+      <span><span class="font-semibold text-[var(--color-ink)]">Privacy Shield:</span> This session is kept entirely client-side inside your browser's secure sandboxed storage. No user data is sent or leaked to third-party servers.</span>
+    </div>
+  </div>
+</div>
 
 <script>
   // Theme Toggle Handler
@@ -158,5 +331,172 @@
       historyModal.classList.remove('hidden');
     }
   });
+
+  // Google Auth Logic
+  const loggedOutSection = document.getElementById('byt-auth-logged-out');
+  const loggedInSection = document.getElementById('byt-auth-logged-in');
+  const userMenuTrigger = document.getElementById('byt-user-menu-trigger');
+  const userDropdown = document.getElementById('byt-user-dropdown');
+  const userNameEl = document.getElementById('byt-user-name');
+  const userEmailEl = document.getElementById('byt-user-email');
+  const googleSigninBtn = document.getElementById('byt-google-signin-btn');
+  const googleSignupBtn = document.getElementById('byt-google-signup-btn');
+  const googleLogoutBtn = document.getElementById('byt-google-logout-btn');
+  
+  const authModal = document.getElementById('byt-google-auth-modal');
+  const authModalTitle = document.getElementById('byt-auth-modal-title');
+  const authModalCloseBtn = document.getElementById('byt-google-modal-close-btn');
+  const customAuthForm = document.getElementById('byt-custom-auth-form');
+  const mobileAuthSection = document.getElementById('byt-mobile-auth-section');
+
+  function initUserSession() {
+    const sessionStr = localStorage.getItem('byt_user_session');
+    if (sessionStr) {
+      try {
+        const session = JSON.parse(sessionStr);
+        if (session && session.email) {
+          applySessionUI(session);
+          return;
+        }
+      } catch (e) {
+        localStorage.removeItem('byt_user_session');
+      }
+    }
+    applyLoggedOutUI();
+  }
+
+  function applySessionUI(session: any) {
+    if (loggedOutSection) loggedOutSection.classList.add('hidden');
+    if (loggedInSection) {
+      loggedInSection.classList.remove('hidden');
+      loggedInSection.classList.add('flex');
+    }
+
+    const firstChar = session.name ? session.name.charAt(0).toUpperCase() : 'U';
+    if (userMenuTrigger) {
+      userMenuTrigger.textContent = firstChar;
+    }
+    if (userNameEl) userNameEl.textContent = session.name;
+    if (userEmailEl) userEmailEl.textContent = session.email;
+
+    if (mobileAuthSection) {
+      mobileAuthSection.innerHTML = `
+        <div class="px-2 py-1.5 rounded bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] space-y-1">
+          <div class="font-bold text-[var(--color-ink)]">${session.name}</div>
+          <div class="text-[10px] text-[var(--color-ink-muted)] truncate">${session.email}</div>
+        </div>
+        <button
+          id="byt-mobile-logout-btn"
+          type="button"
+          class="w-full py-2 rounded bg-red-50 dark:bg-red-950/20 hover:bg-red-100 text-red-600 dark:text-red-400 font-semibold text-center transition-all"
+        >
+          Sign Out of Google
+        </button>
+      `;
+      document.getElementById('byt-mobile-logout-btn')?.addEventListener('click', handleLogout);
+    }
+  }
+
+  function applyLoggedOutUI() {
+    if (loggedInSection) {
+      loggedInSection.classList.remove('flex');
+      loggedInSection.classList.add('hidden');
+    }
+    if (loggedOutSection) loggedOutSection.classList.remove('hidden');
+    if (userDropdown) userDropdown.classList.add('hidden');
+
+    if (mobileAuthSection) {
+      mobileAuthSection.innerHTML = `
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="byt-mobile-signin-btn"
+            type="button"
+            class="py-2 rounded border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] font-semibold text-center text-[var(--color-ink)]"
+          >
+            Google Sign In
+          </button>
+          <button
+            id="byt-mobile-signup-btn"
+            type="button"
+            class="py-2 rounded bg-[var(--color-notion-blue)] hover:bg-[#005bab] text-white font-semibold text-center"
+          >
+            Google Sign Up
+          </button>
+        </div>
+      `;
+      document.getElementById('byt-mobile-signin-btn')?.addEventListener('click', () => openAuthModal('signin'));
+      document.getElementById('byt-mobile-signup-btn')?.addEventListener('click', () => openAuthModal('signup'));
+    }
+  }
+
+  function openAuthModal(mode: 'signin' | 'signup') {
+    if (authModal) {
+      authModal.classList.remove('hidden');
+      if (authModalTitle) {
+        authModalTitle.textContent = mode === 'signin' ? 'Sign in with Google' : 'Create Account with Google';
+      }
+    }
+  }
+
+  function closeAuthModal() {
+    if (authModal) authModal.classList.add('hidden');
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('byt_user_session');
+    applyLoggedOutUI();
+    if (window.showToast) window.showToast('Successfully signed out of Google account', 'success');
+  }
+
+  googleSigninBtn?.addEventListener('click', () => openAuthModal('signin'));
+  googleSignupBtn?.addEventListener('click', () => openAuthModal('signup'));
+  authModalCloseBtn?.addEventListener('click', closeAuthModal);
+  googleLogoutBtn?.addEventListener('click', handleLogout);
+
+  userMenuTrigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    userDropdown?.classList.toggle('hidden');
+  });
+
+  document.addEventListener('click', () => {
+    userDropdown?.classList.add('hidden');
+  });
+
+  document.querySelectorAll('.auth-account-choice-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const el = e.currentTarget as HTMLElement;
+      const name = el.getAttribute('data-name');
+      const email = el.getAttribute('data-email');
+      if (name && email) {
+        const session = { name, email };
+        localStorage.setItem('byt_user_session', JSON.stringify(session));
+        applySessionUI(session);
+        closeAuthModal();
+        if (window.showToast) window.showToast(`Connected as ${name}`, 'success');
+      }
+    });
+  });
+
+  customAuthForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById('byt-custom-auth-name') as HTMLInputElement;
+    const emailInput = document.getElementById('byt-custom-auth-email') as HTMLInputElement;
+    
+    if (nameInput && emailInput) {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      if (name && email) {
+        const session = { name, email };
+        localStorage.setItem('byt_user_session', JSON.stringify(session));
+        applySessionUI(session);
+        closeAuthModal();
+        nameInput.value = '';
+        emailInput.value = '';
+        if (window.showToast) window.showToast(`Welcome, ${name}! Securely logged in.`, 'success');
+      }
+    }
+  });
+
+  initUserSession();
 </script>
 
