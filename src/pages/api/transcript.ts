@@ -8,13 +8,16 @@ const execPromise = promisify(exec);
 
 export const prerender = false;
 
-async function runPythonScript(scriptPath: string, videoId: string, lang: string = 'en') {
+async function runPythonScript(scriptPath: string, videoId: string, lang: string = 'en', openaiApiKey?: string) {
   const commands = ['python', 'py -3', 'python3', 'py'];
   let lastErr: any = null;
 
+  // Build the CLI args — pass openaiApiKey as 3rd arg if available
+  const apiKeyArg = openaiApiKey ? `"${openaiApiKey}"` : '""';
+
   for (const cmd of commands) {
     try {
-      const { stdout } = await execPromise(`${cmd} "${scriptPath}" "${videoId}" "${lang}"`, {
+      const { stdout } = await execPromise(`${cmd} "${scriptPath}" "${videoId}" "${lang}" ${apiKeyArg}`, {
         encoding: 'utf-8',
         maxBuffer: 30 * 1024 * 1024 // 30MB buffer
       });
@@ -51,7 +54,9 @@ export const GET: APIRoute = async ({ url }) => {
 
   try {
     const scriptPath = path.join(process.cwd(), 'scripts', 'get_transcript.py');
-    const data = await runPythonScript(scriptPath, videoId, lang);
+    // Read OpenAI key from server-side env — never exposed to browser
+    const openaiApiKey = import.meta.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY || '';
+    const data = await runPythonScript(scriptPath, videoId, lang, openaiApiKey || undefined);
 
     // If target language is requested (e.g. hi, bn, es, ar) and fallback/native captions weren't translated automatically,
     // use google-translate-api in batch for the first 40 key lines or fallback translation
