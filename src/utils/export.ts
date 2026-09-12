@@ -1,17 +1,31 @@
-import type { YouTubeMetadata, TranscriptSegment, ExportFormat } from '../types/transcript';
+import type { YouTubeMetadata, TranscriptSegment, ExportFormat, AiSummary } from '../types/transcript';
 import { formatSecondsToTimestamp } from './youtube';
 
 export function generateExportContent(
   metadata: YouTubeMetadata,
   segments: TranscriptSegment[],
   format: ExportFormat,
-  includeTimestamps: boolean = true
+  includeTimestamps: boolean = true,
+  summary?: AiSummary
 ): { filename: string; content: string; mimeType: string } {
   const safeTitle = metadata.title.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40);
 
   switch (format) {
     case 'txt': {
       let text = `TITLE: ${metadata.title}\nCHANNEL: ${metadata.channelTitle}\nURL: ${metadata.url}\n\n`;
+
+      if (summary?.executiveSummary) {
+        text += `=== EXECUTIVE SUMMARY ===\n${summary.executiveSummary}\n\n`;
+        if (summary.studyNotes?.length) {
+          text += `=== IN-DEPTH STUDY NOTES ===\n`;
+          summary.studyNotes.forEach(n => {
+            text += `\n[${n.topic}]\n` + (n.bulletPoints || []).map(b => `* ${b}`).join('\n') + '\n';
+          });
+          text += '\n';
+        }
+        text += `=== FULL TRANSCRIPT ===\n\n`;
+      }
+
       text += segments.map(s => {
         const time = formatSecondsToTimestamp(s.start);
         const speaker = s.speaker ? `[${s.speaker}] ` : '';
@@ -30,7 +44,33 @@ export function generateExportContent(
       md += `**Channel:** ${metadata.channelTitle}  \n`;
       md += `**Duration:** ${metadata.duration}  \n`;
       md += `**URL:** [${metadata.url}](${metadata.url})\n\n`;
-      md += `--- \n\n## Transcript\n\n`;
+
+      if (summary?.executiveSummary) {
+        md += `## ⚡ Executive Summary\n\n${summary.executiveSummary}\n\n`;
+
+        if (summary.keyTakeaways?.length) {
+          md += `### 🎯 Key Takeaways & Timestamps\n\n`;
+          summary.keyTakeaways.forEach(t => {
+            md += `- **[${t.timestamp}] ${t.title}**: ${t.detail}\n`;
+          });
+          md += '\n';
+        }
+
+        if (summary.studyNotes?.length) {
+          md += `### 📚 In-Depth Study Notes\n\n`;
+          summary.studyNotes.forEach(n => {
+            md += `#### ${n.topic}\n`;
+            (n.bulletPoints || []).forEach(b => {
+              md += `- ${b}\n`;
+            });
+            md += '\n';
+          });
+        }
+
+        md += `---\n\n`;
+      }
+
+      md += `## Transcript\n\n`;
 
       md += segments.map(s => {
         const time = formatSecondsToTimestamp(s.start);

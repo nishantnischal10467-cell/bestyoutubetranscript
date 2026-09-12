@@ -51,6 +51,7 @@ export interface AiSummary {
     linkedInPost: string;
     youtubeDescription: string;
   };
+  _aiGenerated?: boolean;
 }
 
 export interface QuizQuestion {

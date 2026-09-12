@@ -202,27 +202,172 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
 
       <!-- VIEW 2: AI Summary & Notes -->
       <div id="view-summary" class="hidden space-y-4">
-        <div class="p-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-4">
+        <!-- AI Summary Action & Status Bar -->
+        <div class="p-3.5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2">
             <span class="p-1 rounded bg-purple-100 text-purple-600 dark:bg-purple-950 dark:text-purple-300">⚡</span>
-            <h3 class="font-bold text-base text-[var(--color-ink)]">Executive Summary</h3>
+            <div>
+              <h3 class="font-bold text-sm text-[var(--color-ink)]">AI Executive Summary & Study Notes</h3>
+              <p class="text-[11px] text-[var(--color-ink-muted)]">Synthesized from the full video transcript</p>
+            </div>
+            <span id="ai-summary-status-pill" class="ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#0075de] border border-blue-200 dark:bg-blue-950/50 dark:border-blue-800">
+              ✨ Ready
+            </span>
           </div>
-          <p id="ai-exec-summary" class="text-sm text-[var(--color-ink-secondary)] leading-relaxed bg-[var(--color-paper-soft)] p-3.5 rounded-lg border border-[var(--color-hairline)]">
-            Loading AI summary...
-          </p>
 
-          <div class="pt-2">
-            <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)] mb-3">Key Takeaways & Timestamps</h4>
+          <div class="flex items-center gap-2">
+            <button
+              id="ai-regenerate-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-md bg-[var(--color-paper-soft)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-hairline)] text-xs font-medium text-[var(--color-ink)] hover:text-[#0075de] hover:border-[#0075de] transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Re-run OpenAI synthesis on this transcript"
+            >
+              <span id="ai-regen-icon">🔄</span>
+              <span id="ai-regen-text">Regenerate with AI</span>
+            </button>
+
+            <button
+              id="ai-copy-summary-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-md bg-[var(--color-paper-soft)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-hairline)] text-xs font-medium text-[var(--color-ink)] hover:text-[#0075de] hover:border-[#0075de] transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Copy executive summary and study notes"
+            >
+              <span>📋</span>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Summary Loading Skeleton State -->
+        <div id="ai-summary-loading" class="hidden p-6 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-5 animate-pulse">
+          <div class="flex items-center justify-between pb-2 border-b border-[var(--color-hairline)]">
+            <div class="flex items-center gap-2">
+              <div class="w-4 h-4 rounded-full bg-purple-200 dark:bg-purple-900"></div>
+              <div class="h-4 w-48 bg-[var(--color-hairline)] rounded"></div>
+            </div>
+            <span class="text-xs text-[#0075de] font-medium flex items-center gap-1.5">
+              <svg class="animate-spin h-3.5 w-3.5 text-[#0075de]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+              </svg>
+              Synthesizing with OpenAI...
+            </span>
+          </div>
+          <div class="space-y-2">
+            <div class="h-3 w-full bg-[var(--color-hairline)] rounded"></div>
+            <div class="h-3 w-11/12 bg-[var(--color-hairline)] rounded"></div>
+            <div class="h-3 w-4/5 bg-[var(--color-hairline)] rounded"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+            <div class="h-20 bg-[var(--color-paper-soft)] rounded-lg border border-[var(--color-hairline)]"></div>
+            <div class="h-20 bg-[var(--color-paper-soft)] rounded-lg border border-[var(--color-hairline)]"></div>
+          </div>
+        </div>
+
+        <!-- AI Summary Error State -->
+        <div id="ai-summary-error" class="hidden p-4 rounded-xl border border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-900 text-xs text-red-800 dark:text-red-300 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span>⚠️</span>
+            <span id="ai-summary-error-msg">Failed to generate AI summary.</span>
+          </div>
+          <button id="ai-summary-retry-btn" type="button" class="px-2.5 py-1 rounded bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 font-semibold hover:bg-red-200 transition-colors cursor-pointer">
+            Retry
+          </button>
+        </div>
+
+        <!-- AI Summary Content Container -->
+        <div id="ai-summary-content" class="p-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-6">
+          <!-- Executive Summary Section -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-sm">⚡</span>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">Executive Summary</h4>
+              </div>
+              <button id="copy-exec-only-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors flex items-center gap-1 cursor-pointer">
+                <span>📋</span> Copy Summary
+              </button>
+            </div>
+            <p id="ai-exec-summary" class="text-sm text-[var(--color-ink-secondary)] leading-relaxed bg-[var(--color-paper-soft)] p-4 rounded-lg border border-[var(--color-hairline)] whitespace-pre-line">
+              Loading AI summary...
+            </p>
+          </div>
+
+          <!-- Key Takeaways & Timestamps -->
+          <div class="pt-2 border-t border-[var(--color-hairline)]">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">Key Takeaways & Timestamps</h4>
+                <p class="text-[11px] text-[var(--color-ink-muted)]">Click any timestamp to jump the video directly to that moment</p>
+              </div>
+            </div>
             <div id="ai-key-takeaways" class="space-y-2.5">
               <!-- Populated by JS -->
             </div>
           </div>
 
-          <div class="pt-3 border-t border-[var(--color-hairline)]">
-            <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)] mb-3">Blog Post Draft</h4>
-            <div class="p-3.5 rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] space-y-2">
-              <h5 id="blog-draft-title" class="font-semibold text-sm text-[var(--color-ink)]"></h5>
-              <div id="blog-draft-content" class="text-xs text-[var(--color-ink-muted)] whitespace-pre-line font-mono"></div>
+          <!-- AI In-Depth Study Notes (The Missing Core Feature) -->
+          <div class="pt-4 border-t border-[var(--color-hairline)]">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">In-Depth Study Notes & Concepts</h4>
+                <p class="text-[11px] text-[var(--color-ink-muted)]">Core principles, definitions, and frameworks extracted from the lesson</p>
+              </div>
+              <button id="copy-notes-only-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors flex items-center gap-1 cursor-pointer">
+                <span>📚</span> Copy Notes
+              </button>
+            </div>
+            <div id="ai-study-notes" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Populated by JS with structured topic cards -->
+            </div>
+          </div>
+
+          <!-- Blog Post Draft -->
+          <div class="pt-4 border-t border-[var(--color-hairline)]">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">Ready-to-Publish Blog Draft</h4>
+                <p class="text-[11px] text-[var(--color-ink-muted)]">SEO article draft generated from this video</p>
+              </div>
+              <button id="copy-blog-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors flex items-center gap-1 cursor-pointer">
+                <span>📋</span> Copy Article
+              </button>
+            </div>
+            <div class="p-4 rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] space-y-2.5">
+              <h5 id="blog-draft-title" class="font-bold text-sm text-[var(--color-ink)]"></h5>
+              <div id="blog-draft-content" class="text-xs text-[var(--color-ink-secondary)] leading-relaxed whitespace-pre-line max-h-60 overflow-y-auto pr-2"></div>
+            </div>
+          </div>
+
+          <!-- Social Posts (Twitter & LinkedIn) -->
+          <div class="pt-4 border-t border-[var(--color-hairline)]">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)] mb-3">Social Media Snippets</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Twitter Thread Card -->
+              <div class="p-3.5 rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-xs text-[var(--color-ink)] flex items-center gap-1.5">
+                    <span>🧵</span> Twitter / X Thread
+                  </span>
+                  <button id="copy-twitter-btn" type="button" class="text-[10px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors cursor-pointer">
+                    Copy Thread
+                  </button>
+                </div>
+                <div id="ai-twitter-preview" class="text-xs text-[var(--color-ink-muted)] space-y-1.5 max-h-36 overflow-y-auto"></div>
+              </div>
+
+              <!-- LinkedIn Post Card -->
+              <div class="p-3.5 rounded-lg bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-xs text-[var(--color-ink)] flex items-center gap-1.5">
+                    <span>💼</span> LinkedIn Post
+                  </span>
+                  <button id="copy-linkedin-btn" type="button" class="text-[10px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors cursor-pointer">
+                    Copy Post
+                  </button>
+                </div>
+                <div id="ai-linkedin-preview" class="text-xs text-[var(--color-ink-muted)] leading-relaxed whitespace-pre-line max-h-36 overflow-y-auto"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -510,27 +655,169 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
     });
   }
 
+  // AI Summary State Helpers
+  function setAiSummaryLoading(isLoading: boolean) {
+    const loadingBox = document.getElementById('ai-summary-loading');
+    const contentBox = document.getElementById('ai-summary-content');
+    const errorBox = document.getElementById('ai-summary-error');
+    const regenIcon = document.getElementById('ai-regen-icon');
+    const regenText = document.getElementById('ai-regen-text');
+
+    if (isLoading) {
+      loadingBox?.classList.remove('hidden');
+      contentBox?.classList.add('hidden');
+      errorBox?.classList.add('hidden');
+      regenIcon?.classList.add('animate-spin');
+      if (regenText) regenText.textContent = 'Generating...';
+    } else {
+      loadingBox?.classList.add('hidden');
+      contentBox?.classList.remove('hidden');
+      regenIcon?.classList.remove('animate-spin');
+      if (regenText) regenText.textContent = 'Regenerate with AI';
+    }
+  }
+
+  function showAiSummaryError(msg: string) {
+    const loadingBox = document.getElementById('ai-summary-loading');
+    const contentBox = document.getElementById('ai-summary-content');
+    const errorBox = document.getElementById('ai-summary-error');
+    const errorMsg = document.getElementById('ai-summary-error-msg');
+
+    loadingBox?.classList.add('hidden');
+    contentBox?.classList.add('hidden');
+    errorBox?.classList.remove('hidden');
+    if (errorMsg) errorMsg.textContent = msg;
+  }
+
+  // Fetch / Generate AI Summary from backend pipeline
+  async function fetchAiSummary(force: boolean = false) {
+    if (!currentVideoData || !currentVideoData.transcript || currentVideoData.transcript.length === 0) {
+      if (window.showToast) window.showToast('No transcript available to summarize', 'error');
+      return;
+    }
+
+    if (currentVideoData.summary?._aiGenerated && !force) {
+      renderAiSummary();
+      return;
+    }
+
+    setAiSummaryLoading(true);
+    const targetLang = (langSelect as HTMLSelectElement)?.value || 'en';
+
+    try {
+      const res = await fetch('/api/summary', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          videoId: currentVideoData.metadata.id,
+          title: currentVideoData.metadata.title,
+          channelTitle: currentVideoData.metadata.channelTitle,
+          transcript: currentVideoData.transcript,
+          lang: targetLang
+        })
+      });
+
+      const json = await res.json();
+      if (json.success && json.summary) {
+        currentVideoData.summary = {
+          ...json.summary,
+          _aiGenerated: true
+        };
+        setAiSummaryLoading(false);
+        renderAiSummary();
+        if (window.showToast) window.showToast('AI Executive Summary & Notes generated!', 'success');
+      } else {
+        throw new Error(json.error || 'Failed to generate AI summary');
+      }
+    } catch (err: any) {
+      console.error('AI summary fetch error:', err);
+      setAiSummaryLoading(false);
+      showAiSummaryError(err?.message || 'Error generating AI summary. Please check your connection and retry.');
+    }
+  }
+
   // Render AI Summary & Workbench
   function renderAiSummary() {
+    if (!currentVideoData || !currentVideoData.summary) return;
+
     const execEl = document.getElementById('ai-exec-summary');
     const takeawaysEl = document.getElementById('ai-key-takeaways');
+    const studyNotesEl = document.getElementById('ai-study-notes');
     const draftTitleEl = document.getElementById('blog-draft-title');
     const draftContentEl = document.getElementById('blog-draft-content');
+    const twitterEl = document.getElementById('ai-twitter-preview');
+    const linkedinEl = document.getElementById('ai-linkedin-preview');
+    const statusPill = document.getElementById('ai-summary-status-pill');
 
-    if (execEl) execEl.textContent = currentVideoData.summary.executiveSummary;
-    if (draftTitleEl) draftTitleEl.textContent = currentVideoData.summary.blogDraft.title;
-    if (draftContentEl) draftContentEl.textContent = currentVideoData.summary.blogDraft.markdownContent;
+    if (statusPill) {
+      if (currentVideoData.summary._aiGenerated) {
+        statusPill.textContent = '✨ Generated with OpenAI';
+        statusPill.className = 'ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:border-emerald-800';
+      } else {
+        statusPill.textContent = '✨ Ready';
+        statusPill.className = 'ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#0075de] border border-blue-200 dark:bg-blue-950/50 dark:border-blue-800';
+      }
+    }
 
-    if (takeawaysEl) {
+    if (execEl) execEl.textContent = currentVideoData.summary.executiveSummary || 'Executive summary unavailable.';
+    if (draftTitleEl) draftTitleEl.textContent = currentVideoData.summary.blogDraft?.title || currentVideoData.metadata.title;
+    if (draftContentEl) draftContentEl.textContent = currentVideoData.summary.blogDraft?.markdownContent || '';
+
+    // Render Takeaways with clickable timestamps
+    if (takeawaysEl && currentVideoData.summary.keyTakeaways) {
       takeawaysEl.innerHTML = currentVideoData.summary.keyTakeaways.map(t => `
-        <div class="p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-1">
+        <div class="p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-1 hover:border-[var(--color-notion-blue)] transition-colors">
           <div class="flex items-center gap-2">
-            <span class="font-mono text-xs font-semibold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">${t.timestamp}</span>
+            <button type="button" class="takeaway-time-btn font-mono text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 hover:bg-[#0075de] hover:text-white transition-colors cursor-pointer" data-time="${t.timestamp}" title="Jump video to ${t.timestamp}">
+              ⏱️ ${t.timestamp}
+            </button>
             <h5 class="font-semibold text-xs text-[var(--color-ink)]">${t.title}</h5>
           </div>
-          <p class="text-xs text-[var(--color-ink-muted)] pl-1">${t.detail}</p>
+          <p class="text-xs text-[var(--color-ink-muted)] pl-1 leading-relaxed">${t.detail}</p>
         </div>
       `).join('');
+
+      // Wire up timestamp clicks to seek video player
+      takeawaysEl.querySelectorAll('.takeaway-time-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const ts = (e.currentTarget as HTMLElement).getAttribute('data-time') || '0:00';
+          const parts = ts.split(':').map(p => parseInt(p, 10));
+          let secs = 0;
+          if (parts.length === 2) secs = (parts[0] || 0) * 60 + (parts[1] || 0);
+          if (parts.length === 3) secs = (parts[0] || 0) * 3600 + (parts[1] || 0) * 60 + (parts[2] || 0);
+          if (iframeEl) {
+            iframeEl.src = `https://www.youtube-nocookie.com/embed/${currentVideoData.metadata.id}?autoplay=1&start=${secs}`;
+            if (window.showToast) window.showToast(`Jumped player to ${ts}`, 'info');
+          }
+        });
+      });
+    }
+
+    // Render In-Depth Study Notes
+    if (studyNotesEl && currentVideoData.summary.studyNotes) {
+      studyNotesEl.innerHTML = currentVideoData.summary.studyNotes.map((note, idx) => `
+        <div class="p-4 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-2.5 shadow-2xs">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold text-[10px] flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+            <h5 class="font-bold text-xs text-[var(--color-ink)]">${note.topic}</h5>
+          </div>
+          <ul class="space-y-1.5 pl-6 list-disc text-xs text-[var(--color-ink-secondary)] leading-relaxed">
+            ${(note.bulletPoints || []).map(bp => `<li>${bp}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // Render Social Posts
+    if (twitterEl && currentVideoData.summary.socialPosts?.twitterThread) {
+      twitterEl.innerHTML = currentVideoData.summary.socialPosts.twitterThread.map(tweet => `
+        <div class="p-2 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] text-xs text-[var(--color-ink-secondary)]">
+          ${tweet}
+        </div>
+      `).join('');
+    }
+    if (linkedinEl && currentVideoData.summary.socialPosts?.linkedInPost) {
+      linkedinEl.textContent = currentVideoData.summary.socialPosts.linkedInPost;
     }
   }
 
@@ -673,7 +960,85 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
           v?.classList.add('hidden');
         }
       });
+
+      // Auto-trigger AI generation if user opens AI Summary tab and it has not yet been generated by OpenAI
+      if (t.btn === 'tab-summary-btn') {
+        if (currentVideoData && (!currentVideoData.summary || !currentVideoData.summary._aiGenerated)) {
+          fetchAiSummary(false);
+        }
+      }
     });
+  });
+
+  // AI Summary Action Listeners
+  document.getElementById('ai-regenerate-btn')?.addEventListener('click', () => {
+    fetchAiSummary(true);
+  });
+
+  document.getElementById('ai-summary-retry-btn')?.addEventListener('click', () => {
+    fetchAiSummary(true);
+  });
+
+  document.getElementById('copy-exec-only-btn')?.addEventListener('click', () => {
+    if (currentVideoData?.summary?.executiveSummary) {
+      navigator.clipboard.writeText(currentVideoData.summary.executiveSummary);
+      if (window.showToast) window.showToast('Executive summary copied!', 'success');
+    }
+  });
+
+  document.getElementById('copy-notes-only-btn')?.addEventListener('click', () => {
+    if (currentVideoData?.summary?.studyNotes) {
+      const notesText = currentVideoData.summary.studyNotes.map(n => 
+        `## ${n.topic}\n` + (n.bulletPoints || []).map(b => `- ${b}`).join('\n')
+      ).join('\n\n');
+      navigator.clipboard.writeText(notesText);
+      if (window.showToast) window.showToast('Study notes copied!', 'success');
+    }
+  });
+
+  document.getElementById('ai-copy-summary-btn')?.addEventListener('click', () => {
+    if (currentVideoData?.summary) {
+      let fullText = `# ${currentVideoData.metadata.title}\n\n`;
+      fullText += `## Executive Summary\n${currentVideoData.summary.executiveSummary}\n\n`;
+      
+      if (currentVideoData.summary.keyTakeaways?.length) {
+        fullText += `## Key Takeaways\n`;
+        fullText += currentVideoData.summary.keyTakeaways.map(t => `- [${t.timestamp}] ${t.title}: ${t.detail}`).join('\n') + '\n\n';
+      }
+      
+      if (currentVideoData.summary.studyNotes?.length) {
+        fullText += `## In-Depth Study Notes\n`;
+        fullText += currentVideoData.summary.studyNotes.map(n => 
+          `### ${n.topic}\n` + (n.bulletPoints || []).map(b => `- ${b}`).join('\n')
+        ).join('\n\n') + '\n\n';
+      }
+
+      navigator.clipboard.writeText(fullText);
+      if (window.showToast) window.showToast('Full AI Summary & Notes copied to clipboard!', 'success');
+    }
+  });
+
+  document.getElementById('copy-blog-btn')?.addEventListener('click', () => {
+    if (currentVideoData?.summary?.blogDraft) {
+      const draft = `# ${currentVideoData.summary.blogDraft.title}\n\n${currentVideoData.summary.blogDraft.markdownContent}`;
+      navigator.clipboard.writeText(draft);
+      if (window.showToast) window.showToast('Blog article draft copied!', 'success');
+    }
+  });
+
+  document.getElementById('copy-twitter-btn')?.addEventListener('click', () => {
+    if (currentVideoData?.summary?.socialPosts?.twitterThread) {
+      const thread = currentVideoData.summary.socialPosts.twitterThread.join('\n\n---\n\n');
+      navigator.clipboard.writeText(thread);
+      if (window.showToast) window.showToast('Twitter thread copied!', 'success');
+    }
+  });
+
+  document.getElementById('copy-linkedin-btn')?.addEventListener('click', () => {
+    if (currentVideoData?.summary?.socialPosts?.linkedInPost) {
+      navigator.clipboard.writeText(currentVideoData.summary.socialPosts.linkedInPost);
+      if (window.showToast) window.showToast('LinkedIn post copied!', 'success');
+    }
   });
 
   // Search Filter Handler
@@ -706,6 +1071,15 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       if (json.transcript && json.transcript.length > 0) {
         currentVideoData.transcript = json.transcript;
         renderTranscript();
+        // Reset summary generation flag so switching to summary or clicking regenerate will synthesize in new language
+        if (currentVideoData.summary) {
+          currentVideoData.summary._aiGenerated = false;
+        }
+        // If user is currently on the AI summary view, regenerate automatically in new language
+        const summaryView = document.getElementById('view-summary');
+        if (summaryView && !summaryView.classList.contains('hidden')) {
+          fetchAiSummary(true);
+        }
         if (window.showToast) window.showToast(`Loaded transcript in ${lang.toUpperCase()}`, 'success');
       }
     } catch (err) {
@@ -770,7 +1144,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
   window.executeExport = function(fmtOverride?: any) {
     const fmt = fmtOverride || selectedExportFmt;
     const includeTime = (document.getElementById('export-include-timestamps') as HTMLInputElement)?.checked ?? true;
-    const result = generateExportContent(currentVideoData.metadata, currentVideoData.transcript, fmt, includeTime);
+    const result = generateExportContent(currentVideoData.metadata, currentVideoData.transcript, fmt, includeTime, currentVideoData.summary);
     triggerDownload(result.filename, result.content, result.mimeType);
     exportModal?.classList.add('hidden');
     if (window.showToast) window.showToast(`Downloaded ${result.filename}`, 'success');
