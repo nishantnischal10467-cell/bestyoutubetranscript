@@ -9,7 +9,7 @@ import Layout from '../layouts/Layout.astro';
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center space-y-8">
     <!-- Big Graphic & Badge -->
     <div class="space-y-4">
-      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-4xl shadow-xs">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-[var(--color-tertiary)]/30 dark:border-red-800 text-red-600 dark:text-red-400 text-4xl shadow-xs">
         ⚠️
       </div>
       <span class="block text-xs font-mono font-bold uppercase tracking-widest text-red-600 dark:text-red-400">
@@ -28,7 +28,7 @@ import Layout from '../layouts/Layout.astro';
       <button 
         onclick="window.location.reload()" 
         type="button"
-        class="px-6 py-2.5 rounded-full bg-[#0075de] hover:bg-[#005bab] text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-2"
+        class="px-6 py-2.5 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-tertiary)] text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-2"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>

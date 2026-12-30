@@ -1,8 +1,8 @@
 ---
 ---
 
-<header class="sticky top-0 z-40 w-full bg-[var(--color-surface)] border-b border-[var(--color-hairline)] transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+<header class="sticky top-0 z-40 w-full bg-[var(--color-neutral)]/90 backdrop-blur-md border-b border-[var(--color-border)] transition-colors duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
     <!-- Brand Logo -->
     <a href="/" class="flex items-center gap-2.5 group shrink-0">
       <img
@@ -10,25 +10,23 @@
         alt="Best YouTube Transcript Logo"
         class="w-7 h-7 object-contain group-hover:scale-105 transition-transform"
       />
-      <div class="flex items-baseline gap-1.5">
-        <span class="font-bold text-base tracking-tight text-[var(--color-ink)]">Best YouTube Transcript</span>
-        <span class="hidden xl:inline-block text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded-full bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-notion-blue)]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[15px] tracking-tight text-[var(--color-ink)]">Best YouTube Transcript</span>
+        <span class="hidden xl:inline-block type-eyebrow px-2 py-1 rounded-full bg-[var(--color-accent-soft)] text-[#17150f] dark:text-[#f9bc9e]">
           v5.0
         </span>
       </div>
     </a>
 
-    <!-- Navigation Links (Desktop) -->
-    <nav class="hidden md:flex items-center gap-3.5 lg:gap-5 text-xs lg:text-sm font-medium text-[var(--color-ink-secondary)]">
-      <a href="/" class="hover:text-[var(--color-notion-blue)] transition-colors">Workspace</a>
-      <a href="/about" class="hover:text-[var(--color-notion-blue)] transition-colors">About</a>
-      <a href="/blog" class="hover:text-[var(--color-notion-blue)] transition-colors">Blog</a>
-      <a href="/compare" class="hover:text-[var(--color-notion-blue)] transition-colors">Compare</a>
-      <a href="/pricing" class="hover:text-[var(--color-notion-blue)] transition-colors">Pricing</a>
-      <a href="/docs" class="hover:text-[var(--color-notion-blue)] transition-colors">Docs</a>
-      <a href="/contact" class="hover:text-[var(--color-notion-blue)] transition-colors">Contact</a>
-      <a href="/privacy" class="hover:text-[var(--color-notion-blue)] transition-colors">Privacy</a>
-      <a href="/terms" class="hover:text-[var(--color-notion-blue)] transition-colors">Terms</a>
+    <!-- Navigation Links (Desktop) — understated, text-first, muted -->
+    <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-[13px] font-medium leading-[18px] text-[var(--color-muted)]">
+      <a href="/" class="hover:text-[var(--color-ink)] transition-colors">Workspace</a>
+      <a href="/about" class="hover:text-[var(--color-ink)] transition-colors">About</a>
+      <a href="/blog" class="hover:text-[var(--color-ink)] transition-colors">Blog</a>
+      <a href="/compare" class="hover:text-[var(--color-ink)] transition-colors">Compare</a>
+      <a href="/pricing" class="hover:text-[var(--color-ink)] transition-colors">Pricing</a>
+      <a href="/docs" class="hover:text-[var(--color-ink)] transition-colors">Docs</a>
+      <a href="/contact" class="hover:text-[var(--color-ink)] transition-colors">Contact</a>
     </nav>
 
     <!-- Header Actions -->
@@ -37,22 +35,23 @@
       <button
         id="byt-cmdk-trigger"
         type="button"
-        class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-xs text-[var(--color-ink-muted)] hover:border-[var(--color-notion-blue)] transition-all"
+        class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[13px] font-medium text-[var(--color-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
         title="Open Command Palette (Cmd+K)"
       >
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
-        <span>Search...</span>
-        <kbd class="px-1.5 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-hairline)] text-[10px] font-mono text-[var(--color-ink-muted)]">⌘K</kbd>
+        <span>Search</span>
+        <kbd class="px-1.5 py-0.5 rounded-full bg-[var(--color-neutral)] border border-[var(--color-border)] text-[10px] font-medium text-[var(--color-muted)]">⌘K</kbd>
       </button>
 
       <!-- History Trigger -->
       <button
         id="byt-history-trigger"
         type="button"
-        class="p-1.5 rounded-md hover:bg-[var(--color-surface-hover)] border border-transparent hover:border-[var(--color-hairline)] text-[var(--color-ink-secondary)] transition-all"
+        class="p-2 rounded-full hover:bg-[var(--color-surface)] border border-transparent hover:border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
         title="Recent History & Favorites"
+        aria-label="Recent History & Favorites"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -63,25 +62,26 @@
       <button
         id="byt-theme-toggle"
         type="button"
-        class="p-1.5 rounded-md hover:bg-[var(--color-surface-hover)] border border-transparent hover:border-[var(--color-hairline)] text-[var(--color-ink-secondary)] transition-all"
+        class="p-2 rounded-full hover:bg-[var(--color-surface)] border border-transparent hover:border-[var(--color-border)] text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
         title="Toggle Light/Dark Theme"
+        aria-label="Toggle Light/Dark Theme"
       >
         <!-- Sun Icon -->
-        <svg id="theme-sun-icon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg id="theme-sun-icon" class="w-4 h-4 hidden dark:block text-[#f9bc9e]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
         </svg>
         <!-- Moon Icon -->
-        <svg id="theme-moon-icon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg id="theme-moon-icon" class="w-4 h-4 block dark:hidden text-[var(--color-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
         </svg>
       </button>
 
       <!-- Google Sign In/Up Buttons (shown when logged out) -->
-      <div id="byt-auth-logged-out" class="hidden sm:flex items-center gap-1.5">
+      <div id="byt-auth-logged-out" class="hidden sm:flex items-center gap-2">
         <button
           id="byt-google-signin-btn"
           type="button"
-          class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] text-xs font-semibold text-[var(--color-ink-secondary)] transition-all shadow-2xs"
+          class="flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-neutral)] hover:border-[var(--color-border-strong)] text-[13px] font-semibold text-[var(--color-ink)] transition-colors cursor-pointer"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -94,14 +94,8 @@
         <button
           id="byt-google-signup-btn"
           type="button"
-          class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--color-notion-blue)] hover:bg-[#005bab] text-xs font-semibold text-white transition-all shadow-2xs"
+          class="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-tertiary)] text-[13px] font-semibold text-[var(--color-surface)] transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
-            <path fill="#FFFFFF" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#FFFFFF" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FFFFFF" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-            <path fill="#FFFFFF" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-          </svg>
           <span>Sign Up</span>
         </button>
       </div>
@@ -111,7 +105,7 @@
         <button
           id="byt-user-menu-trigger"
           type="button"
-          class="w-8 h-8 rounded-full border border-[var(--color-hairline)] bg-[var(--color-notion-blue)] text-white font-bold text-xs flex items-center justify-center cursor-pointer hover:opacity-90 transition-all shadow-2xs"
+          class="w-9 h-9 rounded-full border border-[var(--color-border)] bg-[var(--color-secondary)] text-[var(--color-surface)] font-semibold text-xs flex items-center justify-center cursor-pointer hover:bg-[var(--color-tertiary)] transition-colors"
         >
           U
         </button>
@@ -119,16 +113,16 @@
         <!-- User Dropdown Menu -->
         <div
           id="byt-user-dropdown"
-          class="hidden absolute right-0 top-10 w-48 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-lg py-2.5 z-50 text-xs text-[var(--color-ink)]"
+          class="hidden absolute right-0 top-11 w-52 rounded-[16px] border border-[var(--color-border)] bg-[var(--color-surface)] py-2 z-50 text-xs text-[var(--color-ink)]"
         >
-          <div class="px-3.5 py-2 border-b border-[var(--color-hairline)] mb-1">
-            <div id="byt-user-name" class="font-bold text-[var(--color-ink)]">John Doe</div>
-            <div id="byt-user-email" class="text-[10px] text-[var(--color-ink-muted)] truncate">john.doe@gmail.com</div>
+          <div class="px-4 py-2.5 border-b border-[var(--color-border)] mb-1">
+            <div id="byt-user-name" class="font-semibold text-[var(--color-ink)]">John Doe</div>
+            <div id="byt-user-email" class="text-[11px] text-[var(--color-muted)] truncate">john.doe@gmail.com</div>
           </div>
           <button
             id="byt-google-logout-btn"
             type="button"
-            class="w-full text-left px-3.5 py-2 hover:bg-[var(--color-paper-soft)] text-red-600 dark:text-red-400 font-semibold transition-colors"
+            class="w-full text-left px-4 py-2 hover:bg-[var(--color-neutral)] text-[var(--color-tertiary)] font-semibold transition-colors cursor-pointer"
           >
             Sign Out
           </button>
@@ -139,8 +133,9 @@
       <button
         id="byt-mobile-menu-trigger"
         type="button"
-        class="md:hidden p-1.5 rounded-md hover:bg-[var(--color-surface-hover)] border border-transparent hover:border-[var(--color-hairline)] text-[var(--color-ink-secondary)] transition-all"
+        class="md:hidden p-2 rounded-full hover:bg-[var(--color-surface)] border border-transparent hover:border-[var(--color-border)] text-[var(--color-muted)] transition-colors cursor-pointer"
         title="Toggle Navigation Menu"
+        aria-label="Toggle Navigation Menu"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -150,20 +145,20 @@
   </div>
 
   <!-- Mobile Dropdown Navigation -->
-  <div id="byt-mobile-menu" class="hidden md:hidden border-t border-[var(--color-hairline)] bg-[var(--color-surface)] px-4 py-3 space-y-2 text-xs font-medium border-b border-[var(--color-hairline)]">
-    <div class="grid grid-cols-2 gap-2">
-      <a href="/" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Workspace</a>
-      <a href="/about" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">About Us</a>
-      <a href="/blog" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Blog & Guides</a>
-      <a href="/compare" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Compare</a>
-      <a href="/pricing" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Pricing</a>
-      <a href="/docs" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Docs & API</a>
-      <a href="/contact" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Contact Us</a>
-      <a href="/privacy" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Privacy Policy</a>
-      <a href="/terms" class="py-1.5 px-2 rounded hover:bg-[var(--color-paper-soft)] text-[var(--color-ink)] hover:text-[var(--color-notion-blue)]">Terms & Conditions</a>
+  <div id="byt-mobile-menu" class="hidden md:hidden border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4 space-y-3 text-[13px] font-medium">
+    <div class="grid grid-cols-2 gap-1.5">
+      <a href="/" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">Workspace</a>
+      <a href="/about" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">About Us</a>
+      <a href="/blog" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">Blog & Guides</a>
+      <a href="/compare" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">Compare</a>
+      <a href="/pricing" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">Pricing</a>
+      <a href="/docs" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">Docs & API</a>
+      <a href="/contact" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">Contact Us</a>
+      <a href="/privacy" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">Privacy Policy</a>
+      <a href="/terms" class="py-2 px-3 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-ink)] hover:text-[var(--color-primary)]">Terms & Conditions</a>
     </div>
     <!-- Mobile Auth Actions -->
-    <div class="border-t border-[var(--color-hairline)] pt-2.5 mt-2 flex flex-col gap-2 animate-fade-in" id="byt-mobile-auth-section">
+    <div class="border-t border-[var(--color-border)] pt-3 flex flex-col gap-2" id="byt-mobile-auth-section">
       <!-- Will be populated dynamically via JS -->
     </div>
   </div>
@@ -172,11 +167,11 @@
 <!-- Secure, Privacy-Respecting Google Sign-In Consent Modal -->
 <div
   id="byt-google-auth-modal"
-  class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#17150f]/40 backdrop-blur-xs p-4"
 >
-  <div class="w-full max-w-sm rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-lg overflow-hidden flex flex-col text-xs text-[var(--color-ink)]">
+  <div class="w-full max-w-sm rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden flex flex-col text-xs text-[var(--color-ink)]">
     <!-- Header -->
-    <div class="p-4 border-b border-[var(--color-hairline)] flex items-center justify-between">
+    <div class="px-6 py-4 border-b border-[var(--color-border)] flex items-center justify-between">
       <div class="flex items-center gap-2">
         <svg class="w-4 h-4" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -184,12 +179,13 @@
           <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
           <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
         </svg>
-        <span class="font-bold">Sign In with Google</span>
+        <span class="font-semibold text-[13px]">Sign In with Google</span>
       </div>
       <button
         id="byt-google-modal-close-btn"
         type="button"
-        class="p-1 rounded-md hover:bg-[var(--color-surface-hover)] text-[var(--color-ink-muted)]"
+        class="p-1.5 rounded-full hover:bg-[var(--color-neutral)] text-[var(--color-muted)] cursor-pointer"
+        aria-label="Close sign in modal"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -200,69 +196,69 @@
     <!-- Body -->
     <div class="p-6 space-y-4">
       <div class="text-center space-y-1">
-        <h3 id="byt-auth-modal-title" class="font-bold text-sm">Choose an account</h3>
-        <p class="text-[10px] text-[var(--color-ink-muted)]">to continue to <span class="font-semibold text-[var(--color-ink)]">Best YouTube Transcript</span></p>
+        <h3 id="byt-auth-modal-title" class="font-semibold text-base text-[var(--color-ink)]">Choose an account</h3>
+        <p class="text-[12px] text-[var(--color-muted)]">to continue to <span class="font-semibold text-[var(--color-ink)]">Best YouTube Transcript</span></p>
       </div>
 
       <!-- Account Choices -->
       <div class="space-y-2">
         <button
           type="button"
-          class="auth-account-choice-btn w-full p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-all flex items-center gap-3 text-left"
+          class="auth-account-choice-btn w-full p-3 rounded-[16px] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-neutral)] hover:border-[var(--color-border-strong)] transition-colors flex items-center gap-3 text-left cursor-pointer"
           data-name="Nishant Nischal"
           data-email="nishant.nischal@gmail.com"
         >
-          <div class="w-7 h-7 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center">N</div>
+          <div class="w-8 h-8 rounded-full bg-[var(--color-primary)] text-[#fffefc] font-semibold flex items-center justify-center">N</div>
           <div>
-            <div class="font-bold">Nishant Nischal</div>
-            <div class="text-[10px] text-[var(--color-ink-muted)]">nishant.nischal@gmail.com</div>
+            <div class="font-semibold text-[var(--color-ink)]">Nishant Nischal</div>
+            <div class="text-[11px] text-[var(--color-muted)]">nishant.nischal@gmail.com</div>
           </div>
         </button>
         
         <button
           type="button"
-          class="auth-account-choice-btn w-full p-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] transition-all flex items-center gap-3 text-left"
+          class="auth-account-choice-btn w-full p-3 rounded-[16px] border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-neutral)] hover:border-[var(--color-border-strong)] transition-colors flex items-center gap-3 text-left cursor-pointer"
           data-name="Jane Developer"
           data-email="jane.dev@gmail.com"
         >
-          <div class="w-7 h-7 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center">J</div>
+          <div class="w-8 h-8 rounded-full bg-[var(--color-secondary)] text-[var(--color-surface)] font-semibold flex items-center justify-center">J</div>
           <div>
-            <div class="font-bold">Jane Developer</div>
-            <div class="text-[10px] text-[var(--color-ink-muted)]">jane.dev@gmail.com</div>
+            <div class="font-semibold text-[var(--color-ink)]">Jane Developer</div>
+            <div class="text-[11px] text-[var(--color-muted)]">jane.dev@gmail.com</div>
           </div>
         </button>
       </div>
 
-      <div class="relative py-2">
-        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[var(--color-hairline)]"></div></div>
-        <div class="relative flex justify-center text-[10px] uppercase"><span class="bg-[var(--color-surface)] px-2 text-[var(--color-ink-muted)]">Or use another account</span></div>
+      <div class="relative py-1">
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[var(--color-border)]"></div></div>
+        <div class="relative flex justify-center text-[10px] uppercase tracking-wider"><span class="bg-[var(--color-surface)] px-2.5 text-[var(--color-muted)]">Or use another account</span></div>
       </div>
 
       <!-- Custom Account Input -->
       <form id="byt-custom-auth-form" class="space-y-3">
         <div class="space-y-1">
-          <label for="byt-custom-auth-name" class="font-semibold text-[10px] uppercase text-[var(--color-ink-muted)]">Full Name</label>
+          <label for="byt-custom-auth-name" class="font-semibold text-[11px] uppercase tracking-wider text-[var(--color-muted)]">Full Name</label>
           <input
             id="byt-custom-auth-name"
             type="text"
             placeholder="John Doe"
             required
-            class="w-full px-3 py-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] focus:outline-none focus:border-[var(--color-notion-blue)]"
+            class="w-full px-4 py-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-neutral)] text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-primary)]"
           />
         </div>
         <div class="space-y-1">
-          <label for="byt-custom-auth-email" class="font-semibold text-[10px] uppercase text-[var(--color-ink-muted)]">Google Email</label>
+          <label for="byt-custom-auth-email" class="font-semibold text-[11px] uppercase tracking-wider text-[var(--color-muted)]">Google Email</label>
           <input
             id="byt-custom-auth-email"
             type="email"
             placeholder="john.doe@gmail.com"
             required
-            class="w-full px-3 py-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] focus:outline-none focus:border-[var(--color-notion-blue)]"
+            class="w-full px-4 py-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-neutral)] text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-primary)]"
           />
         </div>
         <button
           type="submit"
-          class="w-full py-2.5 rounded-lg bg-[var(--color-notion-blue)] hover:bg-[#005bab] text-white font-semibold shadow-xs transition-all animate-pulse-subtle"
+          class="w-full py-3 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-tertiary)] text-[var(--color-surface)] font-semibold transition-colors cursor-pointer"
         >
           Securely Connect Account
         </button>
@@ -270,8 +266,8 @@
     </div>
 
     <!-- Footer Privacy Shield -->
-    <div class="p-4 bg-[var(--color-paper-soft)] border-t border-[var(--color-hairline)] text-[10px] text-[var(--color-ink-muted)] leading-relaxed flex items-start gap-2">
-      <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <div class="px-6 py-4 bg-[var(--color-neutral)] border-t border-[var(--color-border)] text-[11px] text-[var(--color-muted)] leading-relaxed flex items-start gap-2.5">
+      <svg class="w-4 h-4 text-[var(--color-primary)] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
       <span><span class="font-semibold text-[var(--color-ink)]">Privacy Shield:</span> This session is kept entirely client-side inside your browser's secure sandboxed storage. No user data is sent or leaked to third-party servers.</span>
@@ -381,14 +377,14 @@
 
     if (mobileAuthSection) {
       mobileAuthSection.innerHTML = `
-        <div class="px-2 py-1.5 rounded bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] space-y-1">
-          <div class="font-bold text-[var(--color-ink)]">${session.name}</div>
-          <div class="text-[10px] text-[var(--color-ink-muted)] truncate">${session.email}</div>
+        <div class="px-3.5 py-2.5 rounded-[16px] bg-[var(--color-neutral)] border border-[var(--color-border)] space-y-0.5">
+          <div class="font-semibold text-[var(--color-ink)]">${session.name}</div>
+          <div class="text-[11px] text-[var(--color-muted)] truncate">${session.email}</div>
         </div>
         <button
           id="byt-mobile-logout-btn"
           type="button"
-          class="w-full py-2 rounded bg-red-50 dark:bg-red-950/20 hover:bg-red-100 text-red-600 dark:text-red-400 font-semibold text-center transition-all"
+          class="w-full py-2.5 rounded-full border border-[var(--color-tertiary)]/30 bg-[var(--color-surface)] hover:bg-[var(--color-neutral)] text-[var(--color-tertiary)] font-semibold text-center transition-colors"
         >
           Sign Out of Google
         </button>
@@ -411,16 +407,16 @@
           <button
             id="byt-mobile-signin-btn"
             type="button"
-            class="py-2 rounded border border-[var(--color-hairline)] bg-[var(--color-surface)] hover:bg-[var(--color-surface-hover)] font-semibold text-center text-[var(--color-ink)]"
+            class="py-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[var(--color-neutral)] font-semibold text-center text-[var(--color-ink)]"
           >
-            Google Sign In
+            Sign In
           </button>
           <button
             id="byt-mobile-signup-btn"
             type="button"
-            class="py-2 rounded bg-[var(--color-notion-blue)] hover:bg-[#005bab] text-white font-semibold text-center"
+            class="py-2.5 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-tertiary)] text-[var(--color-surface)] font-semibold text-center"
           >
-            Google Sign Up
+            Sign Up
           </button>
         </div>
       `;

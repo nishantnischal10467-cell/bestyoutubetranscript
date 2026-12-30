@@ -2,25 +2,25 @@
 import PlaylistDrawer from './PlaylistDrawer.astro';
 ---
 
-<div id="app" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors duration-200">
+<div id="app" class="w-full max-w-7xl mx-auto px-2 sm:px-4 py-4 sm:py-6 transition-colors duration-200">
   <!-- Top Workspace Bar (Video Header Info) -->
-  <div id="video-header-card" class="mb-6 p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-    <div class="flex items-center gap-3.5">
-      <!-- Channel Avatar Badge (Notion styled initials or image) -->
+  <div id="video-header-card" class="mb-6 p-4 sm:p-5 rounded-[24px] border border-[var(--color-border)] bg-[var(--color-neutral)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5 min-w-0">
+      <!-- Channel Avatar Badge -->
       <div
         id="channel-avatar-badge"
-        class="w-11 h-11 rounded-full bg-[#0075de] text-white font-bold text-sm flex items-center justify-center border border-[var(--color-hairline)] flex-shrink-0 shadow-2xs"
+        class="w-11 h-11 rounded-full bg-[var(--color-secondary)] text-[var(--color-surface)] font-bold text-sm flex items-center justify-center flex-shrink-0"
       >
         F
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <h2 id="video-title" class="font-bold text-base md:text-lg text-[var(--color-ink)] line-clamp-1">
+          <h2 id="video-title" class="font-semibold text-base md:text-lg text-[var(--color-ink)] line-clamp-1">
             The Entire Internet Explained in 8 Minutes
           </h2>
         </div>
-        <div class="flex items-center gap-2.5 text-xs text-[var(--color-ink-muted)] mt-0.5 flex-wrap">
-          <span id="channel-name" class="font-semibold text-[var(--color-ink-secondary)]">Fireship</span>
+        <div class="flex items-center gap-2.5 text-[13px] text-[var(--color-muted)] mt-0.5 flex-wrap">
+          <span id="channel-name" class="font-semibold text-[var(--color-ink)]">Fireship</span>
           <span>•</span>
           <span id="video-duration">08:07</span>
           <span>•</span>
@@ -36,7 +36,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       <button
         id="quick-fav-btn"
         type="button"
-        class="p-2 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] hover:border-amber-400 text-amber-400 text-sm font-medium transition-all"
+        class="px-4 py-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-primary)] text-[var(--color-primary)] text-[13px] font-semibold transition-colors cursor-pointer"
         title="Save to Favorites"
       >
         ★ Favorite
@@ -45,7 +45,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       <button
         id="open-export-modal-btn"
         type="button"
-        class="px-4 py-2 rounded-lg bg-[#0075de] hover:bg-[#005bab] text-white text-xs md:text-sm font-semibold shadow-xs transition-all flex items-center gap-1.5"
+        class="px-5 py-2.5 rounded-full bg-[var(--color-secondary)] hover:bg-[var(--color-tertiary)] text-[var(--color-surface)] text-[13px] md:text-[14px] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -60,7 +60,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
     <!-- LEFT COLUMN: Video Player & Chapters (5 Columns on Desktop) -->
     <div class="lg:col-span-5 space-y-4">
       <!-- YouTube Video Player Container -->
-      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-md border border-[var(--color-hairline)]">
+      <div class="relative w-full aspect-video rounded-[24px] overflow-hidden bg-[#17150f] border border-[var(--color-border)]">
         <iframe
           id="yt-player-iframe"
           src="https://www.youtube-nocookie.com/embed/7B0ydm64cV8?enablejsapi=1"
@@ -72,13 +72,13 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       </div>
 
       <!-- Video Chapters & Summary Pills -->
-      <div class="p-4 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-3">
+      <div class="p-5 rounded-[24px] border border-[var(--color-border)] bg-[var(--color-neutral)] space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-semibold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">Video Chapters</h3>
-          <span id="chapter-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-notion-blue)]">4 Chapters</span>
+          <h3 class="type-eyebrow text-[var(--color-muted)]">Video Chapters</h3>
+          <span id="chapter-count-badge" class="type-eyebrow px-2.5 py-1 rounded-full bg-[var(--color-accent-soft)] text-[#17150f] dark:text-[#f9bc9e]">4 Chapters</span>
         </div>
 
-        <div id="chapters-container" class="flex flex-wrap gap-1.5">
+        <div id="chapters-container" class="flex flex-wrap gap-2">
           <!-- Populated by JS -->
         </div>
       </div>
@@ -87,11 +87,11 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
     <!-- RIGHT COLUMN: Transcript & AI Workbench (7 Columns on Desktop) -->
     <div class="lg:col-span-7 space-y-4">
       <!-- Workspace Tabs: Transcript | AI Workbench | Quiz & Flashcards -->
-      <div class="flex items-center border-b border-[var(--color-hairline)] gap-1 text-sm font-medium">
+      <div class="flex items-center gap-1.5 flex-wrap p-1.5 rounded-full bg-[var(--color-neutral)] border border-[var(--color-border)] text-[13px] font-medium">
         <button
           id="tab-transcript-btn"
           type="button"
-          class="workspace-tab px-4 py-2.5 border-b-2 border-[#0075de] text-[#0075de] font-semibold transition-all flex items-center gap-2"
+          class="workspace-tab px-4 py-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>📜 Transcript</span>
         </button>
@@ -99,7 +99,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         <button
           id="tab-summary-btn"
           type="button"
-          class="workspace-tab px-4 py-2.5 border-b-2 border-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-2"
+          class="workspace-tab px-4 py-2 rounded-full border border-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>✨ AI Summary & Notes</span>
         </button>
@@ -107,7 +107,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         <button
           id="tab-quiz-btn"
           type="button"
-          class="workspace-tab px-4 py-2.5 border-b-2 border-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-2"
+          class="workspace-tab px-4 py-2 rounded-full border border-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>🧠 Quiz & Flashcards</span>
         </button>
@@ -115,7 +115,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         <button
           id="tab-chat-btn"
           type="button"
-          class="workspace-tab px-4 py-2.5 border-b-2 border-transparent text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-2"
+          class="workspace-tab px-4 py-2 rounded-full border border-transparent text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>💬 Chat with Video</span>
         </button>
@@ -205,12 +205,12 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         <!-- AI Summary Action & Status Bar -->
         <div class="p-3.5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2">
-            <span class="p-1 rounded bg-purple-100 text-purple-600 dark:bg-purple-950 dark:text-purple-300">⚡</span>
+            <span class="p-1 rounded bg-[var(--color-accent-soft)]/50 text-[var(--color-primary)]">⚡</span>
             <div>
               <h3 class="font-bold text-sm text-[var(--color-ink)]">AI Executive Summary & Study Notes</h3>
               <p class="text-[11px] text-[var(--color-ink-muted)]">Synthesized from the full video transcript</p>
             </div>
-            <span id="ai-summary-status-pill" class="ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#0075de] border border-blue-200 dark:bg-blue-950/50 dark:border-blue-800">
+            <span id="ai-summary-status-pill" class="ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--color-accent-soft)]/40 text-[var(--color-primary)] border border-[var(--color-primary)]/25 dark:bg-[#3d2217] dark:border-[var(--color-primary)]/25">
               ✨ Ready
             </span>
           </div>
@@ -219,7 +219,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
             <button
               id="ai-regenerate-btn"
               type="button"
-              class="px-3 py-1.5 rounded-md bg-[var(--color-paper-soft)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-hairline)] text-xs font-medium text-[var(--color-ink)] hover:text-[#0075de] hover:border-[#0075de] transition-all flex items-center gap-1.5 cursor-pointer"
+              class="px-3 py-1.5 rounded-md bg-[var(--color-paper-soft)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-hairline)] text-xs font-medium text-[var(--color-ink)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-all flex items-center gap-1.5 cursor-pointer"
               title="Re-run OpenAI synthesis on this transcript"
             >
               <span id="ai-regen-icon">🔄</span>
@@ -229,7 +229,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
             <button
               id="ai-copy-summary-btn"
               type="button"
-              class="px-3 py-1.5 rounded-md bg-[var(--color-paper-soft)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-hairline)] text-xs font-medium text-[var(--color-ink)] hover:text-[#0075de] hover:border-[#0075de] transition-all flex items-center gap-1.5 cursor-pointer"
+              class="px-3 py-1.5 rounded-md bg-[var(--color-paper-soft)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-hairline)] text-xs font-medium text-[var(--color-ink)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-all flex items-center gap-1.5 cursor-pointer"
               title="Copy executive summary and study notes"
             >
               <span>📋</span>
@@ -242,11 +242,11 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         <div id="ai-summary-loading" class="hidden p-6 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-5 animate-pulse">
           <div class="flex items-center justify-between pb-2 border-b border-[var(--color-hairline)]">
             <div class="flex items-center gap-2">
-              <div class="w-4 h-4 rounded-full bg-purple-200 dark:bg-purple-900"></div>
+              <div class="w-4 h-4 rounded-full bg-[var(--color-accent-soft)]/70"></div>
               <div class="h-4 w-48 bg-[var(--color-hairline)] rounded"></div>
             </div>
-            <span class="text-xs text-[#0075de] font-medium flex items-center gap-1.5">
-              <svg class="animate-spin h-3.5 w-3.5 text-[#0075de]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <span class="text-xs text-[var(--color-primary)] font-medium flex items-center gap-1.5">
+              <svg class="animate-spin h-3.5 w-3.5 text-[var(--color-primary)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
               </svg>
@@ -265,12 +265,12 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         </div>
 
         <!-- AI Summary Error State -->
-        <div id="ai-summary-error" class="hidden p-4 rounded-xl border border-red-200 bg-red-50 dark:bg-red-950/30 dark:border-red-900 text-xs text-red-800 dark:text-red-300 flex items-center justify-between">
+        <div id="ai-summary-error" class="hidden p-4 rounded-xl border border-[var(--color-tertiary)]/30 bg-[var(--color-neutral)] border-[var(--color-tertiary)]/40 text-xs text-[var(--color-tertiary)] flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span>⚠️</span>
             <span id="ai-summary-error-msg">Failed to generate AI summary.</span>
           </div>
-          <button id="ai-summary-retry-btn" type="button" class="px-2.5 py-1 rounded bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 font-semibold hover:bg-red-200 transition-colors cursor-pointer">
+          <button id="ai-summary-retry-btn" type="button" class="px-2.5 py-1 rounded bg-[var(--color-surface)] border border-[var(--color-tertiary)]/30 text-[var(--color-tertiary)] font-semibold hover:bg-red-200 transition-colors cursor-pointer">
             Retry
           </button>
         </div>
@@ -284,7 +284,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
                 <span class="text-sm">⚡</span>
                 <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">Executive Summary</h4>
               </div>
-              <button id="copy-exec-only-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors flex items-center gap-1 cursor-pointer">
+              <button id="copy-exec-only-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[var(--color-primary)] transition-colors flex items-center gap-1 cursor-pointer">
                 <span>📋</span> Copy Summary
               </button>
             </div>
@@ -313,7 +313,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
                 <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">In-Depth Study Notes & Concepts</h4>
                 <p class="text-[11px] text-[var(--color-ink-muted)]">Core principles, definitions, and frameworks extracted from the lesson</p>
               </div>
-              <button id="copy-notes-only-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors flex items-center gap-1 cursor-pointer">
+              <button id="copy-notes-only-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[var(--color-primary)] transition-colors flex items-center gap-1 cursor-pointer">
                 <span>📚</span> Copy Notes
               </button>
             </div>
@@ -329,7 +329,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
                 <h4 class="font-bold text-xs uppercase tracking-wider text-[var(--color-ink-secondary)]">Ready-to-Publish Blog Draft</h4>
                 <p class="text-[11px] text-[var(--color-ink-muted)]">SEO article draft generated from this video</p>
               </div>
-              <button id="copy-blog-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors flex items-center gap-1 cursor-pointer">
+              <button id="copy-blog-btn" type="button" class="text-[11px] text-[var(--color-ink-muted)] hover:text-[var(--color-primary)] transition-colors flex items-center gap-1 cursor-pointer">
                 <span>📋</span> Copy Article
               </button>
             </div>
@@ -349,7 +349,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
                   <span class="font-semibold text-xs text-[var(--color-ink)] flex items-center gap-1.5">
                     <span>🧵</span> Twitter / X Thread
                   </span>
-                  <button id="copy-twitter-btn" type="button" class="text-[10px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors cursor-pointer">
+                  <button id="copy-twitter-btn" type="button" class="text-[10px] text-[var(--color-ink-muted)] hover:text-[var(--color-primary)] transition-colors cursor-pointer">
                     Copy Thread
                   </button>
                 </div>
@@ -362,7 +362,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
                   <span class="font-semibold text-xs text-[var(--color-ink)] flex items-center gap-1.5">
                     <span>💼</span> LinkedIn Post
                   </span>
-                  <button id="copy-linkedin-btn" type="button" class="text-[10px] text-[var(--color-ink-muted)] hover:text-[#0075de] transition-colors cursor-pointer">
+                  <button id="copy-linkedin-btn" type="button" class="text-[10px] text-[var(--color-ink-muted)] hover:text-[var(--color-primary)] transition-colors cursor-pointer">
                     Copy Post
                   </button>
                 </div>
@@ -379,10 +379,10 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         <div class="p-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="p-1 rounded bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">🧠</span>
+              <span class="p-1 rounded bg-[var(--color-accent-soft)]/50 text-[var(--color-primary)]">🧠</span>
               <h3 class="font-bold text-base text-[var(--color-ink)]">Interactive Knowledge Quiz</h3>
             </div>
-            <span id="quiz-score-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#0075de] border border-blue-200 dark:bg-blue-950/50 dark:border-blue-800">Score: 0 / 3</span>
+            <span id="quiz-score-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--color-accent-soft)]/40 text-[var(--color-primary)] border border-[var(--color-primary)]/25 dark:bg-[#3d2217] dark:border-[var(--color-primary)]/25">Score: 0 / 3</span>
           </div>
 
           <div id="quiz-questions-list" class="space-y-4">
@@ -393,7 +393,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         <!-- Flashcards Container -->
         <div class="p-5 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-4">
           <div class="flex items-center gap-2">
-            <span class="p-1 rounded bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-300">🎴</span>
+            <span class="p-1 rounded bg-[var(--color-accent-soft)]/50 text-[var(--color-primary)]">🎴</span>
             <h3 class="font-bold text-base text-[var(--color-ink)]">Study Flashcards</h3>
           </div>
 
@@ -409,7 +409,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
           <!-- Chat Messages Container -->
           <div id="chat-messages-box" class="flex-grow overflow-y-auto space-y-3 p-2 text-xs md:text-sm">
             <div class="flex gap-2.5 max-w-[85%]">
-              <div class="w-7 h-7 rounded-full bg-[#0075de] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">AI</div>
+              <div class="w-7 h-7 rounded-full bg-[var(--color-secondary)] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">AI</div>
               <div class="p-3 rounded-xl bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-ink)]">
                 Hello! Ask me any question about this video's transcript (e.g. "Summarize minute 3", "What was said about pricing?", "List main points").
               </div>
@@ -426,7 +426,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
             />
             <button
               type="submit"
-              class="px-4 py-2.5 rounded-lg bg-[#0075de] text-white text-xs font-semibold hover:bg-[#005bab] transition-colors"
+              class="px-4 py-2.5 rounded-lg bg-[var(--color-secondary)] text-white text-xs font-semibold hover:bg-[var(--color-tertiary)] transition-colors"
             >
               Send
             </button>
@@ -476,13 +476,13 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
 
     <div class="pt-2 space-y-2 text-xs">
       <label class="flex items-center gap-2 cursor-pointer text-[var(--color-ink-secondary)]">
-        <input id="export-include-timestamps" type="checkbox" checked class="rounded border-[var(--color-hairline)] text-[#0075de]" />
+        <input id="export-include-timestamps" type="checkbox" checked class="rounded border-[var(--color-hairline)] text-[var(--color-primary)]" />
         <span>Include Timestamps in Export</span>
       </label>
     </div>
 
     <div class="pt-3 flex justify-end gap-2">
-      <button id="modal-download-btn" class="w-full py-2.5 rounded-lg bg-[#0075de] hover:bg-[#005bab] text-white text-xs font-semibold shadow-xs transition-all">
+      <button id="modal-download-btn" class="w-full py-2.5 rounded-lg bg-[var(--color-secondary)] hover:bg-[var(--color-tertiary)] text-white text-xs font-semibold shadow-xs transition-all">
         Download File Now
       </button>
     </div>
@@ -752,10 +752,10 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
     if (statusPill) {
       if (currentVideoData.summary._aiGenerated) {
         statusPill.textContent = '✨ Generated with OpenAI';
-        statusPill.className = 'ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:border-emerald-800';
+        statusPill.className = 'ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--color-accent-soft)]/60 text-[#17150f] border border-[var(--color-primary)]/25 dark:text-[#f9bc9e]';
       } else {
         statusPill.textContent = '✨ Ready';
-        statusPill.className = 'ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#0075de] border border-blue-200 dark:bg-blue-950/50 dark:border-blue-800';
+        statusPill.className = 'ml-2 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--color-accent-soft)]/40 text-[var(--color-primary)] border border-[var(--color-primary)]/25 dark:bg-[#3d2217] dark:border-[var(--color-primary)]/25';
       }
     }
 
@@ -768,7 +768,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       takeawaysEl.innerHTML = currentVideoData.summary.keyTakeaways.map(t => `
         <div class="p-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-1 hover:border-[var(--color-notion-blue)] transition-colors">
           <div class="flex items-center gap-2">
-            <button type="button" class="takeaway-time-btn font-mono text-xs font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 hover:bg-[#0075de] hover:text-white transition-colors cursor-pointer" data-time="${t.timestamp}" title="Jump video to ${t.timestamp}">
+            <button type="button" class="takeaway-time-btn font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[var(--color-accent-soft)]/60 text-[#17150f] dark:text-[#f9bc9e] hover:bg-[var(--color-secondary)] hover:text-white transition-colors cursor-pointer" data-time="${t.timestamp}" title="Jump video to ${t.timestamp}">
               ⏱️ ${t.timestamp}
             </button>
             <h5 class="font-semibold text-xs text-[var(--color-ink)]">${t.title}</h5>
@@ -798,7 +798,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       studyNotesEl.innerHTML = currentVideoData.summary.studyNotes.map((note, idx) => `
         <div class="p-4 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-paper-soft)] space-y-2.5 shadow-2xs">
           <div class="flex items-center gap-2">
-            <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold text-[10px] flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+            <span class="w-5 h-5 rounded-full bg-[var(--color-accent-soft)]/60 text-[#17150f] dark:text-[#f9bc9e] font-bold text-[10px] flex items-center justify-center flex-shrink-0">${idx + 1}</span>
             <h5 class="font-bold text-xs text-[var(--color-ink)]">${note.topic}</h5>
           </div>
           <ul class="space-y-1.5 pl-6 list-disc text-xs text-[var(--color-ink-secondary)] leading-relaxed">
@@ -840,7 +840,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
               </button>
             `).join('')}
           </div>
-          <div id="quiz-explain-${q.id}" class="hidden text-xs p-2 rounded bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-medium">
+          <div id="quiz-explain-${q.id}" class="hidden text-xs p-2 rounded bg-[var(--color-neutral)] border border-[var(--color-border)] text-[var(--color-ink)] font-medium">
             Correct! ${q.explanation}
           </div>
         </div>
@@ -951,12 +951,12 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
         const b = document.getElementById(item.btn);
         const v = document.getElementById(item.view);
         if (item.btn === t.btn) {
-          b?.classList.add('border-[#0075de]', 'text-[#0075de]', 'font-semibold');
-          b?.classList.remove('border-transparent', 'text-[var(--color-ink-muted)]');
+          b?.classList.add('border-[var(--color-border)]', 'bg-[var(--color-surface)]', 'text-[var(--color-ink)]', 'font-semibold');
+          b?.classList.remove('border-transparent', 'text-[var(--color-muted)]', 'text-[var(--color-ink-muted)]');
           v?.classList.remove('hidden');
         } else {
-          b?.classList.remove('border-[#0075de]', 'text-[#0075de]', 'font-semibold');
-          b?.classList.add('border-transparent', 'text-[var(--color-ink-muted)]');
+          b?.classList.remove('border-[var(--color-border)]', 'bg-[var(--color-surface)]', 'text-[var(--color-ink)]', 'font-semibold');
+          b?.classList.add('border-transparent', 'text-[var(--color-muted)]');
           v?.classList.add('hidden');
         }
       });
@@ -1105,7 +1105,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
     // User Message
     const userMsg = document.createElement('div');
     userMsg.className = 'flex justify-end';
-    userMsg.innerHTML = `<div class="p-3 rounded-xl bg-[#0075de] text-white text-xs md:text-sm max-w-[80%]">${val}</div>`;
+    userMsg.innerHTML = `<div class="p-3 rounded-xl bg-[var(--color-secondary)] text-white text-xs md:text-sm max-w-[80%]">${val}</div>`;
     chatBox.appendChild(userMsg);
     chatInput.value = '';
 
@@ -1115,7 +1115,7 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
       const aiMsg = document.createElement('div');
       aiMsg.className = 'flex gap-2.5 max-w-[85%]';
       aiMsg.innerHTML = `
-        <div class="w-7 h-7 rounded-full bg-[#0075de] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">AI</div>
+        <div class="w-7 h-7 rounded-full bg-[var(--color-secondary)] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">AI</div>
         <div class="p-3 rounded-xl bg-[var(--color-paper-soft)] border border-[var(--color-hairline)] text-[var(--color-ink)]">${responseText}</div>
       `;
       chatBox.appendChild(aiMsg);
@@ -1134,9 +1134,9 @@ import PlaylistDrawer from './PlaylistDrawer.astro';
 
   document.querySelectorAll('.export-fmt-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
-      document.querySelectorAll('.export-fmt-btn').forEach(b => b.classList.remove('border-[var(--color-notion-blue)]', 'bg-blue-50', 'dark:bg-blue-950'));
+      document.querySelectorAll('.export-fmt-btn').forEach(b => b.classList.remove('border-[var(--color-notion-blue)]', 'bg-[var(--color-accent-soft)]/40', 'dark:bg-[#3d2217]'));
       const el = e.currentTarget as HTMLElement;
-      el.classList.add('border-[var(--color-notion-blue)]', 'bg-blue-50', 'dark:bg-blue-950');
+      el.classList.add('border-[var(--color-notion-blue)]', 'bg-[var(--color-accent-soft)]/40', 'dark:bg-[#3d2217]');
       selectedExportFmt = el.getAttribute('data-fmt');
     });
   });

@@ -14,7 +14,7 @@ import Layout from '../layouts/Layout.astro';
       <!-- Tier 1: Free Forever -->
       <div class="notion-card p-6 flex flex-col justify-between space-y-6">
         <div class="space-y-4">
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Individual</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-[#2e2923] dark:text-[#ddd2c2]">Individual</span>
           <h2 class="font-bold text-xl text-[var(--color-ink)]">Free Forever</h2>
           <div class="flex items-baseline gap-1">
             <span class="text-3xl font-extrabold text-[var(--color-ink)]">$0</span>
@@ -38,12 +38,12 @@ import Layout from '../layouts/Layout.astro';
 
       <!-- Tier 2: Pro (Featured Tier) -->
       <div class="notion-card p-6 flex flex-col justify-between space-y-6 border-2 border-[var(--color-notion-blue)] relative shadow-lg bg-[var(--color-surface)]">
-        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#0075de] text-white text-[10px] font-bold uppercase tracking-wider">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[var(--color-secondary)] text-white text-[10px] font-bold uppercase tracking-wider">
           MOST POPULAR
         </div>
 
         <div class="space-y-4 pt-1">
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-[#0075de] dark:bg-blue-950 dark:text-blue-300">Creators & Power Users</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--color-accent-soft)]/40 text-[var(--color-primary)] dark:bg-[#3d2217] dark:text-[#f9bc9e]">Creators & Power Users</span>
           <h2 class="font-bold text-xl text-[var(--color-ink)]">Pro Creator</h2>
           <div class="flex items-baseline gap-1">
             <span class="text-3xl font-extrabold text-[var(--color-ink)]">$9</span>
@@ -60,7 +60,7 @@ import Layout from '../layouts/Layout.astro';
           </ul>
         </div>
 
-        <a href="/#app" class="w-full py-2.5 rounded-lg bg-[#0075de] hover:bg-[#005bab] text-white text-center text-xs font-semibold shadow-xs transition-all">
+        <a href="/#app" class="w-full py-2.5 rounded-lg bg-[var(--color-secondary)] hover:bg-[var(--color-tertiary)] text-white text-center text-xs font-semibold shadow-xs transition-all">
           Start 14-Day Free Pro Trial
         </a>
       </div>

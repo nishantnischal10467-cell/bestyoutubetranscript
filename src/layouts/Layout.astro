@@ -102,20 +102,19 @@ const jsonLdHowTo = {
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={image} />
 
-    <!-- Fonts: Inter -->
+    <!-- Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
     <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdApp)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdHowTo)} />
 
-    <!-- Dark Mode inline script to prevent flash -->
+    <!-- Theme inline script (defaults to warm light editorial mode per DESIGN.md) -->
     <script is:inline>
       (function() {
-        const theme = localStorage.getItem('byt_theme') || 
-          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const theme = localStorage.getItem('byt_theme') || 'light';
         if (theme === 'dark') {
           document.documentElement.classList.add('dark');
         } else {
@@ -124,7 +123,7 @@ const jsonLdHowTo = {
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-[var(--color-paper-soft)] text-[var(--color-ink)] transition-colors duration-200">
+  <body class="min-h-screen flex flex-col bg-[var(--color-neutral)] text-[var(--color-ink)] transition-colors duration-200 antialiased">
     <Header />
     <main class="flex-grow">
       <slot />
@@ -147,17 +146,19 @@ const jsonLdHowTo = {
         if (!container) return;
 
         const toast = document.createElement('div');
-        toast.className = `pointer-events-auto px-4 py-3 rounded-lg border text-sm font-medium shadow-lg transition-all transform translate-y-2 opacity-0 flex items-center gap-2.5 ${
+        toast.className = `pointer-events-auto px-4 py-3 rounded-full border text-[13px] font-medium transition-all transform translate-y-2 opacity-0 flex items-center gap-2.5 ${
           type === 'success' 
-            ? 'bg-[var(--color-surface)] border-[var(--color-notion-blue)] text-[var(--color-ink)]' 
+            ? 'bg-[var(--color-surface)] border-[var(--color-primary)] text-[var(--color-ink)]' 
             : type === 'error' 
-              ? 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300'
-              : 'bg-[var(--color-surface)] border-[var(--color-hairline)] text-[var(--color-ink)]'
+              ? 'bg-[var(--color-surface)] border-[var(--color-tertiary)] text-[var(--color-tertiary)]'
+              : 'bg-[var(--color-surface)] border-[var(--color-border-strong)] text-[var(--color-ink)]'
         }`;
 
         const iconSvg = type === 'success'
-          ? `<svg class="w-4 h-4 text-[#0075de]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
-          : `<svg class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+          ? `<svg class="w-4 h-4 text-[var(--color-primary)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
+          : type === 'error'
+            ? `<svg class="w-4 h-4 text-[var(--color-tertiary)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+            : `<svg class="w-4 h-4 text-[var(--color-primary)] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
 
         toast.innerHTML = `${iconSvg}<span>${message}</span>`;
         container.appendChild(toast);
